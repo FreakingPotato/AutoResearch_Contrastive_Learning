@@ -1,45 +1,40 @@
 {
   "status": "verified",
-  "verified_utc": "2026-12-13T19:47:36.925376+00:00",
+  "verified_utc": "2026-12-13T20:13:30.068952+00:00",
   "paths_relative_to": "work/autoresearch/pretraining",
-  "scope": "Incremental E-s1 update from 1253 to 1298 points. No training or probe refitting.",
+  "scope": "Incremental G-s0 update from 1298 to 2198 points. No training or probe refitting. Encoder-only gradients are newly evaluated at the first three, scheduled 20-step points and actual target, and may otherwise repeat or be absent. The full gradient norm, training loss and learning rate are logged every step.",
   "base_audits_sha256": {
-    "diagnostics/E-s1-1800-independent-audit.json": "88044bd16c4da89bebb36851279aecb77efdeca23b8b864fe495beafa4a3bf1b",
-    "diagnostics/current-training-curves-E-s0-1800-independent-audit.json": "ec202e95ad83e9fd0bdd29cd25313eb7005d6f3906322c36a4ab790ec8b8c44e"
+    "diagnostics/G-s0-900-independent-audit.json": "2fdf1a4782d57c74e549e79401c08a5d74f115ec867155a4a081d1c36dd4efe5",
+    "diagnostics/current-training-curves-E-s1-1800-independent-audit.json": "e30cfdeef3b4328da57f07d8e387f5d48f9e9e32a11cddf3415d07058d7089a9"
   },
   "sources_sha256": {
     "evaluation/plot_current_training_curves.py": "55d7a034504082eeae4274189b940815139a45ec3e3e52c09aaeec32a69b3f46",
     "evaluation/export_public_training_curves.py": "dc8068dec5be2dfcd7b2e563e4fc29c598a9b00e7f441b0e2265a24e11cba64b"
   },
   "artifacts_sha256": {
-    "evaluation/report/current-training-curves.json": "8183a66f7ef74e16910534b39fe231d18e9d74e04e1f32444969b7d5d979c4c8",
-    "evaluation/report/current-training-curves.csv": "ada5b8190ccef645ad02fcec9d1671ebb9100709214fa84a260053dc7d164ef9",
-    "evaluation/report/current-training-curves.svg": "b34fb518a9283c82e0208eeb25a36f31f850b7cac37efbe949c2219d7c64b531",
-    "evaluation/report/current-training-curves.png": "11681ae9f82fc3374f1c314fd77675d19319292ef85f2e8b748895663ab8fabf",
-    "evaluation/report/public-current-training-curves.json": "4f0499b7065cfde6375105f79957f442080669d7790d52271f3d9d3884b44b4d"
+    "evaluation/report/current-training-curves.json": "c58bef9e8c7371affd9d6bc632ab4f77f6741ad0f071d770890811754fdf055c",
+    "evaluation/report/current-training-curves.csv": "8097a43b04f20eaf2b8d9ce883bf142bff0e58581887e273bd67bab16cc00a81",
+    "evaluation/report/current-training-curves.svg": "d85b07bad0b8727daf2eeecc772fe7758401cff6f8bff19f84b8c31ffc600dfb",
+    "evaluation/report/current-training-curves.png": "371451ca6db7b8b73b174b84a169405f21804be8f0d3c8610987c6b3c1c56ed6",
+    "evaluation/report/public-current-training-curves.json": "5fcec888cdeb341521260970fbd036ab8d3b5fd62363b7977d30a630499b7703"
   },
   "increment": {
-    "added_run": "padding-scratch-s1-v1-to-1800",
-    "new_logged_steps": "920 to 1800 inclusive every 20th step",
-    "rows": 45,
+    "added_run": "momentum-queue-scratch-s0-v1",
+    "new_logged_steps": "Every step to 900",
+    "rows": 900,
     "columns": 20,
-    "values_checked": 900,
+    "values_checked": 18000,
     "previous_values_identical_except_leaf_chain_id": true,
-    "matched_parent_run": "padding-scratch-s1-v1",
-    "prior_shard": {
-      "file": "public-current-training-curves/E-s1-3139312eee7a.csv",
-      "sha256": "3139312eee7a30c42b43bfb9b421dcb0ea87c9081deec983eeaea3987054e34a",
-      "rows": 48,
-      "bytes": 13167
-    },
-    "cumulative_main_seconds": 2097.305634471122,
-    "cumulative_training_loop_seconds": 2082.4217201007996,
+    "matched_parent_run": null,
+    "prior_shard": null,
+    "cumulative_main_seconds": 963.4147566522006,
+    "cumulative_training_loop_seconds": 953.8313232548535,
     "clock_basis": "Sum of recorded scored checkpoint progress over the matched parent chain. Discarded tails excluded.",
     "new_shard_relative_to_public_summary": {
-      "file": "public-current-training-curves/E-s1-effca76eaa94.csv",
-      "sha256": "effca76eaa94ae74ce7b0ee1bb67db665bccb735dbb709c1a77d3d37caa6f6ca",
-      "rows": 93,
-      "bytes": 26442
+      "file": "public-current-training-curves/G-s0-a69d69931c3c.csv",
+      "sha256": "a69d69931c3cf72cff1f877f311c003e6e4a3f2149ae26f06f469789ffdd0261",
+      "rows": 900,
+      "bytes": 262232
     },
     "unchanged_shards": [
       "A-s0",
@@ -51,23 +46,24 @@
       "D-s0",
       "D-s1",
       "E-s0",
+      "E-s1",
       "F-s0",
       "F-s1"
     ]
   },
   "public_checks": {
-    "shards": 12,
+    "shards": 13,
     "reassembled_native_csv_byte_equal": true,
-    "points": 1298,
-    "svg_series": 36,
-    "svg_vertices": 3894
+    "points": 2198,
+    "svg_series": 39,
+    "svg_vertices": 6594
   },
   "validation": {
-    "plotted_stages": 28,
+    "plotted_stages": 29,
     "unplotted_controls": 2,
     "unplotted_matched_restarts": 3,
     "units_per_receipt": 144,
-    "raw_probe_receipts_equal_to_summary_rows": 4752,
+    "raw_probe_receipts_equal_to_summary_rows": 4896,
     "validation_receipts_sha256_by_job": {
       "baseline-scratch-s0-v1": "dc7f3b60bd043a550a6239f7a022b1a047ff87702f3d87ee98d794261a8f691f",
       "control-local-20000": "b2a701f91d7e6ad787f0b4b71eda048a4b2ea9be498a37ef07c860347e2b94c2",
@@ -101,7 +97,8 @@
       "joint-lse-stop-scratch-s0-v1-to-1800": "ed605640b261d393bf29136dbbe8ede0f1d00a830de065e90ea8c12fc0080c31",
       "joint-lse-stop-scratch-s1-v1-to-1800": "9071b826c86b112ef0e464e2079ad1d1d4ec0058064de87fb0bc272032c6f92a",
       "padding-scratch-s0-v1-to-1800": "8f1d8e662ae7920a9a3dc72cd054bba5563cf01a306bcd9aabb5968f4f549b60",
-      "padding-scratch-s1-v1-to-1800": "bc53e89ccc2ed3e61717e69a917d91721cce4459f5c389255e03695b3d1edb3e"
+      "padding-scratch-s1-v1-to-1800": "bc53e89ccc2ed3e61717e69a917d91721cce4459f5c389255e03695b3d1edb3e",
+      "momentum-queue-scratch-s0-v1": "85aabdb78a2847e7336e949a1a95c3c41259a4b5e49c40323bef289a9f04c6c6"
     }
   }
 }
