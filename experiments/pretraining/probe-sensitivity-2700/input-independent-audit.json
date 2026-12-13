@@ -1,0 +1,64 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-12-13T14:59:28.764635+00:00",
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "purpose": "Post-hoc validation diagnostic at 2700 steps for B, A and B0 with training seeds 0, 1. Primary comparison B\u2212A. B at 1800 steps is a separate historical reference. No time-to-target inference, selection change, held-out evaluation or new extraction.",
+  "sha256": {
+    "evaluation/probe_sensitivity_2700.py": "f96a7a4e755f72afb739410dfc7d57c423e616914c9604a5cd251ddef4e13bbb",
+    "evaluation/test_probe_sensitivity_2700.py": "f0e1d4af8486ee5516977e54c642c6f69aacb5b03fa3fb3de603f4af6122c9b1",
+    "evaluation/probe-sensitivity-2700/input-lock.json": "2b33cf1826343209f3c284640497a901bbce67dd4d56d768dc0204a5ce8f5dbc",
+    "evaluation/probe-sensitivity-2700-evidence.json": "106587de8341f3cba142d4109930d9f388b37581519966662c7b98915314e9f1",
+    "evaluation/probe-sensitivity-2700.md": "1ec0cd5e54ade78a576d210028ec63aaa8553d16363db4a8cd1f5885a671e99b",
+    "evaluation/panel.json": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
+    "evaluation/probe_sensitivity.py": "ea45839cf0df11f871a5617412424d77b02bab7c7c261a284f0fbc1b4693b074",
+    "evaluation/validation_probe.py": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
+    "evaluation/probe-sensitivity-time-to-performance/B-s0-validation-144.json": "f65b388b10b426dbf55fe353e5a1351e13b667558597fe72f6b3f71b4341cb5a",
+    "evaluation/probe-sensitivity-time-to-performance/B-s1-validation-144.json": "927f3ce4d3734ad6e8d3ade96fcb518acee0e8046aba00f2ee5d251a875328e5",
+    "evaluation/probe-sensitivity-time-to-performance/B0-s0-validation-144.json": "d776d509fd6de07a13509694015334862b47875c7fae8c35df556acec7ad0ba8",
+    "evaluation/probe-sensitivity-time-to-performance/B0-s1-validation-144.json": "961ff42e2871965b3e5a86f223081e5aa53d36837f6b60bce0f79c13708f989f",
+    "evaluation/probe_sensitivity_time_to_performance.py": "6a67e45cf9501c4675c7f932842a2951d4d664dc590db57b3332f81204b1c914",
+    "evaluation/probe-sensitivity-time-to-performance/completion.json": "0ce74adb6bb668db9ef50be66a0fec3b6640549ad7aa7c2deb2ad7c9716a6a70",
+    "evaluation/probe-sensitivity-time-to-performance/input-lock.json": "1442888e96250f219844d2aeb58eb31a59cdb7cd1b82d2ffe924be6c1e9f8d80",
+    "diagnostics/probe-sensitivity-time-to-performance-result-independent-audit.json": "ea5ca586d598e436a9893ff2827071d6fca57e02ca71ba0739360077ae441253"
+  },
+  "private_pin_manifest_sha256": "1c5d2f52c0a2f6a5d39ee3636150287a4058c5c18114d62b082882c403cf4377",
+  "prepared_inputs": {
+    "cells": [
+      "B0-s0",
+      "B0-s1",
+      "A-s0",
+      "A-s1",
+      "B-s0",
+      "B-s1"
+    ],
+    "validation_seeds": [
+      2541,
+      2547,
+      413
+    ],
+    "checkpoint_weight_files_including_ancestors": 18,
+    "matrix_count": 60,
+    "matrix_bytes": 1121938944,
+    "matching_regular_hardlinks_including_metadata": 120,
+    "matching_fast_probe_records": 864,
+    "verified_hashes_in_prior_completion": 404,
+    "prior_classification_fit_receipts": 528,
+    "prior_unchanged_RidgeCV_rows": 48,
+    "training_centered_rms_recomputed_all_classification_units": 792,
+    "label_count": 936,
+    "coverage": "Independently regenerated 144 training/validation splits and reference moments. Checked raw fast rows, held input-lock identity, 18 checkpoint and parent digests, two B0 2700-step and two B 1800-step historical cells. Each of these four contains 132 classification and 12 regression rows."
+  },
+  "wrapper_review": {
+    "threads": 16,
+    "nice_at_least": 10,
+    "numerical_thread_limit": 1,
+    "cuda_visible": false,
+    "expected_new_classification_refits": 528,
+    "expected_new_label_cv_records": 624,
+    "expected_unchanged_RidgeCV_rows_in_new_cells": 48,
+    "method": "Reuses frozen train-only logistic 5-fold CV on eight C values by negative log loss. Unscaled train features, validation micro average precision for multilabel tasks. B0 at 2700 steps reuses 288 rows. B at 1800 steps retains 288 rows in separate cells. Anchor choices are paired within training seed before averaging. Release requires separately reviewed completion SHA, result hashes and recorded file identities.",
+    "synthetic_cases_passed": 4,
+    "synthetic_case_scope": "Dispatch, resume and wrong-arm rejection. Invalid launch SHA rejection. Named training-seed contrasts including separate historical B cells. Full synthetic export with 538 hashes and 2124 paired rows.",
+    "limits": "No model was trained or estimator fitted in this audit. Results require a separate verification."
+  }
+}

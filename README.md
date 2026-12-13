@@ -48,7 +48,8 @@
 | D · 投影头 SyncBN，种子 0 | 同初值、同数据，seed 0 | 原损失与跨卡 BN 统计 | **1,000** | **29:32.6** | **完整编码器更新，两卡一致** | **900 步 · 0.52656 z · 144/144** |
 | D · 第二训练种子 | 同初值、同数据，seed 1 | 原损失与跨卡 BN 统计 | **1,000** | **29:25.7** | **完整编码器更新，两卡一致** | **900 步 · 0.51909 z · 144/144** |
 | B0 · 20k 续训对照 | 同一份既有 20k 完整权重 | 原始 Orthrus DCL | **+1,000** | **29:34.2** | **完整编码器更新，两卡参数一致** | **累计 20,900 步 · 1.17946 z · 144/144** |
-| A · 20k 续训 | 同一份既有 20k 完整权重 | 可微汇集，保留原损失 | 训练中 | 上限约 30 分钟/轮 | 初态及 100 步核验通过 | 待测 |
+| A · 20k 续训 | 同一份既有 20k 完整权重 | 可微汇集，保留原损失 | **+1,000** | **29:35.5** | **完整编码器更新，两卡参数一致** | **累计 20,900 步 · 1.17815 z · 144/144** |
+| B · 20k 续训 | 同一份既有 20k 完整权重 | 可微汇集与联合负项 | 训练中 | 上限约 30 分钟/轮 | 初始 85 项状态核验通过 | 待测 |
 | E · 长度窗口 | 同初值、同数据，seeds 0/1 | 原 DCL 与九批长度分组 | 已入队 | 待完整训练实测 | 双卡三臂预检通过 | 待测 |
 | F · 联合负项消融 | 同初值、同数据，seeds 0/1 | 上游收集与单项 LSE | 已入队 | 上限约 30 分钟/轮 | 双进程梯度参考通过 | 待测 |
 
@@ -101,7 +102,7 @@ B 第二种子因预设限时在 970 步正常结束，主程序 29:54.2；公�
 
 [成熟对照与逐数据集差值](experiments/pretraining/mature-controls.csv) · [对照协议与哈希](experiments/pretraining/mature-controls.json)
 
-B0、A、B 的两个训练种子均已完成 900、1,800、2,700 步三档验证。D 的两个种子均已完成初轮训练及 900 步验证，未满足延长条件。既有 20k 权重上的 B0 续训已完成，A 正在运行，B 随后进行；这组成熟权重实验单独记录。E 与 F 的两个种子也已入队。SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查。后续方案按既定规则继续比较，最后锁定同档候选和 B0，双方各做 336 项保留验证与 790 项官方测试。历史 20k 的完整官方结果见上；官网原版 0.8506 与这里的快速验证 z 属于不同口径。
+B0、A、B 的两个训练种子均已完成 900、1,800、2,700 步三档验证。D 的两个种子均已完成初轮训练及 900 步验证，未满足延长条件。既有 20k 权重上的 B0、A 续训已完成，B 正在运行；这组成熟权重实验单独记录。E 与 F 的两个种子也已入队。SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查。后续方案按既定规则继续比较，最后锁定同档候选和 B0，双方各做 336 项保留验证与 790 项官方测试。历史 20k 的完整官方结果见上；官网原版 0.8506 与这里的快速验证 z 属于不同口径。
 
 D 在 900 步的两个训练种子方向相反：种子 0 比 B0 低 **0.110686 z**，种子 1 高 **0.111878 z**。两者几乎抵消，双种子均分仅高 **0.000596 z**。三个探索划分只有一个均差为正，九个来源只有两个为正，不能据此认定稳定提升；按预先规定的两种子均为正条件，不延长 D。
 
@@ -124,14 +125,19 @@ B0、A、B 均从同一份原始 20k 完整权重出发，重新建立 AdamW，�
 |---|---:|---:|---:|---:|---:|
 | 原本地 20k | 20,000 | 0 | — | 1.164739 | — |
 | B0 · 原 DCL 续训 | 20,900 | 900 | 26:36.0 | **1.179464** | **+0.014726** |
+| A · 可微汇集续训 | 20,900 | 900 | 26:36.9 | 1.178153 | +0.013414 |
 
-B0 的增益在三个探索划分中两个为正、一个为负，九个来源中六个为正。UTR 来源对总均差约贡献 **+0.014381 z**，接近全部净增益，来源差异完整保留。目前仅完成一个续训训练种子的 B0 对照，A 正在训练，B 尚待运行。
+B0 的增益在三个探索划分中两个为正、一个为负，九个来源中六个为正。UTR 来源对总均差约贡献 **+0.014381 z**，接近全部净增益，来源差异完整保留。同一个续训种子下的 B0、A 已完成，B 正在运行；目前每个方案均只有一个续训训练种子。
 
-本轮实际训练到新增 1,000 步，共 **29:34.2**，评分采用新增 900 步权重。原 20k 的历史训练心跳为 **10:02:21**，计入后评分点累计主时钟为 **10:28:57.0**。图中误差线表示三个验证划分的范围。
+A 比同预算 B0 低 **0.001312 z**，三个探索划分均略低；九个来源中三个提高、五个下降，UTR 恰好同分。这次 A 相对原 20k 的提高未超过原算法继续训练的对照，记录保留这一结果。
+
+B0、A 实际均训练到新增 1,000 步，分别耗时 **29:34.2、29:35.5**，评分均采用新增 900 步权重。原 20k 的历史训练心跳为 **10:02:21**，计入后评分点累计主时钟分别为 **10:28:57.0、10:28:57.9**。图中误差线表示三个验证划分的范围。
 
 ![20k 同母体续训的独立性能图](experiments/pretraining/performance-further-training.svg)
 
 [原始 144 项验证](experiments/pretraining/public-results/further-20k-b0-s20261213-v1.json) · [权重与精确计时](experiments/pretraining/further-20k-b0-s20261213-v1-training.json) · [独立复算](experiments/pretraining/further-20k-B0-900-independent-audit.json) · [成熟图及范围隔离核验](experiments/pretraining/further-20k-B0-900-report-independent-audit.json)
+
+[A 原始 144 项验证](experiments/pretraining/public-results/further-20k-a-s20261213-v1.json) · [A 权重与精确计时](experiments/pretraining/further-20k-a-s20261213-v1-training.json) · [A 独立复算](experiments/pretraining/further-20k-A-900-independent-audit.json) · [更新后成熟图核验](experiments/pretraining/further-20k-A-900-report-independent-audit.json)
 
 ### 30 分钟基线与学习曲线
 
@@ -200,7 +206,7 @@ B 的种子 1 在 2,700 步得到 **0.745588 z**，比同档 B0 低 **0.095500**
 
 ![按实际评分父链连接的完整训练诊断](experiments/pretraining/current-training-curves.svg)
 
-当前已完成 21 个训练段及对应验证，加上两个固定成熟权重对照，共 3,312 条原始成绩。其中从头训练对照的 20 段包含八条轨迹、926 条原始日志，按实际评分父链衔接；20k 续训另见上方独立图。D 的两个种子在第 101 步各多记一条真实诊断，均保留在图中。不同损失定义分图展示；梯度为裁剪前值，学习率为调度器更新后记录。未沿用的首轮尾段在元数据中保留。原始 CSV 分片以索引中的当前引用为准，旧版本保留。
+当前已完成 22 个训练段及对应验证，加上两个固定成熟权重对照，共 3,456 条原始成绩。其中从头训练对照的 20 段包含八条轨迹、926 条原始日志，按实际评分父链衔接；20k 续训另见上方独立图。D 的两个种子在第 101 步各多记一条真实诊断，均保留在图中。不同损失定义分图展示；梯度为裁剪前值，学习率为调度器更新后记录。未沿用的首轮尾段在元数据中保留。原始 CSV 分片以索引中的当前引用为准，旧版本保留。
 
 ![历史20k完整训练损失](experiments/pretraining/historical-training-loss.svg)
 
@@ -246,7 +252,7 @@ B 的双种子均分在 900 步尚未达标，在 1,800 步首次观测达到均
 | 0 | 0.852506 | 2,700 · 81:30.0 | 2,700 · 82:24.7 | 1,800 · 55:31.1 |
 | 1 | 0.841088 | 2,700 · 82:53.0 | 1,800 · 54:41.0 | 尚未观测；已齐到 2,700 |
 
-跨两个训练种子平均后，B@1,800 减 B0@2,700 的三个探索划分 z 差为 413 **−0.074001**、2541 **+0.031606**、2547 **+0.070887**。九个来源中四个的标准化均分提高；UTR 变体约贡献 **+0.05805 z**，其余八来源合计为负。上述节时证据限快速验证均分，并不表示每个种子、每个划分或完整官方测试均已提前达标。[逐项时间记录](experiments/pretraining/time-to-performance.json) · [20 个实际权重与全部验证行的独立复核](experiments/pretraining/further-20k-B0-900-time-to-performance-independent-audit.json)
+跨两个训练种子平均后，B@1,800 减 B0@2,700 的三个探索划分 z 差为 413 **−0.074001**、2541 **+0.031606**、2547 **+0.070887**。九个来源中四个的标准化均分提高；UTR 变体约贡献 **+0.05805 z**，其余八来源合计为负。上述节时证据限快速验证均分，并不表示每个种子、每个划分或完整官方测试均已提前达标。[逐项时间记录](experiments/pretraining/time-to-performance.json) · [20 个实际权重与全部验证行的独立复核](experiments/pretraining/further-20k-A-900-time-to-performance-independent-audit.json)
 
 由于快速探针的跨档均分差仅 +0.009497，已按预先登记的四组固定权重完成事后敏感性检查。B@1,800 与 B0@2,700 各取两个训练种子，仅用原三个探索划分；分类按官方口径在训练分区内五折选择 C，回归沿用相同 RidgeCV。
 
@@ -259,6 +265,8 @@ B 的双种子均分在 900 步尚未达标，在 1,800 步首次观测达到均
 五折后种子 0 的差为 **+0.026955 z**，种子 1 由固定 C 的 −0.042748 变为 **+0.003498 z**。两种探针下均差方向一致，种子 1 的新正差仍小。五折的三个探索划分有两个领先，九个来源只有三个标准化均分提高；UTR 来源约贡献 **+0.076249 z**，其余八来源合计 **−0.061022 z**。miRNA 来源的标准化均差由正转负，全部原始指标和反转记录均保留。该五折证据对应 B@1,800 和 B0@2,700；B@2,700 的五折表现仍未测量。这是事后的固定两档比较，不估计五折首次达标时间，也不把固定 C 的 32.7621% 节时比例移用给五折结果；原选型规则和正式测试流程保持原样。
 
 本次新增 **396 项分类拟合、468 项标签级 C 选择**，复用旧 B 种子 0 的 144 项以及其余三格的 36 项 RidgeCV，每种探针四格共 **576 项观测**。四格全部 624 项标签级 C 记录均未触及迭代上限。新增拟合墙时 **38:38.2**，使用 16 个 CPU 工作线程、nice 10，CUDA 禁用。独立复算通过后已释放 80 个本次私有输入链接，原始特征、权重及全部结果保留。[结果说明与全部来源表](experiments/pretraining/probe-sensitivity-time-to-performance/note.md) · [531 项比较 CSV](experiments/pretraining/probe-sensitivity-time-to-performance/comparisons.csv) · [汇总](experiments/pretraining/probe-sensitivity-time-to-performance/summary.json) · [独立结果复核](experiments/pretraining/probe-sensitivity-time-to-performance/independent-audit.json) · [完成清单](experiments/pretraining/probe-sensitivity-time-to-performance/completion.json)
+
+另于 **2026-12-13 14:52:45 UTC** 锁定一项从头训练 **2,700 步**的事后敏感性诊断，检查同档 A/B/B0 排序对官方训练内五折选 C 的依赖。固定三法、两个训练种子和原三个探索划分，拟新增 A/B 四格 **528 项分类拟合**并复用 **48 项 RidgeCV**，B0 两格复用已完成的 288 项五折结果，每种探针六格共 864 项观测。该诊断已见过固定 C 结果，主比较为 B−A，另报 A−B0、B−B0 及全部来源差异；不改变本轮选型、训练队列或保留验证和测试。源码与输入锁已独立核验通过，准备启动新拟合。[固定协议](experiments/pretraining/probe-sensitivity-2700.md) · [拟合前证据快照](experiments/pretraining/probe-sensitivity-2700-evidence.json) · [诊断脚本](experiments/pretraining/probe_sensitivity_2700.py) · [固定输入锁](experiments/pretraining/probe-sensitivity-2700/input-lock.json) · [拟合前独立审核](experiments/pretraining/probe-sensitivity-2700/input-independent-audit.json)
 
 [原始四格收据](experiments/pretraining/probe-sensitivity-time-to-performance/) · [事后检查协议](experiments/pretraining/probe-sensitivity-time-to-performance.md) · [冻结输入](experiments/pretraining/probe-sensitivity-time-to-performance/input-lock.json) · [执行脚本](experiments/pretraining/probe_sensitivity_time_to_performance.py) · [输入审计](experiments/pretraining/probe-sensitivity-time-to-performance-input-independent-audit.json) · [启动记录](experiments/pretraining/probe-sensitivity-time-to-performance/launch.json)
 
@@ -534,6 +542,7 @@ A7 用指数滑动平均的教师网络监督同一向量的另一个扰动视�
 | 多标签 | 1.8948 | 1.5389 | +0.3559 | 10 / 10 |
 
 两套权重各 660 条历史测试指标，按相同数据集、目标、划分和种子配对。预训练语料不同。完整 [mRNABench 总榜](https://taykhoomdalal.github.io/mRNABench/leaderboard/) 还需回归分项，这里不推算总榜成绩。
+
 
 
 
