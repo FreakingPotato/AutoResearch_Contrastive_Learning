@@ -1,0 +1,136 @@
+{
+  "status": "cpu_review_passed_wait_only",
+  "scope": "Independent CPU dry run and review of the registered two-GPU gate. No live watcher, GPU work, admission or policy change in this audit.",
+  "reviewed_sha256": "7a1c4aa3520f71830ada72b30b4a4587564dcbfccd4b1a2c57301c6b78bf7355",
+  "reviewed_inputs": {
+    "sources": {
+      "train.py": "148e7950d5518fcd78dfe4a16c04ccaab912d26266c088e6ffa9e5bae9d7fb40",
+      "momentum_queue_g.py": "417b8df7caff2c3683cd29b6e4368477d354d3e143965ea15534d3f9ec3e1208",
+      "check_momentum_queue_g.py": "e05b7192d45d2bbbfc864fbe528d8a52f7da82781accf2282eb38e4dfe2c5a9c",
+      "G-protocol.md": "28b8e73dafc10268f3c7b1063aca2c9e200aa1255639f27440b8abf453f121cf",
+      "baseline-sources.sha256": "153b2dd705a6686314e173c338238029595f285edc26bed63bac037300cd0ebb",
+      "e_gpu_gate.py": "966bcb37341449b3ff26aa62d4563873035648ab4001373f784b426077b84c96",
+      "adaptive_planner.py": "770d449878a68fc7669965e40e5cdc9000735ce018ef286639e3ea35001510fa",
+      "adaptive_evidence.py": "ca532fcb821fd7a4d3b1d3b532457d1ab95e521d83f6885fa84ef2c439c6d5db",
+      "scheduler-plan.md": "7874f6b3e24ee4cf1d2e68052edaa3fdafed52eea52cbeff220cb33cc45eb45a",
+      "g_gpu_gate.py": "8fb9f8cfbd73d8a2801b0409a2348cd911d096d57701689872b4e9791bebbb5d",
+      "g_gpu_gate_worker.py": "efcd5c26e4a79e9d805f8cbdb25eee866520435252108164212001bd240f16b5",
+      "check_g_gpu_gate.py": "0e46ba26078e81f7572b8b8f73f5ced4074843c226b16598c495c4b77bd5bf1a"
+    },
+    "historical_policy_archive": {
+      "manifest": "diagnostics/G-gate-sources/sources.sha256",
+      "manifest_sha256": "4c416877945e8ada32e390859cf1d9259707dc703086d0899aff14757d81d2b4",
+      "sources": {
+        "adaptive_planner.py": "770d449878a68fc7669965e40e5cdc9000735ce018ef286639e3ea35001510fa",
+        "adaptive_evidence.py": "ca532fcb821fd7a4d3b1d3b532457d1ab95e521d83f6885fa84ef2c439c6d5db",
+        "scheduler-plan.md": "7874f6b3e24ee4cf1d2e68052edaa3fdafed52eea52cbeff220cb33cc45eb45a"
+      }
+    },
+    "cpu_receipt_sha256": "5d78adeb1310cca99b8a7c7144d150a0f1192fded9c8a30b96ee68e947310923",
+    "index_manifest_sha256": "d2f91e33f84822f6a35ec2a4d4a2321d52919bb43c14f6873279a337fb8ed783",
+    "initial_encoder_sha256": "d0275862ba2b2beb4b5258bec724147192f534e2ad28ea16bea8520a40bcb6be"
+  },
+  "cpu_checker": {
+    "receipt": "diagnostics/G-gpu-gate-cpu.json",
+    "receipt_sha256": "061459c2a7839a4eeb56481bdf37241f208701cf8103ed361ecb5e0587afaa8a",
+    "independent_replay_byte_identical": true,
+    "passed_tests": 9,
+    "test_names": [
+      "test_arm_cap_calls_cleanup",
+      "test_baseline_worker_uses_the_measured_boundaries",
+      "test_budget_blocked_watcher_never_queries_nvml",
+      "test_budget_registered_guards",
+      "test_dryrun_never_opens_cuda_or_writes",
+      "test_e_isolation_inherited",
+      "test_mask_hashes_on_real_batches",
+      "test_matched_timing_and_replay",
+      "test_parent_bytes_are_independent"
+    ]
+  },
+  "archived_policy_bytes": {
+    "regular_non_symlink_independent_copies": true,
+    "matched_live_and_manifest_before_deployment": true
+  },
+  "additional_cpu_checks": [
+    "exact 164385s and fixture 53.75GiB accepted",
+    "disk short 1 byte rejected",
+    "time short 1 second rejected",
+    "finalization handoff closes gate",
+    "archive pending alone cannot keep gate open",
+    "existing G closes gate",
+    "no acquisition at deadline",
+    "ranking frozen closes gate",
+    "alternating slower rank sum measured",
+    "exact 33.6s accepted",
+    "33.6s + 10us rejected",
+    "step 66 not timed",
+    "1134 timed queries",
+    "parent FIFO tamper rejected",
+    "restored RNG rank 1 tamper rejected",
+    "resumed step 66 wrap pointer tamper rejected",
+    "resumed last key digest tamper rejected",
+    "pre-update key assertion missing rejected",
+    "resumed shuffle change rejected",
+    "resumed neg_count change rejected",
+    "CUDA not initialized"
+  ],
+  "synthetic_reservation_cases": {
+    "pre": {
+      "mocked_reservations": 0,
+      "outcome": "test stop"
+    },
+    "post": {
+      "mocked_reservations": 2,
+      "outcome": "Confirmed CPU probe changed during CUDA reservation"
+    },
+    "latebudget": {
+      "mocked_reservations": 2,
+      "outcome": "G budget closed during reservation: ['budget stale']"
+    },
+    "owner": {
+      "mocked_reservations": 0,
+      "outcome": "test stop"
+    },
+    "terminal": {
+      "mocked_reservations": 0,
+      "outcome": "test stop"
+    },
+    "normal": {
+      "mocked_reservations": 2,
+      "outcome": "guards accepted"
+    }
+  },
+  "synthetic_reservation_interpretation": "Mocked allocations only. Changed CPU probe before acquisition, a foreign owner and a terminal snapshot prevent even the mocked reservation. A changed probe or stale budget after acquisition prevents any arm. The stable case reaches the reservation return.",
+  "dry_run": {
+    "time_utc": "2026-12-13T05:21:20.754033+00:00",
+    "plan_sha256": "55fe60d9e351107c3e43783326437e0a422ed9fcd93e4c2163dc19f2cc1c3d64",
+    "pending_cost_seconds": 59220,
+    "broken_control_stages": [],
+    "remaining_after_reserve_and_pending_seconds": 162106.245967,
+    "required_seconds": 164385,
+    "ordinary_disk_slots": 53,
+    "g_disk_slots": 26,
+    "available_bytes": 52505260032,
+    "required_bytes": 57176752128,
+    "research_required_bytes": 54492397568,
+    "diagnostic_bytes_already_used": 0,
+    "terminal": false,
+    "blockers": [
+      "Insufficient conservative research time",
+      "Insufficient actual disk for training and diagnostics"
+    ],
+    "pending_job_count": 21,
+    "remaining_unscheduled_D_E_F": 12,
+    "available_GiB": 48.89933395385742,
+    "required_GiB": 53.25,
+    "cpu_probe_window_detected": false
+  },
+  "gate_review": {
+    "timing": "Both arms request data through the same stop MAX hook. The revised hook calls tensor.item() before taking the host end timestamp. Sum the slower rank time for each step 67 through 84. Accept main_loop_seconds <= 33.6. The shared core and the full arm elapsed time are separate measures. Gate-only FIFO hashing after the stop hook is outside that timer.",
+    "initialization": "B0 and G must agree on the 85 initial state tensors, per-rank RNG, named configuration fields and startup encoder digest. G must copy the initial online state to its detached teacher with an empty queue.",
+    "per_step": "The direct G arm checks the physical gid ring, pointers and counts, orientation, shuffle and effective negatives at steps 1 through 84. The independent step-64 continuation must reproduce steps 65 through 84. EMA values and normalized pre-update keys are spot checked at 1, 65 and 66 in the direct arm and 65 and 66 in the continuation.",
+    "restore": "The step-64 copy uses an independent file and SHA. Restore checks model, teacher, queue, optimizer, scheduler, cursor and per-rank RNG. Require actual encoder change from the parent and matching within-run final rank hashes. Report numerical differences against uninterrupted execution.",
+    "lifecycle": "Wait with no CUDA acquisition while the budget is insufficient. Original comparisons settling, ranking freeze, handoff, missing B0 ancestry or existing G end eligibility. The hard deadline also ends the loop. Closed eligibility is recorded as a failed attempt with a reason. Use a single attempt. The lease is bounded by 825 seconds, with 240 seconds per arm and 20 seconds for cleanup.",
+    "limits": "The GPU resource checks, full Mamba numerics, cleanup and actual timing still require live evidence. Recheck source hashes, live time and disk before admission even if the GPU measurement passes. Preserve all previous comparisons and the final six hours."
+  }
+}
