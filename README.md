@@ -60,6 +60,10 @@ SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查，两个�
 
 下一项 E 将评估长度分组的负样本批次与填充效率。同一批 31,752 个配对的 CPU 审计显示，九批窗口把填充率从 51.60% 降到 23.72%，较慢卡每步填充工作量代理减少 36.38%。重组保留完整配对与掩码，改变负样本及 BN 共批成员。实际双卡吞吐、峰值显存与模型表现仍待预检和训练。[E 预注册](experiments/pretraining/E-protocol.md) · [达到同等性能的时间口径](experiments/pretraining/time-to-performance.md)
 
+F 已在训练前登记，补齐“原收集方式＋联合负项”的消融格，与 B0、A、B 一起分解负项归一化和跨卡梯度的影响。[四格消融协议](experiments/pretraining/F-protocol.md) · [DCL 公式与实现核对](experiments/pretraining/DCL-paper-code.md)
+
+[达标时间实测记录](experiments/pretraining/time-to-performance.json)按实际已评分检查点计算，尚无 2,700 步参照时明确留空。完整训练、特征提取与探针耗时分别保留。
+
 固定 C 探针对特征尺度可能敏感。独立的五折验证诊断已排在历史 20k 正式重算之后，仅使用训练与验证划分，保留原始快速面板排名。[诊断协议](experiments/pretraining/probe-sensitivity.md)
 
 ## 历史辅助分析
