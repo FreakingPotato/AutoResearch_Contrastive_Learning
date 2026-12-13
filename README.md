@@ -19,6 +19,8 @@
 
 [全部 790 项指标](experiments/pretraining/official-20k/metrics-790.csv) · [完整 77 模型榜单](experiments/pretraining/official-20k/leaderboard-77.csv) · [协议与模型摘要](experiments/pretraining/official-20k/summary.json) · [独立核验](experiments/pretraining/official-20k/verification.json)
 
+首次 790 项新拟合的首条至末条回执跨越 **2:03:33.3**；纳入首项计时后，拟合开始至末项保存的保守下界约 **2:05:11.9**，精确端到端起点未完整记录。摘要中的 83.7 秒仅为最后一次复用 790 项后的评分导出，不能代表全新评测耗时。六项新增特征与 CPU 拟合有重叠、另十三项输入预先存在，因此各段不能直接相加。迭代阶段采用下方约八分钟的固定验证面板，锁定后继续完整官方评测。[耗时与缓存会计](experiments/pretraining/official-20k/resource-accounting.json) · [独立复核](experiments/pretraining/official-20k/resource-accounting-independent-audit.json)
+
 ## 72 小时预训练迭代
 
 双卡编码器基线已于悉尼时间 2026-12-13 11:50 启动。72 小时实验窗口截至 2026-12-16 11:50。从头初始化，使用训练种子 0、1，保留历史 20k 的模型和学习率日程，每个首轮最多 1,000 步或约 30 分钟。新实验采用可按步恢复的确定性配对顺序，候选将复用同一顺序。每 100 步保存模型、优化器、学习率和两卡随机状态。主比较使用共用的 900、1,800、2,700 步检查点，限时终点作为单独的次比较。首批已排定两个训练种子、三种目标的 18 个训练及评测作业。常驻调度器只按完整验证证据追加后续对照及长期曲线，常驻收尾服务等待锁定权重后完成正式全榜。
