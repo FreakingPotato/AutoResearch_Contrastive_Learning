@@ -1,0 +1,172 @@
+{
+  "status": "verified_cpu_only",
+  "scope": "G source review, replay of the registered CPU checker and additional full-architecture CPU state tests. No GPU use, model score or scheduling decision.",
+  "sha256": {
+    "momentum_queue_g.py": "417b8df7caff2c3683cd29b6e4368477d354d3e143965ea15534d3f9ec3e1208",
+    "check_momentum_queue_g.py": "e05b7192d45d2bbbfc864fbe528d8a52f7da82781accf2282eb38e4dfe2c5a9c",
+    "G-protocol.md": "28b8e73dafc10268f3c7b1063aca2c9e200aa1255639f27440b8abf453f121cf",
+    "diagnostics/G-cpu.json": "5d78adeb1310cca99b8a7c7144d150a0f1192fded9c8a30b96ee68e947310923",
+    "evaluation/embed_encoder.py": "b0f3c1c8d91febccf7d4ad20a807ee98166082c9735a17072ed69eebe06a186b",
+    "continue_from.py": "bb32a42a80e0768c3c8a7a1313803bf0e3b3b26f6372e2f6eb3576698f57239e",
+    "sync_projector_bn.py": "3f14f2382cea577144651e06d939aace5dda357761b5e08792bc4e4460b8c5da"
+  },
+  "cpu_replay": {
+    "backend": "cpu-gloo",
+    "torch_version": "2.2.2+cu121",
+    "byte_identical": true,
+    "sha256": "5d78adeb1310cca99b8a7c7144d150a0f1192fded9c8a30b96ee68e947310923",
+    "verified_source_count": 17,
+    "index_manifest_sha256": "d2f91e33f84822f6a35ec2a4d4a2321d52919bb43c14f6873279a337fb8ed783",
+    "rank_cases": 12,
+    "distributed_configurations": 6,
+    "batch_shapes": [
+      [
+        9,
+        39
+      ],
+      [
+        39,
+        39
+      ]
+    ],
+    "prior_key_counts": [
+      0,
+      23,
+      4096
+    ],
+    "fp64_peak_errors": {
+      "loss_abs_error": 1.7763568394002505e-15,
+      "teacher_keys_max_abs_error": 4.163336342344337e-16,
+      "gradient_max_abs_error": 1.5543122344752192e-15
+    },
+    "rejected_on_both_ranks": [
+      "no valid negative",
+      "missing or misaligned gid",
+      "nonfinite loss or keys"
+    ],
+    "registered_index": {
+      "0": {
+        "steps_index_only": 84,
+        "pairs": 5292,
+        "matched_queries": 518,
+        "extra_negative_positions_removed": 623,
+        "reverse_directions": 2721,
+        "anchor_ordinals_sha256": "c2c02ff0f0345f40d8620c825e6ab73e285a958bfba0661979f72c0146ff7393",
+        "gid_sha256": "32d15296a25580450a9df1b4e6e4014b2364fdfa75ae3f59c64a9f962bf9c4aa",
+        "directions_sha256": "254ba45a863d45af4dbe50aed749e53d11f6ab15add61375acbb192703656285",
+        "shuffle_sha256": "1c751ad63de689e05313fcfdac0557ebe3c5a0c131b65a3fcb3a83f3357089d0",
+        "real_masked_steps": [
+          0,
+          1
+        ],
+        "v1_data_sha256": "c6bdc10b9e4093283a64455066f7a878753872517e4c8211d13971ad29e4c306",
+        "real_directions_by_type": [
+          [
+            0,
+            0
+          ],
+          [
+            35,
+            38
+          ],
+          [
+            21,
+            32
+          ]
+        ]
+      },
+      "1": {
+        "steps_index_only": 84,
+        "pairs": 5292,
+        "matched_queries": 544,
+        "extra_negative_positions_removed": 631,
+        "reverse_directions": 2652,
+        "anchor_ordinals_sha256": "815da685a46967ec9618233b23ac2171c532c1e5e5d5c916dd891ce98904febc",
+        "gid_sha256": "dfc933e79dd9431e0a1cda4ab8e05823e797a9894ef320f3a4e80ef7d2a83136",
+        "directions_sha256": "26389b0caa9812d6e1d09ae869a5250620a6ed9ff83ab73dfa389899efdfc5c8",
+        "shuffle_sha256": "e1079fa3d7d209f67a036cfa4d45501656e850c867ccf3e276862279b9f7d46b",
+        "real_masked_steps": [
+          0,
+          1
+        ],
+        "v1_data_sha256": "5c292e98b389b1bf4b9b92c8c400efc60d0caf015e31d440c59e89c1e21219fc",
+        "real_directions_by_type": [
+          [
+            0,
+            0
+          ],
+          [
+            39,
+            48
+          ],
+          [
+            18,
+            21
+          ]
+        ]
+      }
+    },
+    "multiple_wraps": {
+      "steps": 200,
+      "writes": 12600,
+      "length": 4096,
+      "pointer": 312
+    },
+    "small_model_restore": {
+      "start_step": 64,
+      "end_step": 84,
+      "bitwise_equal_cpu": true,
+      "queue_total": 5292,
+      "queue_length": 4096,
+      "queue_pointer": 1196,
+      "encoder_delta_from_step_64": {
+        "sha256": "9caceab6432ca66ea487f84d0a084d0e3427902dea518eb64fc459adf92f8242",
+        "changed_elements": 3584,
+        "delta_l2": 0.04127803067857137,
+        "relative_delta_l2": 0.0028857949771659104
+      }
+    },
+    "small_model_equal_rank_digests": [
+      "encoder",
+      "online",
+      "teacher",
+      "queue"
+    ]
+  },
+  "independent_architecture_check": {
+    "method": "Instantiate the same full model and configuration used at G startup and compare it to B0 on CPU at both seeds. Apply a constant artificial gradient of 0.001 to each online parameter for one AdamW step. Check teacher against float64 0.99*old + 0.01*updated with rtol 2e-7 and atol 2e-8. Use a temporary synthetic checkpoint with distinct teacher and online states, simulated BN counters and 48 artificial keys. Verify trusted_run strict loading, continue_from.prepare and G.restore. No Mamba forward/backward or benchmark fitting in this test.",
+    "seeds": {
+      "0": {
+        "B0_initial_encoder_sha256": "d0275862ba2b2beb4b5258bec724147192f534e2ad28ea16bea8520a40bcb6be",
+        "equal_state_tensors": 85,
+        "online_optimizer_tensors": 79,
+        "online_encoder_parameters": 10179072,
+        "teacher_detached_and_storage_disjoint": true,
+        "ema_max_abs_error_vs_fp64": 4.291534425604482e-07,
+        "synthetic_gradient_checkpoint_online_only_strict": true,
+        "synthetic_parent_prepare_resume": true
+      },
+      "1": {
+        "B0_initial_encoder_sha256": "131f9203562a9d62276bc30e4bf5641eb0271bc51129c4bc9705142198c7894b",
+        "equal_state_tensors": 85,
+        "online_optimizer_tensors": 79,
+        "online_encoder_parameters": 10179072,
+        "teacher_detached_and_storage_disjoint": true,
+        "ema_max_abs_error_vs_fp64": 4.291534425604482e-07,
+        "synthetic_gradient_checkpoint_online_only_strict": true,
+        "synthetic_parent_prepare_resume": true
+      }
+    }
+  },
+  "code_review": [
+    "The online DDP model receives one query view per pair. The separate teacher uses no gradients. A seed, step, rank and position hash chooses orientation without advancing the pair RNG.",
+    "The teacher permutes pooled features before its local BN head. Actual rank counts and their prefix sums map inverse-permuted keys to positives. The query stays in the original order.",
+    "A single FP32 negative logsumexp excludes current and historical keys sharing gid. Temperature is 0.1 and the 0.8 factor applies only to ortholog positives. DDP averages the two rank-local means.",
+    "The optimizer and scheduler step before EMA. FIFO receives the detached pre-update keys in rank order. Rank 0 broadcasts each projection head’s own BN buffers. Checkpoints store teacher, FIFO, optimizer, scheduler, cursor and per-rank RNG separately from the online state."
+  ],
+  "limits_and_admission": [
+    "Each seed uses indexed lookups for 84 steps and materializes real masked inputs only for the first two steps. The CPU distributed gradient and bitwise resume checks use a small model. Full Mamba GPU convergence, resource use and restoration remain untested.",
+    "Require the registered two-GPU gate with B0 and G over 84 steps and G resume at 64. Verify online and EMA updates, key and data order, wraparound, rank agreement, numerical differences, memory, timed steps 67–84 and full elapsed time. G logs per step and gathers rank diagnostics outside the per-step compute timer. Report elapsed wall time separately.",
+    "Admission still requires the registered budget, disk and source checks and consistent method support in planner, evidence, reporting and finalization. Bind full queue and teacher state and compare V1 pair, nucleotide and ortholog counts to B0. Keep the frozen fast panel and the primary checkpoint selection rule."
+  ]
+}
