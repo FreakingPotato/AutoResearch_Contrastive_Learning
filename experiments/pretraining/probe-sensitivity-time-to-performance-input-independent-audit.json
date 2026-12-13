@@ -1,0 +1,58 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-12-13T11:23:37.293969+00:00",
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "purpose": "Post-hoc four-cell fixed-step validation comparison. B at step 1800 versus B0 at 2700 for training seeds 0 and 1. No CV time-to-target inference, selection change, held-out evaluation or new feature extraction.",
+  "sha256": {
+    "evaluation/probe_sensitivity_time_to_performance.py": "6a67e45cf9501c4675c7f932842a2951d4d664dc590db57b3332f81204b1c914",
+    "evaluation/test_probe_sensitivity_time_to_performance.py": "e06240bfc80448aa14269eb2b50072a0693cee1a24d862fbaecf3b3964031aec",
+    "evaluation/probe-sensitivity-time-to-performance/input-lock.json": "1442888e96250f219844d2aeb58eb31a59cdb7cd1b82d2ffe924be6c1e9f8d80",
+    "evaluation/probe-sensitivity-time-to-performance-evidence.json": "fcb6f4ccef413a5b45e30c4dc9b99d93973c00a4b2ba41a2b1438674d80abe84",
+    "evaluation/probe-sensitivity-time-to-performance.md": "d23121dea8075c313c38b99c25009920f775a358b10361901685eba2fccfe9a4",
+    "evaluation/panel.json": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
+    "evaluation/probe_sensitivity.py": "ea45839cf0df11f871a5617412424d77b02bab7c7c261a284f0fbc1b4693b074",
+    "evaluation/validation_probe.py": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
+    "evaluation/probe-sensitivity-1800/B-validation-144.json": "acd1934ae0c8dd84592081e97cc8d45d2a459f780a5fd97e4f862d7bb24d53e3",
+    "evaluation/probe-sensitivity-1800/completion.json": "04a94bc9143f2c1a653adc10d9f6d295b16036c5031e1a19ec5675357af3b6e1",
+    "evaluation/probe-sensitivity-1800/input-lock.json": "cf3242f443b5a5d10f3d08ae1be2cb93cdf8b89239ab46acd1dfc3f3384763dc",
+    "diagnostics/probe-sensitivity-1800-result-independent-audit.json": "28fc249aad1243f2e8633d1ccbebf25a5c351e8020bbdde6fe989a595fdec623"
+  },
+  "private_pin_manifest_sha256": "0e93efb1fb98fdb9b2d56dce51f1f6737480000609d5180ff1352664186675b7",
+  "prepared_inputs": {
+    "cells": [
+      "B-s0",
+      "B-s1",
+      "B0-s0",
+      "B0-s1"
+    ],
+    "validation_seeds": [
+      2541,
+      2547,
+      413
+    ],
+    "checkpoint_weight_files_including_ancestors": 10,
+    "matrix_count": 40,
+    "matrix_bytes": 747959296,
+    "matching_regular_hardlinks_including_metadata": 80,
+    "matching_fast_probe_records": 576,
+    "verified_hashes_in_prior_completion": 404,
+    "prior_classification_fit_receipts": 132,
+    "prior_unchanged_RidgeCV_rows": 12,
+    "training_centered_rms_recomputed_all_classification_units": 528,
+    "label_count": 624,
+    "coverage": "Independently regenerated 144 training/validation splits and reference moments. Checked raw fast rows, held input-lock identity, 10 checkpoint and parent digests, and exact prior B-s0 rows."
+  },
+  "wrapper_review": {
+    "threads": 16,
+    "nice_at_least": 10,
+    "numerical_thread_limit": 1,
+    "cuda_visible": false,
+    "expected_new_classification_refits": 396,
+    "expected_new_label_cv_records": 468,
+    "expected_unchanged_RidgeCV_rows_in_new_cells": 36,
+    "method": "Reuses frozen train-only logistic 5-fold CV on eight C values by negative log loss. Unscaled train features, validation micro average precision for multilabel tasks. B-s0 retains original arm B and full provenance. Anchor choices are paired within training seed before averaging. Release requires separately reviewed completion SHA, result hashes and recorded file identities.",
+    "synthetic_cases_passed": 4,
+    "synthetic_case_scope": "Dispatch, resume and wrong-arm rejection. Invalid launch SHA rejection. Temporary link release protection. Training-seed contrast and paired mean arithmetic.",
+    "limits": "No model was trained or estimator fitted in this audit. Results require a separate verification."
+  }
+}

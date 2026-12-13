@@ -1,0 +1,64 @@
+{
+  "service": "orthrus-probe-sensitivity-time-to-performance.service",
+  "main_pid": 3385257,
+  "started_utc": "2026-12-13T11:25:06Z",
+  "fitting_started_utc": "2026-12-13T11:25:32Z",
+  "source_sha256": "6a67e45cf9501c4675c7f932842a2951d4d664dc590db57b3332f81204b1c914",
+  "reviewed_input_lock_sha256": "1442888e96250f219844d2aeb58eb31a59cdb7cd1b82d2ffe924be6c1e9f8d80",
+  "independent_input_audit_sha256": "e88fe25d5d915bc3e8150bef0eb0fbe99e382cc77192465be0e70fff6ed73939",
+  "python": "work/mrnabench-eval/cv-env/bin/python",
+  "entry": "evaluation/probe_sensitivity_time_to_performance.py",
+  "arguments": [
+    "--run",
+    "--reviewed-sha256",
+    "1442888e96250f219844d2aeb58eb31a59cdb7cd1b82d2ffe924be6c1e9f8d80"
+  ],
+  "cpu_workers": 16,
+  "nice": 10,
+  "cuda_visible_devices": "",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "new_classification_fits": 396,
+  "new_regression_rows_reused": 36,
+  "prior_cv_arm_rows_reused": 144,
+  "total_observations_after_complete": 576,
+  "cells": {
+    "B-s0": {
+      "step": 1800,
+      "training_seed": 0,
+      "reuse_previous_cv": true
+    },
+    "B-s1": {
+      "step": 1800,
+      "training_seed": 1
+    },
+    "B0-s0": {
+      "step": 2700,
+      "training_seed": 0
+    },
+    "B0-s1": {
+      "step": 2700,
+      "training_seed": 1
+    }
+  },
+  "split_seeds": [
+    2541,
+    2547,
+    413
+  ],
+  "cut": "validation",
+  "status_at_recording": "running",
+  "first_new_fit_receipt_observed_utc": "2026-12-13T11:26:06Z",
+  "retained_matrix_links": 40,
+  "retained_metadata_links": 40,
+  "cleanup": "Only release private input links after independent result verification using the completion SHA.",
+  "analysis_scope": "Post-hoc fixed-checkpoint probe sensitivity; no CV first-hit-time inference, no held-out/test use and no primary selection change.",
+  "main_training_service": "orthrus-pretraining-72h.service",
+  "main_training_pid": 3140158
+}
