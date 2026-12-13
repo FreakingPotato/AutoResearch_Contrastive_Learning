@@ -18,6 +18,16 @@
 
 [完整实验表](experiments/pretraining/experiments.csv) · [逐任务原始验证成绩](experiments/pretraining/status.json)
 
+### 固定验证面板对照
+
+| 权重 | 本地 validation z ↑ | 有效结果 |
+|---|---:|---:|
+| 新基线 · 900 步 | 0.637248 | 144 / 144 |
+| 既有本地 20k | 1.164739 | 144 / 144 |
+| 官网原版 Orthrus | 评测中 | 待齐全 |
+
+这里按 10 个数据集的固定验证协议比较。既有 20k 比新 900 步基线高 0.527490 z，三个验证划分上的差值均为正。
+
 基线和候选使用同一数据协议、初始化种子、学习率日程及验证划分。验证集负责选择方案，测试成绩在方案锁定后确认。数据准备和基准评测耗时另外记录。
 
 [预先固定的研究计划](experiments/pretraining/research-plan.md) · [十数据集验证面板](experiments/pretraining/validation-panel.json) · [编码器与梯度复核](experiments/pretraining/review-notes.md)
