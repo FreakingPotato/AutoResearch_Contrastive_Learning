@@ -78,7 +78,7 @@ SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查，两个�
 
 </details>
 
-下一项 E 将评估长度分组的负样本批次与填充效率。同一批 31,752 个配对的 CPU 审计显示，九批窗口把填充率从 51.60% 降到 23.72%，较慢卡每步填充工作量代理减少 36.38%。重组保留完整配对与掩码，改变负样本及 BN 共批成员。首次双卡预检在已完成 B0/E 训练后遇到守护器退出检查竞态，未完成恢复臂，记录保留为失败。修订版将重跑全部三臂，当前尚未正式准入 E。[E 预注册](experiments/pretraining/E-protocol.md) · [达到同等性能的时间口径](experiments/pretraining/time-to-performance.md)
+下一项 E 将评估长度分组的负样本批次与填充效率。同一批 31,752 个配对的 CPU 审计显示，九批窗口把填充率从 51.60% 降到 23.72%，较慢卡每步填充工作量代理减少 36.38%。重组保留完整配对与掩码，改变负样本及 BN 共批成员。首次双卡预检在已完成 B0/E 训练后遇到守护器退出检查竞态，未完成恢复臂，记录保留为失败。修订版已启动等待下一空档，届时重跑全部三臂，当前尚未正式准入 E。[首轮失败记录与修复](experiments/pretraining/E-preflight-attempt-1-summary.json)[E 预注册](experiments/pretraining/E-protocol.md) · [达到同等性能的时间口径](experiments/pretraining/time-to-performance.md)
 
 F 已在训练前登记，补齐“原收集方式＋联合负项”的消融格，与 B0、A、B 一起分解负项归一化和跨卡梯度的影响。[四格消融协议](experiments/pretraining/F-protocol.md) · [DCL 公式与实现核对](experiments/pretraining/DCL-paper-code.md)
 
