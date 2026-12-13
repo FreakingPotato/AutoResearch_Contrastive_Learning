@@ -1,0 +1,27 @@
+{
+  "experiment": "E GPU preflight",
+  "attempt": 1,
+  "status": "failed",
+  "admitted_to_training": false,
+  "reserved_at_utc": "2026-12-13T03:47:56Z",
+  "failed_at_utc": "2026-12-13T03:50:35Z",
+  "completed_training_arms": [
+    {
+      "arm": "B0",
+      "steps": 36
+    },
+    {
+      "arm": "E",
+      "steps": 36
+    }
+  ],
+  "restore_arm_executed": false,
+  "reason": "During E shutdown, the monitor observed a previously recorded own rank in the GPU process list after it disappeared from the live process tree, and incorrectly treated it as foreign.",
+  "additional_verifier_issue": "The pinned Torch version requires a string filename for mmap checkpoint loading; a Path object was rejected.",
+  "original_receipt_sha256": "52c80929753bbce07b4018be4b16323f27b75dc1388862de769844d6cfc712a4",
+  "original_reviewed_bundle_sha256": "f6aab07d8b94c2ed1c70acae642831a540bf9437baa323f656f1d5320d62805c",
+  "replacement_reviewed_bundle_sha256": "193de1d10f3b0f173ce966ccc1647a31256967349c86fb272bd517c35b3bc8bd",
+  "recovery": "Preserve the complete first attempt. Retry all three arms in the next idle GPU window after a bounded process recheck fix and a string-path checkpoint fix.",
+  "replacement_cpu_checks": 8,
+  "result_policy": "Partial timing observations are excluded from admission and the performance table. Complete restored training evidence is required."
+}
