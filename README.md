@@ -212,7 +212,19 @@ B 的双种子均分在 900 步尚未达标，在 1,800 步首次观测达到均
 
 跨两个训练种子平均后，B@1,800 减 B0@2,700 的三个探索划分 z 差为 413 **−0.074001**、2541 **+0.031606**、2547 **+0.070887**。九个来源中四个的标准化均分提高；UTR 变体约贡献 **+0.05805 z**，其余八来源合计为负。上述节时证据限快速验证均分，并不表示每个种子、每个划分或完整官方测试均已提前达标。[逐项时间记录](experiments/pretraining/time-to-performance.json) · [17 个实际权重与全部验证行的独立复核](experiments/pretraining/A-s1-2700-time-to-performance-independent-audit.json)
 
-由于均分差仅 +0.009497，另在新增拟合前登记四组固定权重的官方探针事后敏感性检查：B@1,800 与 B0@2,700 的两个训练种子。复用已核验的 B 种子 0 五折结果，对其余三组各新增 132 项分类拟合，回归沿用相同 RidgeCV。该检查只比较这两档的分差，不推断五折首次达标时间，不改变现有选型规则。已于 2026-12-13 11:25 UTC 启动，使用 16 个 CPU 工作线程、nice 10、单线程数值库，CUDA 禁用。首批拟合收据已产生，完成后独立复核再发布结果。[执行脚本](experiments/pretraining/probe_sensitivity_time_to_performance.py) · [输入审计](experiments/pretraining/probe-sensitivity-time-to-performance-input-independent-audit.json) · [输入锁](experiments/pretraining/probe-sensitivity-time-to-performance/input-lock.json) · [启动记录](experiments/pretraining/probe-sensitivity-time-to-performance/launch.json)。[事后检查协议](experiments/pretraining/probe-sensitivity-time-to-performance.md) · [冻结的输入证据](experiments/pretraining/probe-sensitivity-time-to-performance-evidence.json)
+由于快速探针的跨档均分差仅 +0.009497，已按预先登记的四组固定权重完成事后敏感性检查。B@1,800 与 B0@2,700 各取两个训练种子，仅用原三个探索划分；分类按官方口径在训练分区内五折选择 C，回归沿用相同 RidgeCV。
+
+| 固定训练档 · 双种子均值 | 固定 C=1 验证 z | 训练内五折选 C 验证 z |
+|---|---:|---:|
+| B0 · 2,700 步 | 0.846797 | 0.856087 |
+| B · 1,800 步 | 0.856294 | 0.871314 |
+| B−B0 | +0.009497 | +0.015227 |
+
+五折后种子 0 的差为 **+0.026955 z**，种子 1 由固定 C 的 −0.042748 变为 **+0.003498 z**。两种探针下均差方向一致，种子 1 的新正差仍小。五折的三个探索划分有两个领先，九个来源只有三个标准化均分提高；UTR 来源约贡献 **+0.076249 z**，其余八来源合计 **−0.061022 z**。miRNA 来源的标准化均差由正转负，全部原始指标和反转记录均保留。这是事后的固定两档比较，不估计五折首次达标时间，也不把固定 C 的 32.7621% 节时比例移用给五折结果；原选型规则和正式测试流程保持原样。
+
+本次新增 **396 项分类拟合、468 项标签级 C 选择**，复用旧 B 种子 0 的 144 项以及其余三格的 36 项 RidgeCV，每种探针四格共 **576 项观测**。四格全部 624 项标签级 C 记录均未触及迭代上限。新增拟合墙时 **38:38.2**，使用 16 个 CPU 工作线程、nice 10，CUDA 禁用。独立复算通过后已释放 80 个本次私有输入链接，原始特征、权重及全部结果保留。[结果说明与全部来源表](experiments/pretraining/probe-sensitivity-time-to-performance/note.md) · [531 项比较 CSV](experiments/pretraining/probe-sensitivity-time-to-performance/comparisons.csv) · [汇总](experiments/pretraining/probe-sensitivity-time-to-performance/summary.json) · [独立结果复核](experiments/pretraining/probe-sensitivity-time-to-performance/independent-audit.json) · [完成清单](experiments/pretraining/probe-sensitivity-time-to-performance/completion.json)
+
+[原始四格收据](experiments/pretraining/probe-sensitivity-time-to-performance/) · [事后检查协议](experiments/pretraining/probe-sensitivity-time-to-performance.md) · [冻结输入](experiments/pretraining/probe-sensitivity-time-to-performance/input-lock.json) · [执行脚本](experiments/pretraining/probe_sensitivity_time_to_performance.py) · [输入审计](experiments/pretraining/probe-sensitivity-time-to-performance-input-independent-audit.json) · [启动记录](experiments/pretraining/probe-sensitivity-time-to-performance/launch.json)
 
 另在 E 首个正式验证分出现前登记 [B+E 的 2×2 交互假设](experiments/pretraining/B-E-composition-hypothesis.md)，检查 B 的损失改动与 E 的长度组批是否能同时保留效果和速度。原文保持原字节，[新增的前瞻条件修订](experiments/pretraining/B-E-prospective-amendment.md)仅保留锁定前的潜在准入机会：须先有完整证据和实有余量，原有承诺全部受保护，且不等待 B+E 或延迟原排名。当前未满足正式准入条件。[后续 CPU 准备修订](experiments/pretraining/B-E-CPU-preparation-amendment.md)在 E 与 BE 正式分数出现前明确允许隔离的 CPU 参考实现及核验；它不授权 GPU 预检或训练作业，运行中的源码、排序和正式测试流程不变。
 
@@ -486,6 +498,7 @@ A7 用指数滑动平均的教师网络监督同一向量的另一个扰动视�
 | 多标签 | 1.8948 | 1.5389 | +0.3559 | 10 / 10 |
 
 两套权重各 660 条历史测试指标，按相同数据集、目标、划分和种子配对。预训练语料不同。完整 [mRNABench 总榜](https://taykhoomdalal.github.io/mRNABench/leaderboard/) 还需回归分项，这里不推算总榜成绩。
+
 
 
 
