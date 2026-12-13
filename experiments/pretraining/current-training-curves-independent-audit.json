@@ -1,60 +1,59 @@
 {
   "status": "verified",
-  "verified_utc": "2026-12-13T08:51:51.453415+00:00",
+  "verified_utc": "2026-12-13T09:25:40.553015+00:00",
   "paths_relative_to": "work/autoresearch/pretraining",
-  "scope": "Incremental B seed-1 update from the 513-point A seed-1 audit to 558 points. No training or probe refitting.",
-  "base_csv_recheck": "Rebuilt the earlier 513-row native CSV from content-addressed training data and compared the exact prior CSV digest and all six retained CSV shards. Rechecked the prior B seed-1 segment against the previous raw snapshot.",
+  "scope": "Incremental B0-s0 update from 558 to 603 points. No training or probe refitting.",
   "base_audits_sha256": {
-    "diagnostics/current-training-curves-A-s1-1800-independent-audit.json": "18da8a95fb8b8438c0d34e5bf826b8254ca48cbecf1af7b36cc3f9cc88e982ab",
-    "diagnostics/B-s1-1800-independent-audit.json": "44770739c881c644c496fe3f3dd832df76df9cdced433ce0cb4ac6628e1ba826"
+    "diagnostics/B0-s0-2700-independent-audit.json": "962faf9a79ef0453e46970dfa2ec1b134c58857d9254c140c96102f36472222e",
+    "diagnostics/current-training-curves-B-s1-1800-independent-audit.json": "0a8d26e2dcfa61b294f354f710bf8a0f1e6982fb26ef146bfc7a5f2ac8e12812"
   },
   "sources_sha256": {
     "evaluation/plot_current_training_curves.py": "55d7a034504082eeae4274189b940815139a45ec3e3e52c09aaeec32a69b3f46",
     "evaluation/export_public_training_curves.py": "dc8068dec5be2dfcd7b2e563e4fc29c598a9b00e7f441b0e2265a24e11cba64b"
   },
   "artifacts_sha256": {
-    "evaluation/report/current-training-curves.json": "327cbe042479b84cc67f107cd8078a6bc0cbb72e8ce280eded6827fd48256d3f",
-    "evaluation/report/current-training-curves.csv": "47472ac193231b0b806bfa5f2acdb08584c86a102259489789229b1d7f1b4029",
-    "evaluation/report/current-training-curves.svg": "339e60cbfe541b859e696777dbcd6f517f70a811b749b6e37962aad55cc49bfd",
-    "evaluation/report/current-training-curves.png": "c135cb71d109b1bd0e14ea74df90c2849a3368e8ded7b084bfc9afb5cbe63877",
-    "evaluation/report/public-current-training-curves.json": "d770365d1a506d7a20b3afba7fe8a527627d3058d1be569d6e14c1f10dedb46a"
+    "evaluation/report/current-training-curves.json": "ae9ee7a44b7ca333d8f6f70b9a5109f83d4f53b942d9038a6a57a2f608d7dfbe",
+    "evaluation/report/current-training-curves.csv": "3a802bf61a56eeafdbe3181aa5d70631e5792bbd7e76d8c83c9e7870c2a2e9c0",
+    "evaluation/report/current-training-curves.svg": "3fa45589d93e7d71174cd36bb9257751fe950e34c80a2887c207768b7a03c711",
+    "evaluation/report/current-training-curves.png": "07ad3660af576c17ed9d430247ded71e369d3f02d43e4c98dcb541845ca47b0d",
+    "evaluation/report/public-current-training-curves.json": "c15e049efbd86ce57d80f5af1bc4dc50dc1e3838648de16553ba37f3147a9aa8"
   },
   "increment": {
-    "added_run": "joint-lse-scratch-s1-v1-to-1800",
-    "new_logged_steps": "920 through 1800 inclusive, every 20 optimizer steps",
+    "added_run": "baseline-scratch-s0-v1-to-2700",
+    "new_logged_steps": "1820 through 2700 inclusive, every 20 optimizer steps",
     "rows": 45,
     "columns": 20,
     "values_checked": 900,
-    "prior_48_points": "Only the leaf chain ID changed. All previous B seed-1 measurements and their scored parent segment are unchanged. The discarded 70-step tail is excluded.",
-    "cumulative_main_seconds": 3300.614216411952,
-    "cumulative_training_loop_seconds": 3283.786723008612,
-    "clock_basis": "Scored checkpoint progress at 900 and 1800.",
+    "prior_93_points": "Previous measurements and both scored parent segments are unchanged. Only the leaf chain ID changed.",
+    "cumulative_main_seconds": 4890.019657444907,
+    "cumulative_training_loop_seconds": 4864.093920313055,
+    "clock_basis": "Scored checkpoint progress at 900, 1800 and 2700.",
     "new_shard_relative_to_public_summary": {
-      "file": "public-current-training-curves/B-s1-0e6e034675e7.csv",
-      "sha256": "0e6e034675e70a86dc15660f8c030e743274fb050cd989480de736f7bf150640",
-      "rows": 93,
-      "bytes": 29827
+      "file": "public-current-training-curves/B0-s0-f5e3886a0d13.csv",
+      "sha256": "f5e3886a0d13876f213609b15d64f7a844c0784edf03f05539cade356e034426",
+      "rows": 138,
+      "bytes": 39917
     },
     "unchanged_shards": [
       "A-s0",
       "A-s1",
       "B-s0",
-      "B0-s0",
+      "B-s1",
       "B0-s1"
     ]
   },
   "public_checks": {
     "shards": 6,
     "reassembled_native_csv_byte_equal": true,
-    "points": 558,
+    "points": 603,
     "svg_series": 18,
-    "svg_vertices": 1674
+    "svg_vertices": 1809
   },
   "validation": {
-    "plotted_stages": 12,
+    "plotted_stages": 13,
     "unplotted_controls": 2,
     "units_per_receipt": 144,
-    "raw_probe_receipts_equal_to_summary_rows": 2016,
+    "raw_probe_receipts_equal_to_summary_rows": 2160,
     "validation_receipts_sha256_by_job": {
       "baseline-scratch-s0-v1": "dc7f3b60bd043a550a6239f7a022b1a047ff87702f3d87ee98d794261a8f691f",
       "control-local-20000": "b2a701f91d7e6ad787f0b4b71eda048a4b2ea9be498a37ef07c860347e2b94c2",
@@ -69,7 +68,8 @@
       "joint-lse-scratch-s0-v1-to-1800": "35ffe5c445fca595cfea0eeb7798a71381e21914c2f12d781ac0af9e1096d657",
       "baseline-scratch-s1-v1-to-1800": "0ee72142b8f3f7b3c138599801d4e9a538123574eb1c874b6eb29474a223b9b2",
       "gather-scratch-s1-v1-to-1800": "3b758c5044fe440cad2d02ecff9267e8d69caefa5e86bfcb972750e0ce55ab28",
-      "joint-lse-scratch-s1-v1-to-1800": "eb775f0833f095468ea8e37e2a914ac9cc5bc0eaadaea992169d7919595da662"
+      "joint-lse-scratch-s1-v1-to-1800": "eb775f0833f095468ea8e37e2a914ac9cc5bc0eaadaea992169d7919595da662",
+      "baseline-scratch-s0-v1-to-2700": "c8761b301fb1cad98a3eeab8849dab12e0aeffca343901e3699499b474242026"
     }
   }
 }
