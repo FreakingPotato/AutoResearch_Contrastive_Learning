@@ -4,4 +4,10 @@
 
 把掩码后同视图、跨视图的负样本指数和分别写为 S 和 T。[冻结上游实现第 355–365 行](https://github.com/bowang-lab/Orthrus/blob/8a26aebbc3883ab9d8b7efd773e1d913c0fbddaa/orthrus/losses.py#L355-L365)计算 `log S + log T`，B0 与 A 保留它。B 与 [F](F-protocol.md) 采用 `log(S + T)`，与预印本展示的负项形式一致。两式的差依赖 S 和 T。对每个负样本 logit 求导，双项形式在两个集合内的导数各自加总为 1，联合形式分别加总为 S/(S+T) 和 T/(S+T)。因此负项相对正项的总力度和两视图的分配都会改变。
 
-冻结的 `losses.py` SHA-256 为 `ad83e75913b27ba8cd9fbce361842241a9dd3525d919d47afb32ea2aa14b794b`。这个对照只说明已查公式与代码的差异，不能证明原作者训练公开权重时采用的具体版本。键侧梯度和两卡损失权重另由分布式测试核验。上游的负样本相似度日志还包含同视图自身项，B 和 F 排除该项，跨组比较须统一重算或省略这项日志。
+冻结的 `losses.py` SHA-256 为 `ad83e75913b27ba8cd9fbce361842241a9dd3525d919d47afb32ea2aa14b794b`。这个对照只说明已查公式与代码的差异，不能证明原作者训练公开权重时采用的具体版本。键侧梯度和两卡损失权重另由分布式测试核验。
+
+## 相似度日志的口径
+
+[上游第 331–359 行](https://github.com/bowang-lab/Orthrus/blob/8a26aebbc3883ab9d8b7efd773e1d913c0fbddaa/orthrus/losses.py#L331-L359)用本卡查询行和全局键列构成相似度矩阵。第二张卡的局部第 `i` 行对应的正例列是 `i + offset`，其中偏移为第一张卡的批大小 9 或 39。`positive_pair_similarity` 日志用 `sim_01.diag()` 取第 `i` 列，第二张卡因此取错列。计算 `positive_loss` 时使用含偏移的 `diag_mask`，该日志错误不影响优化。`negative_pair_similarity` 日志还把同视图自身项计入均值，实际负项计算前已排除自身。
+
+B、F 的正例日志使用全局正例列，负例日志排除自身。两项日志都经过温度缩放。与沿用上游日志的 B0、A、D、E 比较时，须按统一口径重算或省略这两项指标。固定面板的下游验证分不使用这些日志。
