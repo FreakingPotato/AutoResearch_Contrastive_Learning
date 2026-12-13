@@ -1,0 +1,72 @@
+{
+  "status": "preflight_verified",
+  "verified_utc": "2026-12-13T07:24:26.925838+00:00",
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "scope": "Post-hoc CPU validation sensitivity analysis at training seed 0 and step 1800. This receipt verifies code and inputs only. No results from C-grid refits are asserted here.",
+  "source_sha256": {
+    "evaluation/probe_sensitivity_1800.py": "936553f69139531cd24e907be2c462e9ad1c7a7b99ff16a92442ec23bdbfa35e",
+    "evaluation/probe_sensitivity.py": "ea45839cf0df11f871a5617412424d77b02bab7c7c261a284f0fbc1b4693b074",
+    "evaluation/validation_probe.py": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
+    "evaluation/official_test.py": "c45152fc7e1acfcb08e16d2c3cb9100f9c37ba3b92dad94c47f5cf55edb921c7",
+    "evaluation/panel.json": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
+    "evaluation/panel-lock.json": "e65e9d17ffe3f7de7306b0629b6f97366faffb99c0d847b028159e86d1ba3f5d",
+    "evaluation/panel_common.py": "7540ebb6aca1cd9c49c152712d0cb9433ac3ec4cae909c88b3dbf4b122edde0d",
+    "evaluation/probe-sensitivity.md": "144ce5fadf96d9a4073cc9d3174533282c840ae2a838810cd9b2f864bfe8abc5"
+  },
+  "protocol_sha256": "3d56baef960be5b2e0fcc2897bcadfce008066010bf6e25d48a801953a615016",
+  "evidence_manifest_sha256": "b09442b3e4c6c337b5d975df6a4b36f2c8a1f930a2310232e768197396816908",
+  "input_lock_sha256": "cf3242f443b5a5d10f3d08ae1be2cb93cdf8b89239ab46acd1dfc3f3384763dc",
+  "independent_preflight_exit_code": 0,
+  "independent_stdout_byte_identical_to_input_lock": true,
+  "arms": {
+    "B0": {
+      "run": "baseline-scratch-s0-v1-to-1800",
+      "parent_checkpoint_sha256": "6a92f116839cd42ff43d4264b1863be7777e2bd95727120de67849a90d9a988b",
+      "checkpoint_sha256": "8362436b047032579481d4dc8213c5bfb3d4a7011ed0c9b47325ecb7642bfff8",
+      "encoder_sha256": "1d0cabe9bb96d73ebdfc838509c2df5d2400456fd32b781cc32d3850b7572bd6",
+      "validation_score_sha256": "24186071d0b873a8c1d3e24c44f00553c242b5b552300404799e1a3a424f6477"
+    },
+    "A": {
+      "run": "gather-scratch-s0-v1-to-1800",
+      "parent_checkpoint_sha256": "348d950290a082e459a63f0f6562876f0edbb8323f30f603d8686c911e557c8e",
+      "checkpoint_sha256": "ffec6feda5f92ccb4c13d7287b50f53f209c814cff129f868374c23bf16e6d48",
+      "encoder_sha256": "980175adc49769aa7c3cc30172c0f924f9e005ed073f3d12000f793b8cf759aa",
+      "validation_score_sha256": "09a75d65df2d719a13cecf6acd0746ea9892bbf3ce0349439ecb08c9e1ed3594"
+    },
+    "B": {
+      "run": "joint-lse-scratch-s0-v1-to-1800",
+      "parent_checkpoint_sha256": "79fdeb65342a6876f326771b6b99e450d3f3a22ae710095ea646834e6236df87",
+      "checkpoint_sha256": "1d9fd30e37693ef938c560f7742c481ddf14001880d420bb07506dfa0ab63200",
+      "encoder_sha256": "cf924402e644d1ed0ab361bd6183a30d5a7eded983794050188f48c84c9f9bf7",
+      "validation_score_sha256": "35ffe5c445fca595cfea0eeb7798a71381e21914c2f12d781ac0af9e1096d657"
+    }
+  },
+  "input_checks": {
+    "exploration_seeds": [
+      2541,
+      2547,
+      413
+    ],
+    "validation_receipts_per_arm": 144,
+    "matrix_count": 30,
+    "matrix_total_bytes": 560969472,
+    "metadata_files": 30,
+    "temporary_links_verified": 60,
+    "private_link_manifest_sha256": "cfa2a2559c7872d21a09046c125ffcda8e2cc640449d41712223f1ffc53d926d",
+    "retention_tests": "Isolated fixtures verified creation and exact reuse of hard links. A pre-existing private directory, a different file with matching bytes and a symbolic link were rejected. Device and file identifiers are kept private."
+  },
+  "scientific_review": {
+    "uses_unchanged_900_fit_and_aggregation_functions": true,
+    "fit": "Training-only LogisticRegressionCV with eight logarithmically spaced C values from 1e-5 to 1e2 and five folds, scored by negative log loss. Validation AP or flattened micro AP. Original regression rows reused.",
+    "workers": 8,
+    "blas_threads": 1,
+    "nice": 10,
+    "cuda_visible": false,
+    "expected_classification_refits": 396,
+    "expected_label_level_fits": 468,
+    "expected_regression_rows_reused": 36,
+    "expected_comparison_rows": 531,
+    "utr5_contribution": "Source z difference divided by 9.",
+    "decision_scope": "Exploratory diagnostic only. No held-out confirmation or test outcomes used. No changes to selection or training."
+  }
+}
