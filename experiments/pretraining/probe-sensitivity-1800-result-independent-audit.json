@@ -1,0 +1,822 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-12-13T08:06:12.999853+00:00",
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "scope": "Post-hoc probe sensitivity after seeing training-seed 0 B, A and B0 fast scores at 1800. Validation only on 2541, 2547 and 413. The 2700-step two-training-seed ranking remains fixed to the original fast protocol. No held-out or test score informed this audit.",
+  "source_sha256": {
+    "evaluation/probe_sensitivity.py": "ea45839cf0df11f871a5617412424d77b02bab7c7c261a284f0fbc1b4693b074",
+    "evaluation/validation_probe.py": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
+    "evaluation/official_test.py": "c45152fc7e1acfcb08e16d2c3cb9100f9c37ba3b92dad94c47f5cf55edb921c7",
+    "evaluation/panel.json": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
+    "evaluation/panel-lock.json": "e65e9d17ffe3f7de7306b0629b6f97366faffb99c0d847b028159e86d1ba3f5d",
+    "evaluation/panel_common.py": "7540ebb6aca1cd9c49c152712d0cb9433ac3ec4cae909c88b3dbf4b122edde0d",
+    "evaluation/probe-sensitivity.md": "144ce5fadf96d9a4073cc9d3174533282c840ae2a838810cd9b2f864bfe8abc5",
+    "evaluation/probe_sensitivity_1800.py": "936553f69139531cd24e907be2c462e9ad1c7a7b99ff16a92442ec23bdbfa35e",
+    "evaluation/probe-sensitivity-1800.md": "3d56baef960be5b2e0fcc2897bcadfce008066010bf6e25d48a801953a615016",
+    "evaluation/probe-sensitivity-1800-evidence.json": "b09442b3e4c6c337b5d975df6a4b36f2c8a1f930a2310232e768197396816908",
+    "evaluation/report_probe_sensitivity_1800.py": "9cd7f64b06b2d759ec3fb611cfe6b9eb7776b83c923d9d869225516c6a8c4da1"
+  },
+  "files_sha256": {
+    "evaluation/probe-sensitivity-1800/completion.json": "04a94bc9143f2c1a653adc10d9f6d295b16036c5031e1a19ec5675357af3b6e1",
+    "evaluation/probe-sensitivity-1800/status.json": "1f3b729cd95d4a533e5fdd35aa33f6691ca0b44e067be7b8773c333de25af356",
+    "evaluation/probe-sensitivity-1800/input-lock.json": "cf3242f443b5a5d10f3d08ae1be2cb93cdf8b89239ab46acd1dfc3f3384763dc",
+    "evaluation/probe-sensitivity-1800/comparisons.csv": "0e37cea354cf6011a98266971ee2589f62f68f0c64609b7c40b93b4934ed85c8",
+    "evaluation/probe-sensitivity-1800/summary.json": "37a06ee3f287a8d985de3bd15a722fffb2600cd30de20bad62648225067f0751",
+    "evaluation/probe-sensitivity-1800/utr5-contribution.json": "bec77ea6ba11a79f6c4929f163c7f4393879071a8fdd20d9c236a33e38d389de"
+  },
+  "arm_receipts_sha256": {
+    "B0": {
+      "parent_checkpoint": "6a92f116839cd42ff43d4264b1863be7777e2bd95727120de67849a90d9a988b",
+      "checkpoint": "8362436b047032579481d4dc8213c5bfb3d4a7011ed0c9b47325ecb7642bfff8",
+      "encoder": "1d0cabe9bb96d73ebdfc838509c2df5d2400456fd32b781cc32d3850b7572bd6",
+      "fast_score": "24186071d0b873a8c1d3e24c44f00553c242b5b552300404799e1a3a424f6477",
+      "cv_score": "75dd45e524b3241dcbd4f6044ab8d1a5f067d696b935cbfee9f0d01090e0f251"
+    },
+    "A": {
+      "parent_checkpoint": "348d950290a082e459a63f0f6562876f0edbb8323f30f603d8686c911e557c8e",
+      "checkpoint": "ffec6feda5f92ccb4c13d7287b50f53f209c814cff129f868374c23bf16e6d48",
+      "encoder": "980175adc49769aa7c3cc30172c0f924f9e005ed073f3d12000f793b8cf759aa",
+      "fast_score": "09a75d65df2d719a13cecf6acd0746ea9892bbf3ce0349439ecb08c9e1ed3594",
+      "cv_score": "415550f2e7bf29eee361d9ad0942adf099975e2362f9e9848d6e20261702efbc"
+    },
+    "B": {
+      "parent_checkpoint": "79fdeb65342a6876f326771b6b99e450d3f3a22ae710095ea646834e6236df87",
+      "checkpoint": "1d9fd30e37693ef938c560f7742c481ddf14001880d420bb07506dfa0ab63200",
+      "encoder": "cf924402e644d1ed0ab361bd6183a30d5a7eded983794050188f48c84c9f9bf7",
+      "fast_score": "35ffe5c445fca595cfea0eeb7798a71381e21914c2f12d781ac0af9e1096d657",
+      "cv_score": "acd1934ae0c8dd84592081e97cc8d45d2a459f780a5fd97e4f862d7bb24d53e3"
+    }
+  },
+  "verified": {
+    "completion_hashes_rechecked": 404,
+    "complete_input_arms": 3,
+    "checkpoints_and_parents": 6,
+    "feature_matrices_and_metadata": 30,
+    "raw_fast_validation_probes": 432,
+    "unique_units_per_arm": 144,
+    "classification_and_multilabel_refits": 396,
+    "reused_ridge_rows": 36,
+    "label_level_cv_records": 468,
+    "all_training_feature_rms_values_recomputed": 396,
+    "grid": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "labels_at_iteration_limit": 0,
+    "pairwise_csv_rows": 531,
+    "non_target_rows": 99,
+    "temporary_feature_links_released": true,
+    "cut": "validation",
+    "exploration_seeds": [
+      2541,
+      2547,
+      413
+    ],
+    "algorithm": "Regenerated training and validation splits from the registered data and homology archive. Recomputed centered RMS on each training feature matrix, including alternate minus reference rows. Verified each saved C against the eight-point grid and each classification row against the raw fit receipt. Regression rows are byte-equivalent in value to their original fixed-panel JSON records. Recomputed standardized AP and Fisher-transformed r using canonical, non-held-out public validation references. Aggregated target, dataset, source and split means independently, and verified all 531 paired differences and shifts within 1e-12.",
+    "limits": "Audited receipts and code, without rerunning any estimator. The stored C and validation metric are verified as recorded. This does not independently replay fold optimization, reconstruct per-example predictions, or prove operating-system file access."
+  },
+  "fitting_wall_seconds_this_attempt": 2494.6560445991345,
+  "fit_diagnostics_by_arm": {
+    "B0": {
+      "refit": 132,
+      "classification_labels": 126,
+      "iteration_limit_count": 0,
+      "multilabel_labels": 30,
+      "reused_regression": 12,
+      "C_counts": {
+        "1e1": 44,
+        "1e0": 51,
+        "1e-1": 37,
+        "1e-2": 15,
+        "1e2": 4,
+        "1e-5": 5
+      },
+      "endpoint_C_count_by_dataset": {
+        "mirna-target": 2,
+        "vep-traitgym-mendelian": 2,
+        "utr-variants-bohn-utr5": 3,
+        "rna-loc-fazal": 2
+      },
+      "mean_train_centered_rms_by_dataset": {
+        "eclip-binding-hepg2": 0.12941367850318966,
+        "mirna-target": 0.12086830291257575,
+        "vep-traitgym-mendelian": 0.002409036876827942,
+        "utr-variants-bohn-utr5": 0.0030595741213773494,
+        "rna-lifecycle-ietswaart": 0.1167938775160559,
+        "rna-loc-fazal": 0.11844621325355824
+      }
+    },
+    "A": {
+      "refit": 132,
+      "classification_labels": 126,
+      "iteration_limit_count": 0,
+      "multilabel_labels": 30,
+      "reused_regression": 12,
+      "C_counts": {
+        "1e1": 44,
+        "1e-1": 27,
+        "1e0": 63,
+        "1e-2": 14,
+        "1e2": 5,
+        "1e-5": 3
+      },
+      "endpoint_C_count_by_dataset": {
+        "mirna-target": 3,
+        "vep-traitgym-mendelian": 2,
+        "utr-variants-bohn-utr5": 3
+      },
+      "mean_train_centered_rms_by_dataset": {
+        "eclip-binding-hepg2": 0.13227133941086497,
+        "mirna-target": 0.12482662606140539,
+        "vep-traitgym-mendelian": 0.002571588086638055,
+        "utr-variants-bohn-utr5": 0.004526074519124002,
+        "rna-lifecycle-ietswaart": 0.11937512588129294,
+        "rna-loc-fazal": 0.12319925520158015
+      }
+    },
+    "B": {
+      "refit": 132,
+      "classification_labels": 126,
+      "iteration_limit_count": 0,
+      "multilabel_labels": 30,
+      "reused_regression": 12,
+      "C_counts": {
+        "1e1": 33,
+        "1e0": 64,
+        "1e-1": 45,
+        "1e-2": 10,
+        "1e-5": 3,
+        "1e2": 1
+      },
+      "endpoint_C_count_by_dataset": {
+        "vep-traitgym-mendelian": 1,
+        "utr-variants-bohn-utr5": 2,
+        "rna-loc-fazal": 1
+      },
+      "mean_train_centered_rms_by_dataset": {
+        "eclip-binding-hepg2": 0.1726661488460509,
+        "mirna-target": 0.15894403202092422,
+        "vep-traitgym-mendelian": 0.002842821786010349,
+        "utr-variants-bohn-utr5": 0.0028957810672069003,
+        "rna-lifecycle-ietswaart": 0.1560264096200408,
+        "rna-loc-fazal": 0.15642515715273278
+      }
+    }
+  },
+  "recomputed_validation_by_arm": {
+    "B0": {
+      "fast": {
+        "validation_z": 0.7128166646316481,
+        "validation_z_by_seed": {
+          "413": 0.7869487065028838,
+          "2541": 0.6417694125245282,
+          "2547": 0.709731874867532
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 1.1225709236099222,
+          "mirna-target": 1.138786168100934,
+          "mrl-sugimoto": 0.8954721202469095,
+          "rna-lifecycle-ietswaart": 1.2861705692781216,
+          "rna-loc-fazal": 0.7919488893725196,
+          "rnahl-human": 1.6805780737094034,
+          "rnahl-mouse": 1.2566563453539716,
+          "translation-efficiency-human": 1.0869809181429788,
+          "utr-variants-bohn-utr5": -0.5278981875852885,
+          "vep-traitgym-mendelian": -0.8472986290129522
+        },
+        "validation_z_by_source": {
+          "eclip": 1.1225709236099222,
+          "mirna-target": 1.138786168100934,
+          "mrl-sugimoto": 0.8954721202469095,
+          "rna-lifecycle-ietswaart": 1.2861705692781216,
+          "rna-loc-fazal": 0.7919488893725196,
+          "rnahl": 1.4686172095316874,
+          "te": 1.0869809181429788,
+          "utr-vep": -0.5278981875852885,
+          "traitgym-vep": -0.8472986290129522
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.3796451960522928,
+          "mirna-target": 0.22647553385775054,
+          "mrl-sugimoto": 0.35598234625508707,
+          "rna-lifecycle-ietswaart": 0.6124262642146628,
+          "rna-loc-fazal": 0.6310655113565086,
+          "rnahl-human": 0.6604664450306413,
+          "rnahl-mouse": 0.6048622251883073,
+          "translation-efficiency-human": 0.7204225911519853,
+          "utr-variants-bohn-utr5": 0.7955534785080239,
+          "vep-traitgym-mendelian": 0.13815256301649817
+        }
+      },
+      "five_fold": {
+        "validation_z": 0.7529243842692451,
+        "validation_z_by_seed": {
+          "2547": 0.6976762454511924,
+          "2541": 0.7325536506580801,
+          "413": 0.828543256698463
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 1.15325891934421,
+          "mirna-target": 1.103519509902162,
+          "vep-traitgym-mendelian": -0.7684432414161516,
+          "utr-variants-bohn-utr5": -0.3747983752181412,
+          "rna-lifecycle-ietswaart": 1.3043176322765244,
+          "rna-loc-fazal": 0.9073947656130278,
+          "rnahl-human": 1.6805780737094034,
+          "rnahl-mouse": 1.2566563453539716,
+          "translation-efficiency-human": 1.0869809181429788,
+          "mrl-sugimoto": 0.8954721202469095
+        },
+        "validation_z_by_source": {
+          "eclip": 1.15325891934421,
+          "mirna-target": 1.103519509902162,
+          "traitgym-vep": -0.7684432414161516,
+          "utr-vep": -0.3747983752181412,
+          "rna-lifecycle-ietswaart": 1.3043176322765244,
+          "rna-loc-fazal": 0.9073947656130278,
+          "rnahl": 1.4686172095316874,
+          "te": 1.0869809181429788,
+          "mrl-sugimoto": 0.8954721202469095
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.38260092298557447,
+          "mirna-target": 0.2269562721269482,
+          "vep-traitgym-mendelian": 0.1472723287258122,
+          "utr-variants-bohn-utr5": 0.8072155538064628,
+          "rna-lifecycle-ietswaart": 0.6131820479814731,
+          "rna-loc-fazal": 0.6377941958726532,
+          "rnahl-human": 0.6604664450306413,
+          "rnahl-mouse": 0.6048622251883073,
+          "translation-efficiency-human": 0.7204225911519853,
+          "mrl-sugimoto": 0.35598234625508707
+        }
+      }
+    },
+    "A": {
+      "fast": {
+        "validation_z": 0.6835131279225641,
+        "validation_z_by_seed": {
+          "413": 0.768753785892649,
+          "2541": 0.7818729626521946,
+          "2547": 0.49991263522284896
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 1.0960025220550604,
+          "mirna-target": 1.2305447000779035,
+          "mrl-sugimoto": 0.6709017823778277,
+          "rna-lifecycle-ietswaart": 1.2665898008416951,
+          "rna-loc-fazal": 0.7717260267436777,
+          "rnahl-human": 1.5949063632377578,
+          "rnahl-mouse": 1.264949662122504,
+          "translation-efficiency-human": 1.1754834510673158,
+          "utr-variants-bohn-utr5": -1.1675602849399453,
+          "vep-traitgym-mendelian": -0.3219978596005882
+        },
+        "validation_z_by_source": {
+          "eclip": 1.0960025220550604,
+          "mirna-target": 1.2305447000779035,
+          "mrl-sugimoto": 0.6709017823778277,
+          "rna-lifecycle-ietswaart": 1.2665898008416951,
+          "rna-loc-fazal": 0.7717260267436777,
+          "rnahl": 1.429928012680131,
+          "te": 1.1754834510673158,
+          "utr-vep": -1.1675602849399453,
+          "traitgym-vep": -0.3219978596005882
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.3776472238326061,
+          "mirna-target": 0.22726894857689714,
+          "mrl-sugimoto": 0.3415363852932938,
+          "rna-lifecycle-ietswaart": 0.6115670326058974,
+          "rna-loc-fazal": 0.6298079529215387,
+          "rnahl-human": 0.6544125136847835,
+          "rnahl-mouse": 0.6056706033182863,
+          "translation-efficiency-human": 0.7249248711586299,
+          "utr-variants-bohn-utr5": 0.7708060037605492,
+          "vep-traitgym-mendelian": 0.19871486826645957
+        }
+      },
+      "five_fold": {
+        "validation_z": 0.6878140764160449,
+        "validation_z_by_seed": {
+          "413": 0.7788512662478081,
+          "2541": 0.8153568594819864,
+          "2547": 0.46923410351834005
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 1.166283840419811,
+          "mirna-target": 1.1158934678853039,
+          "vep-traitgym-mendelian": -0.4773180539229915,
+          "utr-variants-bohn-utr5": -1.1675602849399453,
+          "rna-lifecycle-ietswaart": 1.355492113396173,
+          "rna-loc-fazal": 0.9212223587807783,
+          "rnahl-human": 1.5949063632377578,
+          "rnahl-mouse": 1.264949662122504,
+          "translation-efficiency-human": 1.1754834510673158,
+          "mrl-sugimoto": 0.6709017823778277
+        },
+        "validation_z_by_source": {
+          "eclip": 1.166283840419811,
+          "mirna-target": 1.1158934678853039,
+          "traitgym-vep": -0.4773180539229915,
+          "utr-vep": -1.1675602849399453,
+          "rna-lifecycle-ietswaart": 1.355492113396173,
+          "rna-loc-fazal": 0.9212223587807783,
+          "rnahl": 1.429928012680131,
+          "te": 1.1754834510673158,
+          "mrl-sugimoto": 0.6709017823778277
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.3810445437803042,
+          "mirna-target": 0.22756413712081233,
+          "vep-traitgym-mendelian": 0.18298037686908827,
+          "utr-variants-bohn-utr5": 0.7708060037605492,
+          "rna-lifecycle-ietswaart": 0.615357564491665,
+          "rna-loc-fazal": 0.6383552061806076,
+          "rnahl-human": 0.6544125136847835,
+          "rnahl-mouse": 0.6056706033182863,
+          "translation-efficiency-human": 0.7249248711586299,
+          "mrl-sugimoto": 0.3415363852932938
+        }
+      }
+    },
+    "B": {
+      "fast": {
+        "validation_z": 0.9142490199069746,
+        "validation_z_by_seed": {
+          "413": 0.8143327397018958,
+          "2541": 0.9461828119649822,
+          "2547": 0.982231508054046
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 1.2011616023086502,
+          "mirna-target": 1.1716620842257874,
+          "mrl-sugimoto": 1.3334933373308029,
+          "rna-lifecycle-ietswaart": 1.2644356485970887,
+          "rna-loc-fazal": 0.7042509993061127,
+          "rnahl-human": 1.7034993235017322,
+          "rnahl-mouse": 1.3454145128113542,
+          "translation-efficiency-human": 1.3390287607843694,
+          "utr-variants-bohn-utr5": 0.3936958936073925,
+          "vep-traitgym-mendelian": -0.703944065153975
+        },
+        "validation_z_by_source": {
+          "eclip": 1.2011616023086502,
+          "mirna-target": 1.1716620842257874,
+          "mrl-sugimoto": 1.3334933373308029,
+          "rna-lifecycle-ietswaart": 1.2644356485970887,
+          "rna-loc-fazal": 0.7042509993061127,
+          "rnahl": 1.5244569181565433,
+          "te": 1.3390287607843694,
+          "utr-vep": 0.3936958936073925,
+          "traitgym-vep": -0.703944065153975
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.383028220010435,
+          "mirna-target": 0.226012228211435,
+          "mrl-sugimoto": 0.38461860723562774,
+          "rna-lifecycle-ietswaart": 0.611408935115075,
+          "rna-loc-fazal": 0.6259603057406361,
+          "rnahl-human": 0.6620504208290987,
+          "rnahl-mouse": 0.6110794396930636,
+          "translation-efficiency-human": 0.7331817252974387,
+          "utr-variants-bohn-utr5": 0.8525536248263522,
+          "vep-traitgym-mendelian": 0.1625935074248853
+        }
+      },
+      "five_fold": {
+        "validation_z": 0.9179452296770959,
+        "validation_z_by_seed": {
+          "2541": 0.958854326663902,
+          "413": 0.8411156359087664,
+          "2547": 0.9538657264586194
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 1.1782073052265503,
+          "mirna-target": 1.0072460265179808,
+          "vep-traitgym-mendelian": -0.6961270880344873,
+          "utr-variants-bohn-utr5": 0.3936958936073925,
+          "rna-lifecycle-ietswaart": 1.3479812054203049,
+          "rna-loc-fazal": 0.8335247080844067,
+          "rnahl-human": 1.7034993235017322,
+          "rnahl-mouse": 1.3454145128113542,
+          "translation-efficiency-human": 1.3390287607843694,
+          "mrl-sugimoto": 1.3334933373308029
+        },
+        "validation_z_by_source": {
+          "eclip": 1.1782073052265503,
+          "mirna-target": 1.0072460265179808,
+          "traitgym-vep": -0.6961270880344873,
+          "utr-vep": 0.3936958936073925,
+          "rna-lifecycle-ietswaart": 1.3479812054203049,
+          "rna-loc-fazal": 0.8335247080844067,
+          "rnahl": 1.5244569181565433,
+          "te": 1.3390287607843694,
+          "mrl-sugimoto": 1.3334933373308029
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.38297448052268634,
+          "mirna-target": 0.2237229865276423,
+          "vep-traitgym-mendelian": 0.16367912780370303,
+          "utr-variants-bohn-utr5": 0.8525536248263522,
+          "rna-lifecycle-ietswaart": 0.6149012072195935,
+          "rna-loc-fazal": 0.6334508301976277,
+          "rnahl-human": 0.6620504208290987,
+          "rnahl-mouse": 0.6110794396930636,
+          "translation-efficiency-human": 0.7331817252974387,
+          "mrl-sugimoto": 0.38461860723562774
+        }
+      }
+    }
+  },
+  "recomputed_paired_deltas": {
+    "B-B0": {
+      "fast": {
+        "validation_z": 0.20143235527532663,
+        "validation_z_by_seed": {
+          "413": 0.027384033199011906,
+          "2541": 0.304413399440454,
+          "2547": 0.27249963318651393
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 0.07859067869872792,
+          "mirna-target": 0.03287591612485322,
+          "mrl-sugimoto": 0.4380212170838935,
+          "rna-lifecycle-ietswaart": -0.021734920681032815,
+          "rna-loc-fazal": -0.08769789006640678,
+          "rnahl-human": 0.02292124979232894,
+          "rnahl-mouse": 0.08875816745738237,
+          "translation-efficiency-human": 0.25204784264139063,
+          "utr-variants-bohn-utr5": 0.9215940811926812,
+          "vep-traitgym-mendelian": 0.14335456385897713
+        },
+        "validation_z_by_source": {
+          "eclip": 0.07859067869872792,
+          "mirna-target": 0.03287591612485322,
+          "mrl-sugimoto": 0.4380212170838935,
+          "rna-lifecycle-ietswaart": -0.021734920681032815,
+          "rna-loc-fazal": -0.08769789006640678,
+          "rnahl": 0.055839708624855655,
+          "te": 0.25204784264139063,
+          "utr-vep": 0.9215940811926812,
+          "traitgym-vep": 0.14335456385897713
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.0033830239581422246,
+          "mirna-target": -0.0004633056463155485,
+          "mrl-sugimoto": 0.028636260980540673,
+          "rna-lifecycle-ietswaart": -0.0010173290995878863,
+          "rna-loc-fazal": -0.005105205615872466,
+          "rnahl-human": 0.001583975798457371,
+          "rnahl-mouse": 0.006217214504756245,
+          "translation-efficiency-human": 0.012759134145453524,
+          "utr-variants-bohn-utr5": 0.05700014631832817,
+          "vep-traitgym-mendelian": 0.024440944408387105
+        }
+      },
+      "five_fold": {
+        "validation_z": 0.16502084540785075,
+        "validation_z_by_seed": {
+          "2541": 0.22630067600582177,
+          "413": 0.012572379210303455,
+          "2547": 0.256189481007427
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 0.024948385882340333,
+          "mirna-target": -0.09627348338418125,
+          "vep-traitgym-mendelian": 0.07231615338166442,
+          "utr-variants-bohn-utr5": 0.7684942688255337,
+          "rna-lifecycle-ietswaart": 0.043663573143780665,
+          "rna-loc-fazal": -0.07387005752862108,
+          "rnahl-human": 0.02292124979232894,
+          "rnahl-mouse": 0.08875816745738237,
+          "translation-efficiency-human": 0.25204784264139063,
+          "mrl-sugimoto": 0.4380212170838935
+        },
+        "validation_z_by_source": {
+          "eclip": 0.024948385882340333,
+          "mirna-target": -0.09627348338418125,
+          "traitgym-vep": 0.07231615338166442,
+          "utr-vep": 0.7684942688255337,
+          "rna-lifecycle-ietswaart": 0.043663573143780665,
+          "rna-loc-fazal": -0.07387005752862108,
+          "rnahl": 0.055839708624855655,
+          "te": 0.25204784264139063,
+          "mrl-sugimoto": 0.4380212170838935
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.00037355753711189115,
+          "mirna-target": -0.003233285599305915,
+          "vep-traitgym-mendelian": 0.016406799077890843,
+          "utr-variants-bohn-utr5": 0.045338071019889216,
+          "rna-lifecycle-ietswaart": 0.0017191592381204195,
+          "rna-loc-fazal": -0.004343365675025394,
+          "rnahl-human": 0.001583975798457371,
+          "rnahl-mouse": 0.006217214504756245,
+          "translation-efficiency-human": 0.012759134145453524,
+          "mrl-sugimoto": 0.028636260980540673
+        }
+      }
+    },
+    "A-B0": {
+      "fast": {
+        "validation_z": -0.029303536709083866,
+        "validation_z_by_seed": {
+          "413": -0.018194920610234817,
+          "2541": 0.1401035501276663,
+          "2547": -0.20981923964468308
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": -0.02656840155486186,
+          "mirna-target": 0.09175853197696943,
+          "mrl-sugimoto": -0.22457033786908157,
+          "rna-lifecycle-ietswaart": -0.019580768436426494,
+          "rna-loc-fazal": -0.020222862628841765,
+          "rnahl-human": -0.08567171047164557,
+          "rnahl-mouse": 0.008293316768532325,
+          "translation-efficiency-human": 0.08850253292433703,
+          "utr-variants-bohn-utr5": -0.6396620973546568,
+          "vep-traitgym-mendelian": 0.525300769412364
+        },
+        "validation_z_by_source": {
+          "eclip": -0.02656840155486186,
+          "mirna-target": 0.09175853197696943,
+          "mrl-sugimoto": -0.22457033786908157,
+          "rna-lifecycle-ietswaart": -0.019580768436426494,
+          "rna-loc-fazal": -0.020222862628841765,
+          "rnahl": -0.03868919685155662,
+          "te": 0.08850253292433703,
+          "utr-vep": -0.6396620973546568,
+          "traitgym-vep": 0.525300769412364
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": -0.0019979722196867044,
+          "mirna-target": 0.0007934147191466024,
+          "mrl-sugimoto": -0.014445960961793328,
+          "rna-lifecycle-ietswaart": -0.0008592316087655169,
+          "rna-loc-fazal": -0.0012575584349699225,
+          "rnahl-human": -0.006053931345857855,
+          "rnahl-mouse": 0.000808378129978952,
+          "translation-efficiency-human": 0.004502280006644728,
+          "utr-variants-bohn-utr5": -0.02474747474747478,
+          "vep-traitgym-mendelian": 0.06056230524996139
+        }
+      },
+      "five_fold": {
+        "validation_z": -0.06511030785320036,
+        "validation_z_by_seed": {
+          "413": -0.04969199045065492,
+          "2541": 0.0828032088239063,
+          "2547": -0.22844214193285245
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 0.013024921075600986,
+          "mirna-target": 0.012373957983141894,
+          "vep-traitgym-mendelian": 0.29112518749316013,
+          "utr-variants-bohn-utr5": -0.7927619097218042,
+          "rna-lifecycle-ietswaart": 0.05117448111964854,
+          "rna-loc-fazal": 0.013827593167750618,
+          "rnahl-human": -0.08567171047164557,
+          "rnahl-mouse": 0.008293316768532325,
+          "translation-efficiency-human": 0.08850253292433703,
+          "mrl-sugimoto": -0.22457033786908157
+        },
+        "validation_z_by_source": {
+          "eclip": 0.013024921075600986,
+          "mirna-target": 0.012373957983141894,
+          "traitgym-vep": 0.29112518749316013,
+          "utr-vep": -0.7927619097218042,
+          "rna-lifecycle-ietswaart": 0.05117448111964854,
+          "rna-loc-fazal": 0.013827593167750618,
+          "rnahl": -0.03868919685155662,
+          "te": 0.08850253292433703,
+          "mrl-sugimoto": -0.22457033786908157
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": -0.00155637920527027,
+          "mirna-target": 0.000607864993864126,
+          "vep-traitgym-mendelian": 0.035708048143276085,
+          "utr-variants-bohn-utr5": -0.03640955004591373,
+          "rna-lifecycle-ietswaart": 0.002175516510191877,
+          "rna-loc-fazal": 0.0005610103079544126,
+          "rnahl-human": -0.006053931345857855,
+          "rnahl-mouse": 0.000808378129978952,
+          "translation-efficiency-human": 0.004502280006644728,
+          "mrl-sugimoto": -0.014445960961793328
+        }
+      }
+    },
+    "B-A": {
+      "fast": {
+        "validation_z": 0.23073589198441047,
+        "validation_z_by_seed": {
+          "413": 0.045578953809246724,
+          "2541": 0.16430984931278766,
+          "2547": 0.482318872831197
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 0.10515908025358979,
+          "mirna-target": -0.0588826158521162,
+          "mrl-sugimoto": 0.6625915549529751,
+          "rna-lifecycle-ietswaart": -0.0021541522446063186,
+          "rna-loc-fazal": -0.06747502743756502,
+          "rnahl-human": 0.10859296026397451,
+          "rnahl-mouse": 0.08046485068885005,
+          "translation-efficiency-human": 0.1635453097170536,
+          "utr-variants-bohn-utr5": 1.561256178547338,
+          "vep-traitgym-mendelian": -0.3819462055533869
+        },
+        "validation_z_by_source": {
+          "eclip": 0.10515908025358979,
+          "mirna-target": -0.0588826158521162,
+          "mrl-sugimoto": 0.6625915549529751,
+          "rna-lifecycle-ietswaart": -0.0021541522446063186,
+          "rna-loc-fazal": -0.06747502743756502,
+          "rnahl": 0.09452890547641228,
+          "te": 0.1635453097170536,
+          "utr-vep": 1.561256178547338,
+          "traitgym-vep": -0.3819462055533869
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.005380996177828929,
+          "mirna-target": -0.0012567203654621508,
+          "mrl-sugimoto": 0.043082221942334,
+          "rna-lifecycle-ietswaart": -0.00015809749082236943,
+          "rna-loc-fazal": -0.0038476471809025434,
+          "rnahl-human": 0.007637907144315226,
+          "rnahl-mouse": 0.005408836374777293,
+          "translation-efficiency-human": 0.008256854138808797,
+          "utr-variants-bohn-utr5": 0.08174762106580295,
+          "vep-traitgym-mendelian": -0.03612136084157428
+        }
+      },
+      "five_fold": {
+        "validation_z": 0.23013115326105107,
+        "validation_z_by_seed": {
+          "2541": 0.14349746718191547,
+          "413": 0.062264369660958385,
+          "2547": 0.4846316229402794
+        },
+        "validation_z_by_dataset": {
+          "eclip-binding-hepg2": 0.01192346480673935,
+          "mirna-target": -0.10864744136732314,
+          "vep-traitgym-mendelian": -0.2188090341114957,
+          "utr-variants-bohn-utr5": 1.561256178547338,
+          "rna-lifecycle-ietswaart": -0.007510907975867879,
+          "rna-loc-fazal": -0.0876976506963717,
+          "rnahl-human": 0.10859296026397451,
+          "rnahl-mouse": 0.08046485068885005,
+          "translation-efficiency-human": 0.1635453097170536,
+          "mrl-sugimoto": 0.6625915549529751
+        },
+        "validation_z_by_source": {
+          "eclip": 0.01192346480673935,
+          "mirna-target": -0.10864744136732314,
+          "traitgym-vep": -0.2188090341114957,
+          "utr-vep": 1.561256178547338,
+          "rna-lifecycle-ietswaart": -0.007510907975867879,
+          "rna-loc-fazal": -0.0876976506963717,
+          "rnahl": 0.09452890547641228,
+          "te": 0.1635453097170536,
+          "mrl-sugimoto": 0.6625915549529751
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.0019299367423821613,
+          "mirna-target": -0.0038411505931700415,
+          "vep-traitgym-mendelian": -0.019301249065385242,
+          "utr-variants-bohn-utr5": 0.08174762106580295,
+          "rna-lifecycle-ietswaart": -0.00045635727207145777,
+          "rna-loc-fazal": -0.004904375982979807,
+          "rnahl-human": 0.007637907144315226,
+          "rnahl-mouse": 0.005408836374777293,
+          "translation-efficiency-human": 0.008256854138808797,
+          "mrl-sugimoto": 0.043082221942334
+        }
+      }
+    }
+  },
+  "direction_reversals": {
+    "B-B0": [
+      "source/validation_z/mirna-target",
+      "source/validation_z/rna-lifecycle-ietswaart",
+      "dataset/validation_z/mirna-target",
+      "dataset/validation_z/rna-lifecycle-ietswaart",
+      "dataset/micro_auprc/rna-lifecycle-ietswaart",
+      "target_seed/auprc/eclip-binding-hepg2/target_DDX55/413",
+      "target_seed/auprc/eclip-binding-hepg2/target_EIF3H/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_HLTF/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_IGF2BP1/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_LARP4/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_PCBP2/413",
+      "target_seed/auprc/eclip-binding-hepg2/target_PCBP2/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_PCBP2/2547",
+      "target_seed/auprc/mirna-target/target_hsa-let-7b-5p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-17-5p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-193b-3p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-193b-3p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-193b-3p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-20a-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-26a-5p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-30c-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-320a-3p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-484/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-615-3p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-615-3p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-93-5p/2547",
+      "target_seed/micro_auprc/rna-lifecycle-ietswaart/target/2541",
+      "target_seed/auprc/vep-traitgym-mendelian/target/413"
+    ],
+    "A-B0": [
+      "source/validation_z/eclip",
+      "source/validation_z/rna-lifecycle-ietswaart",
+      "source/validation_z/rna-loc-fazal",
+      "dataset/validation_z/eclip-binding-hepg2",
+      "dataset/validation_z/rna-lifecycle-ietswaart",
+      "dataset/validation_z/rna-loc-fazal",
+      "dataset/micro_auprc/rna-lifecycle-ietswaart",
+      "dataset/micro_auprc/rna-loc-fazal",
+      "target_seed/auprc/eclip-binding-hepg2/target_AKAP1/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_AKAP1/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_DDX3X/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_DDX55/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_FXR2/413",
+      "target_seed/auprc/eclip-binding-hepg2/target_IGF2BP1/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_LIN28B/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_LSM11/413",
+      "target_seed/auprc/eclip-binding-hepg2/target_LSM11/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_PABPN1/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_PRPF4/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-103a-3p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-103a-3p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-122-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-16-5p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-17-5p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-17-5p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-193b-3p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-194-5p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-194-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-19b-3p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-21-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-30c-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-320a-3p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-615-3p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-93-5p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-93-5p/2541",
+      "target_seed/micro_auprc/rna-lifecycle-ietswaart/target/413",
+      "target_seed/micro_auprc/rna-lifecycle-ietswaart/target/2547",
+      "target_seed/auprc/utr-variants-bohn-utr5/target/2541"
+    ],
+    "B-A": [
+      "target_seed/auprc/eclip-binding-hepg2/target_AKAP1/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_DDX55/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_EIF3H/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_G3BP1/413",
+      "target_seed/auprc/eclip-binding-hepg2/target_HLTF/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_LSM11/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_LSM11/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_PABPN1/2541",
+      "target_seed/auprc/eclip-binding-hepg2/target_PPIG/2547",
+      "target_seed/auprc/eclip-binding-hepg2/target_SND1/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-122-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-16-5p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-186-5p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-186-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-193b-3p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-19a-3p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-20a-5p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-20a-5p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-26a-5p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-320a-3p/2541",
+      "target_seed/auprc/mirna-target/target_hsa-miR-320a-3p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-484/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-615-3p/2547",
+      "target_seed/auprc/mirna-target/target_hsa-miR-92a-3p/413",
+      "target_seed/auprc/mirna-target/target_hsa-miR-93-5p/2547",
+      "target_seed/micro_auprc/rna-loc-fazal/target/413",
+      "target_seed/micro_auprc/rna-loc-fazal/target/2547"
+    ]
+  },
+  "utr5_contribution": {
+    "pair": "B-B0",
+    "source": "utr-vep",
+    "source_count": 9,
+    "fast": {
+      "source_delta_z": 0.9215940811926812,
+      "contribution_z": 0.10239934235474235,
+      "overall_delta_z": 0.20143235527532663,
+      "share_of_overall_delta": 0.5083559799257592
+    },
+    "five_fold": {
+      "source_delta_z": 0.7684942688255337,
+      "contribution_z": 0.08538825209172597,
+      "overall_delta_z": 0.16502084540785075,
+      "share_of_overall_delta": 0.5174391870353592
+    }
+  }
+}

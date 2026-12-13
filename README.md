@@ -77,7 +77,7 @@ B 第二种子因预设限时在 970 步正常结束，主程序 29:54.2；公�
 
 [成熟对照与逐数据集差值](experiments/pretraining/mature-controls.csv) · [对照协议与哈希](experiments/pretraining/mature-controls.json)
 
-SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查，两个训练种子的对照已入队。历史 20k 的完整官方结果见上。B0、A、B 的两个训练种子均已完成 900 步验证。B0、A、B 的种子 0 和 B0 的种子 1 均已完成 1,800 步验证，A 种子 1 正在同档续训，之后接续 B 种子 1；E 与 F 的两个种子也已入队。新的从头训练对照会继续到共同的更深步数，最后锁定同档候选和 B0，双方各做 336 项保留验证与 790 项官方测试。已知的官网原版 0.8506 与上面的本地验证 z 属于不同口径。
+SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查，两个训练种子的对照已入队。历史 20k 的完整官方结果见上。B0、A、B 的两个训练种子均已完成 900 步验证。B0、A、B 的种子 0 和 B0 的种子 1 均已完成 1,800 步验证，A 种子 1 已完成同档训练并正在验证，之后接续 B 种子 1；E 与 F 的两个种子也已入队。新的从头训练对照会继续到共同的更深步数，最后锁定同档候选和 B0，双方各做 336 项保留验证与 790 项官方测试。已知的官网原版 0.8506 与上面的本地验证 z 属于不同口径。
 
 基线和候选使用同一数据协议、初始化种子、学习率日程及验证划分。验证集负责选择方案，测试成绩在方案锁定后确认。数据准备和基准评测耗时另外记录。
 
@@ -151,14 +151,33 @@ G 的动量教师与跨步负样本队列方案已条件预注册，完整在线
 
 总体方向一致，差值幅度缩小约 34–39%，个别来源和划分发生反转。此为事后敏感性诊断，不足以判断后续排名或解释全部因果。主分析继续使用既定的同档快速探针与两训练种子 2,700 步规则。
 
-同条件的 **1,800 步三臂五折探针诊断已于悉尼时间 12 月 13 日 18:24 启动**，使用 8 个低优先级 CPU 工作线程，双卡预训练继续运行。这是在观察到 B−B0 为 +0.201432、UTR5 约占总差 51% 后补做的事后检查，计划重拟合 396 项、原样复用 36 项回归，单列 UTR5 贡献和来源反转。当前仅代码与输入核验通过，尚无五折成绩；不改变主排名、七个保留划分和正式测试规则。[独立协议](experiments/pretraining/probe-sensitivity-1800.md) · [输入锁](experiments/pretraining/probe-sensitivity-1800-input-lock.json) · [代码与输入独立审查](experiments/pretraining/probe-sensitivity-1800-preflight-independent-audit.json) · [执行入口](experiments/pretraining/probe_sensitivity_1800.py)
-
 <details>
-<summary>展开五折探针诊断图与明细</summary>
+<summary>展开 900 步五折探针诊断图与明细</summary>
 
 ![训练集内五折选择C的验证敏感性](experiments/pretraining/probe-sensitivity-comparison.svg)
 
 [诊断协议](experiments/pretraining/probe-sensitivity.md) · [全部 531 项比较](experiments/pretraining/probe-sensitivity-comparisons-531.csv) · [来源、划分和 C 分布](experiments/pretraining/probe-sensitivity-note.md) · [诊断摘要与哈希](experiments/pretraining/probe-sensitivity-summary.json)
+
+</details>
+
+**1,800 步的事后五折检查也已完成。** 三臂均为训练种子 0，使用同一权重、特征及三个探索划分；396 项分类与多标签指标重新拟合，36 项回归原样复用，468 个标签级 C 选择记录均无迭代触限。CPU 服务实测 **41:36.7**，全部 404 个结果哈希通过核验。
+
+| 验证 z 配对差 · 1,800 步 | 固定 C=1 | 五折选 C |
+|---|---:|---:|
+| **B − B0** | **+0.201432** | **+0.165021** |
+| A − B0 | −0.029304 | −0.065110 |
+| B − A | +0.230736 | +0.230131 |
+
+B−B0 的差值缩小 **18.1%**，三个划分均继续为正。UTR5 在总差中的贡献从 **+0.102399 降至 +0.085388 z**，占比从 50.84% 变为 51.74%；miRNA 和 RNA-Lifecycle 的来源差方向发生反转。该诊断支持继续检验 B，不能据此认定最终方案或全榜排名。它是在观察到快速探针差值后提出的检查，未使用七个保留划分或测试成绩，双训练种子 2,700 步的主选型规则保持不变。
+
+<details>
+<summary>展开 1,800 步五折检查的图、原始回执和独立核验</summary>
+
+![1800步官方C选择敏感性](experiments/pretraining/probe-sensitivity-1800-comparison.svg)
+
+[三臂原始 144 项回执](experiments/pretraining/probe-sensitivity-1800/) · [全部 531 项比较](experiments/pretraining/probe-sensitivity-1800-comparisons-531.csv) · [来源、划分、C 分布与 UTR5 贡献](experiments/pretraining/probe-sensitivity-1800-note.md) · [摘要](experiments/pretraining/probe-sensitivity-1800-summary.json) · [结果独立核验](experiments/pretraining/probe-sensitivity-1800-result-independent-audit.json) · [发布校验清单](experiments/pretraining/probe-sensitivity-1800-manifest.json)
+
+[事后协议](experiments/pretraining/probe-sensitivity-1800.md) · [输入锁](experiments/pretraining/probe-sensitivity-1800-input-lock.json) · [执行入口](experiments/pretraining/probe_sensitivity_1800.py) · [代码与输入审查](experiments/pretraining/probe-sensitivity-1800-preflight-independent-audit.json) · [报告代码审查](experiments/pretraining/probe-sensitivity-1800-report-independent-audit.json)
 
 </details>
 
