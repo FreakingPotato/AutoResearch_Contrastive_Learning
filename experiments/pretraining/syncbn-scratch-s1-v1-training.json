@@ -1,0 +1,329 @@
+{
+  "experiment": "syncbn-scratch-s1-v1",
+  "method": "D",
+  "training_seed": 1,
+  "initial_checkpoint_capture": {
+    "step": 0,
+    "checkpoint_sha256": "ea4d7c5faf9519baa708425d8ff1c0f67fac3c44076e7face92c86f43acd4354",
+    "actual_start_utc": "2026-12-13T13:00:21+00:00",
+    "initial_state_hashes": {
+      "encoder": "131f9203562a9d62276bc30e4bf5641eb0271bc51129c4bc9705142198c7894b",
+      "head_parameters": "2c64c65bfc95ad33499d781c221d53f22736c6911fb7a8e85c086b0b1a54e870",
+      "head_state": "978be40dc309a498f808dc0eef06a8e822a7e991b30a5a12f06c62361dbb1d25"
+    },
+    "model_state_tensors": 85,
+    "optimizer_params": 79,
+    "optimizer_initial_state_entries": 0,
+    "checkpoint_and_cpu_b0_model_states_equal": true,
+    "rank_rng_fields": [
+      "cuda",
+      "numpy",
+      "python",
+      "torch"
+    ],
+    "bn_modules": [
+      "layers.1",
+      "layers.3"
+    ],
+    "initial_lr": [
+      0.0001,
+      0.0001
+    ],
+    "sources": {
+      "train.py": "148e7950d5518fcd78dfe4a16c04ccaab912d26266c088e6ffa9e5bae9d7fb40",
+      "sync_projector_bn.py": "3f14f2382cea577144651e06d939aace5dda357761b5e08792bc4e4460b8c5da",
+      "further_train.py": "2270dd34292ee4a9a16a61ebc51b0cdaf5fca26d9eb971ffcb99d4a597b09e08"
+    }
+  },
+  "scored_step_900": {
+    "checkpoint": {
+      "file": "runs/syncbn-scratch-s1-v1/step-00900.ckpt",
+      "bytes": 129400038,
+      "sha256": "08c89bfcb980610a2bbffac5e1a688e0b0bdbc25cfb0869a225bac4bbabc946b",
+      "git_blob_sha1": "54bd4ee8fdf0105a1e7a5fa3767d84537752e828"
+    },
+    "progress": {
+      "step": 900,
+      "elapsed_seconds": 1588.4987040839624,
+      "startup_seconds": 3.6065763980150223,
+      "train_seconds": 1581.4015624611638,
+      "data_seconds": 6.154486055485904,
+      "checkpoint_seconds": 3.3053085217252374,
+      "pairs": 56700,
+      "nt": 230512568,
+      "ortho": 20415
+    },
+    "encoder_update": {
+      "sha256": "dd55fcd612d4900151d137dfeea47b372d5dc2aeeffb2534966d0984b7a68757",
+      "changed_elements": 10179069,
+      "delta_l2": 23.41222968507607,
+      "relative_delta_l2": 0.030764721027450814
+    },
+    "changed_encoder_groups": [
+      "embedding",
+      "layers.0",
+      "layers.1",
+      "layers.2",
+      "layers.3",
+      "layers.4",
+      "layers.5",
+      "norm_f"
+    ],
+    "changed_head_state_tensors": 15,
+    "head_state_sha256": "9d299d49ffbbc992392983565a37b225c36877f17baebe182d4b10c0bf623a07",
+    "optimizer_states": 79,
+    "adamw_step_all_parameters": 900,
+    "lr": [
+      0.0005050000000000009,
+      0.0005050000000000009
+    ],
+    "bn_updates_per_layer": {
+      "layers.1": 1800,
+      "layers.3": 1800
+    }
+  },
+  "terminal_training": {
+    "checkpoint": {
+      "file": "runs/syncbn-scratch-s1-v1/final.ckpt",
+      "bytes": 129400230,
+      "sha256": "0e9ec571339ae68dfebd597bdbb31a57514edac163de2b71a74160cd52c9839f",
+      "git_blob_sha1": "8db29353c607fd1d39adef1f9c7ff0321f5c3a3b"
+    },
+    "progress": {
+      "step": 1000,
+      "elapsed_seconds": 1765.259622267913,
+      "startup_seconds": 3.6065763980150223,
+      "train_seconds": 1755.8254732342903,
+      "data_seconds": 6.168187133967876,
+      "checkpoint_seconds": 4.0703576758969575,
+      "pairs": 63000,
+      "nt": 256137751,
+      "ortho": 22687
+    },
+    "encoder_update": {
+      "sha256": "b54d1f589dadff496561251d779ea3839e27103f75d8ed1bf540e5e323a3076d",
+      "changed_elements": 10179071,
+      "delta_l2": 26.133321614767407,
+      "relative_delta_l2": 0.034340358001504784
+    },
+    "changed_encoder_groups": [
+      "embedding",
+      "layers.0",
+      "layers.1",
+      "layers.2",
+      "layers.3",
+      "layers.4",
+      "layers.5",
+      "norm_f"
+    ],
+    "changed_head_state_tensors": 15,
+    "head_state_sha256": "b485dd127c493a6f7a3cfd74586cb204972f16c530b09b97860ecdab7295ff4d",
+    "optimizer_states": 79,
+    "adamw_step_all_parameters": 1000,
+    "lr": [
+      0.0005500000000000012,
+      0.0005500000000000012
+    ],
+    "bn_updates_per_layer": {
+      "layers.1": 2000,
+      "layers.3": 2000
+    }
+  },
+  "actual_terminal_state": {
+    "stop_reason": "target_steps",
+    "completed_run_elapsed_seconds": 1765.7389203549828,
+    "rank_syncbn_receipts": [
+      {
+        "head_state_sha256": "b485dd127c493a6f7a3cfd74586cb204972f16c530b09b97860ecdab7295ff4d",
+        "peak_allocated_mib": 19581.2451171875,
+        "peak_reserved_mib": 23572.0
+      },
+      {
+        "head_state_sha256": "b485dd127c493a6f7a3cfd74586cb204972f16c530b09b97860ecdab7295ff4d",
+        "peak_allocated_mib": 19580.076171875,
+        "peak_reserved_mib": 23070.0
+      }
+    ]
+  },
+  "same_seed_b0_matching_logged_counter_rows": 48,
+  "validation": {
+    "z": 0.5190939960654749,
+    "step": 900,
+    "units": 144,
+    "same_seed_b0_z": 0.40721600880789266,
+    "same_seed_d_minus_b0": {
+      "delta_z": 0.11187798725758225,
+      "split_seeds": {
+        "413": 0.01862340526155943,
+        "2541": 0.015315389909792747,
+        "2547": 0.30169516660139456
+      },
+      "sources": {
+        "eclip": -0.013504787480163935,
+        "mirna-target": -0.0630982894193601,
+        "mrl-sugimoto": -0.2193136550898697,
+        "rna-lifecycle-ietswaart": -0.16691027374892864,
+        "rna-loc-fazal": -0.1736433106979445,
+        "rnahl": -0.006477740465418787,
+        "te": 0.029622497326318425,
+        "traitgym-vep": 0.4252506161648982,
+        "utr-vep": 1.1949768287287093
+      }
+    },
+    "paired_seed_result": {
+      "mean_z": 0.5228282531665416,
+      "baseline_mean_z": 0.5222321113455872,
+      "mean_delta_z": 0.0005961418209543892,
+      "deltas_by_training_seed": {
+        "0": {
+          "delta_z": -0.11068570361567347,
+          "split_seeds": {
+            "413": -0.14478064333678273,
+            "2541": -0.027435399619960287,
+            "2547": -0.15984106789027738
+          },
+          "sources": {
+            "eclip": -0.0601205739948491,
+            "mirna-target": -0.20012541671924847,
+            "mrl-sugimoto": -0.24403719457783865,
+            "rna-lifecycle-ietswaart": -0.05890622547764538,
+            "rna-loc-fazal": -0.08395534614188042,
+            "rnahl": -0.07721144352960198,
+            "te": -0.05184753036864039,
+            "traitgym-vep": 0.2314556686739783,
+            "utr-vep": -0.451423270405335
+          }
+        },
+        "1": {
+          "delta_z": 0.11187798725758225,
+          "split_seeds": {
+            "413": 0.01862340526155943,
+            "2541": 0.015315389909792747,
+            "2547": 0.30169516660139456
+          },
+          "sources": {
+            "eclip": -0.013504787480163935,
+            "mirna-target": -0.0630982894193601,
+            "mrl-sugimoto": -0.2193136550898697,
+            "rna-lifecycle-ietswaart": -0.16691027374892864,
+            "rna-loc-fazal": -0.1736433106979445,
+            "rnahl": -0.006477740465418787,
+            "te": 0.029622497326318425,
+            "traitgym-vep": 0.4252506161648982,
+            "utr-vep": 1.1949768287287093
+          }
+        }
+      }
+    },
+    "evaluation_wall_seconds": 441.0
+  },
+  "score_files": 22,
+  "unchanged_score_files": 21,
+  "curve_points": 926,
+  "plotted_data_vertices": 2778,
+  "paired_points": 10,
+  "report_artifacts": {
+    "public-status.json": {
+      "file": "evaluation/report/public-status.json",
+      "bytes": 62001,
+      "sha256": "2a1d0b611e466503b3e523ef28da1a1085e8f5d2264e8b783eb32559c4d85b0c",
+      "git_blob_sha1": "026c6214ac10ea97ee522c5e25290ceffa5322e4"
+    },
+    "public-time-to-performance.json": {
+      "file": "evaluation/report/public-time-to-performance.json",
+      "bytes": 229811,
+      "sha256": "ddc1ca35e22afb390a53171966eec1e839cb76f287b666300537a68bd880eeae",
+      "git_blob_sha1": "db38ab82099b5651b5fc52f092fa7613bc2df634"
+    },
+    "performance.svg": {
+      "file": "evaluation/report/performance.svg",
+      "bytes": 109374,
+      "sha256": "b2777a3260139d48b970eb5db0ec155af86864ab2fe75dc0d66e08cdf739542f",
+      "git_blob_sha1": "a2eb7cbaa425095037804dc3d10ea5626a6d6e1e"
+    },
+    "performance.png": {
+      "file": "evaluation/report/performance.png",
+      "bytes": 157616,
+      "sha256": "757acb74d2d5e90c171a0078358f03caef803f96a3e3ced0588120fb3da54966",
+      "git_blob_sha1": "85367e22182553af56221e6936be1ec132161874"
+    },
+    "current-training-curves.json": {
+      "file": "evaluation/report/current-training-curves.json",
+      "bytes": 915345,
+      "sha256": "3c7e562a8993e84d54aed0b5d4d07697fb33a410ffe87c91319687c87857fbe1",
+      "git_blob_sha1": "d6ec832c9620560bb1d89b6df1dd9b83e7cfd53f"
+    },
+    "current-training-curves.csv": {
+      "file": "evaluation/report/current-training-curves.csv",
+      "bytes": 274960,
+      "sha256": "3857a7379a1b67c7206eacc9086b770388cfd1e78eb960d136084157abb720f0",
+      "git_blob_sha1": "a02ea8214a1c469d0db742e0400c5887108a8539"
+    },
+    "current-training-curves.svg": {
+      "file": "evaluation/report/current-training-curves.svg",
+      "bytes": 172153,
+      "sha256": "a5361ed1e891d15e9136bbe22615f2cf6cd76a96cfdebb19b265b8eaeb8f9d7b",
+      "git_blob_sha1": "f836f59a302e54ca46a1f432a0689868dab7782a"
+    },
+    "current-training-curves.png": {
+      "file": "evaluation/report/current-training-curves.png",
+      "bytes": 281228,
+      "sha256": "d9ae0bef730c79a0f74bbe5220dc34ad6be6d2bd64f07c0901cd586c5bca64e1",
+      "git_blob_sha1": "c79b2004f9450c76d35c796f8079d6449093cd14"
+    },
+    "public-current-training-curves.json": {
+      "file": "evaluation/report/public-current-training-curves.json",
+      "bytes": 50510,
+      "sha256": "bf841eaa2ac29781704a2c85c83202bd007f2df63f2ea1f4839b665b56df7039",
+      "git_blob_sha1": "d4e264605c59365abde2a19254b9908fcb35a148"
+    },
+    "paired-training-performance.json": {
+      "file": "evaluation/report/paired-training-performance.json",
+      "bytes": 92159,
+      "sha256": "6cbe22a37c468f93cfb8e1541a0c6efd343e674a686c22e7b0f56461d902d492",
+      "git_blob_sha1": "0fe590d260312b4534d82e45ef5d4330686490a0"
+    },
+    "paired-training-performance.csv": {
+      "file": "evaluation/report/paired-training-performance.csv",
+      "bytes": 18237,
+      "sha256": "4d1cb03e01a1edf9bb02b9983534577f8520a920270534519f78ef7b50edefc3",
+      "git_blob_sha1": "d236e7349509403e8e15908d8830185c2fc9737a"
+    },
+    "paired-training-performance.svg": {
+      "file": "evaluation/report/paired-training-performance.svg",
+      "bytes": 101967,
+      "sha256": "8730a6613fc281f5f10a9d4b4adc0b82bbbd746bf7b169d7fd6c440abaca414f",
+      "git_blob_sha1": "1c25c9f028b5df91d1a6951b60095ca13b77e64a"
+    },
+    "paired-training-performance.png": {
+      "file": "evaluation/report/paired-training-performance.png",
+      "bytes": 123886,
+      "sha256": "8bd2264bafee2675bece2745e9f1eacef1f1ffceed656db02652409f1a827dd1",
+      "git_blob_sha1": "2deb47ef0dcc9d75cbda5d6343ee65ecc70be2fa"
+    },
+    "paired-training-performance-manifest.json": {
+      "file": "evaluation/report/paired-training-performance-manifest.json",
+      "bytes": 1418,
+      "sha256": "347b4e43e8e11504664dc381cf10c44fc1089f18743f184c106ea6b590ca46c8",
+      "git_blob_sha1": "474b81adff299eb0cf4b078b7394f0718f35e3d1"
+    }
+  },
+  "new_raw": {
+    "file": "evaluation/report/public-results/syncbn-scratch-s1-v1.json",
+    "bytes": 37034,
+    "sha256": "1abb76bea64c1eda9587c4278eb587a4aede2d84afbe421b7f91c859ac94c25c",
+    "git_blob_sha1": "0503269d317033a686f978bfe5be5cb247fa10a5"
+  },
+  "new_shard": {
+    "file": "evaluation/report/public-current-training-curves/D-s1-d9cdb8324399.csv",
+    "bytes": 13399,
+    "sha256": "d9cdb832439912670dfafb2bb272647cd5d9f59f1b96d2e45f19b8a3f343fc70",
+    "git_blob_sha1": "4b55177811abcee415540822d0666d23b207b5f6"
+  },
+  "next_job": {
+    "experiment": "further-20k-b0-s20261213-v1",
+    "stage": "training",
+    "launcher_pid": 3432518,
+    "proc_start_ticks": "112155423"
+  }
+}
