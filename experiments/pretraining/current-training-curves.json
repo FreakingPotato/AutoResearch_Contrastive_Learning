@@ -2,8 +2,8 @@
   "scope": "Training-seed 0 and 1 checkpoint lineages with complete exact-step exploration validation.",
   "clock_basis": "Accumulated only along the scored parent chain. Terminal clocks are read from the checkpoint.",
   "points_basis": "Recorded training diagnostics. No resampling or smoothing.",
-  "plan_sha256": "55fe60d9e351107c3e43783326437e0a422ed9fcd93e4c2163dc19f2cc1c3d64",
-  "queue_state_sha256": "e04a5e1419ec0a34b43a28626403e0f6e1baf3cb1ec26226629f990a3b00680c",
+  "plan_sha256": "35a64900ed09227c2955ecf4e5897ba2d4dff7ebce0d891c6cb3a423c8322f84",
+  "queue_state_sha256": "7feed9c7bac3dfd2775276487230aeb89fea0b83545028528bed57cdb3e3904c",
   "validation_panel_sha256": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
   "probe_source_sha256": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
   "warmup_end_step": 2000,
@@ -1259,6 +1259,77 @@
       "end_step": 900,
       "cumulative_checkpoint_main_elapsed_seconds": 1615.6912173111923,
       "cumulative_training_loop_seconds": 1607.5942078842781
+    },
+    {
+      "chain": "joint-lse-stop-scratch-s1-v1",
+      "method": "F",
+      "training_seed": 1,
+      "loss_family": "joint",
+      "segments": [
+        {
+          "run": "joint-lse-stop-scratch-s1-v1",
+          "parent_run": null,
+          "start_step": 0,
+          "scored_step": 900,
+          "scored_checkpoint": {
+            "file": "runs/joint-lse-stop-scratch-s1-v1/step-00900.ckpt",
+            "sha256": "5415e872ea5f92da3cb71f4141c4ba5409964d1f80dbebbf216200881f0a504a"
+          },
+          "final_checkpoint": {
+            "file": "runs/joint-lse-stop-scratch-s1-v1/final.ckpt",
+            "sha256": "6802e2f9ba4f5a58f5c485a3c90865f2511927bdc22171eef6a7b05baf0d6649"
+          },
+          "validation_receipt": {
+            "file": "runs/joint-lse-stop-scratch-s1-v1/panel/scores-exploration.json",
+            "sha256": "329f82e56069d1eda08e9fd691faccdc342c4b9ce6c4913c0819f29dca9c27ec"
+          },
+          "run_manifest": {
+            "file": "runs/joint-lse-stop-scratch-s1-v1/run.json",
+            "sha256": "df64b6aab0bcfc3e25dd49e75f97c10c52d50fe92c27e601404677bb3cf74c7b"
+          },
+          "training_summary": {
+            "file": "runs/joint-lse-stop-scratch-s1-v1/summary.json",
+            "sha256": "cf055ac94525b6e675e158829f618a9e5086fa3539cfb15333be9ec3f3e29fa7"
+          },
+          "training_metrics": {
+            "file": "runs/joint-lse-stop-scratch-s1-v1/metrics.jsonl",
+            "sha256": "4d0d556a03cba0dd48610b32e49331a41a474a8a5cf008de9b46c0f61a1b7318"
+          },
+          "scored_checkpoint_progress": {
+            "step": 900,
+            "elapsed_seconds": 1572.1280287010595,
+            "train_seconds": 1565.7577154312748,
+            "startup_seconds": 3.6232364990282804,
+            "checkpoint_seconds": 2.5682176118716598,
+            "data_seconds": 6.438101971521974,
+            "pairs": 56700,
+            "nt": 230512568,
+            "ortho": 20415
+          },
+          "discarded_tail": {
+            "from_step": 900,
+            "to_step": 1000,
+            "optimizer_steps": 100,
+            "elapsed_seconds": 174.93343481700867,
+            "train_seconds": 172.82411411823705,
+            "pairs": 6300,
+            "nt": 25625183,
+            "ortho": 2272
+          }
+        }
+      ],
+      "points_csv": {
+        "shard": "F-s1",
+        "first_data_row": 0,
+        "rows": 48,
+        "file": "public-current-training-curves/F-s1-6abc6e3518fa.csv",
+        "sha256": "6abc6e3518fa8158f788c1bc7b6e1c69b392b58c96075d706bc7d7b445d2a8c1",
+        "shard_rows": 48,
+        "bytes": 14806
+      },
+      "end_step": 900,
+      "cumulative_checkpoint_main_elapsed_seconds": 1572.1280287010595,
+      "cumulative_training_loop_seconds": 1565.7577154312748
     }
   ],
   "point_csv_columns": [
@@ -1283,7 +1354,7 @@
     "ortholog_pairs",
     "scored_checkpoint"
   ],
-  "point_count": 974,
+  "point_count": 1022,
   "point_csv_shards": {
     "B0-s0": {
       "file": "public-current-training-curves/B0-s0-f5e3886a0d13.csv",
@@ -1338,9 +1409,15 @@
       "sha256": "a06b2c3107e80f633c6b8c7068c064e1f793de405864ed2598c67a54b3e1105a",
       "rows": 48,
       "bytes": 14811
+    },
+    "F-s1": {
+      "file": "public-current-training-curves/F-s1-6abc6e3518fa.csv",
+      "sha256": "6abc6e3518fa8158f788c1bc7b6e1c69b392b58c96075d706bc7d7b445d2a8c1",
+      "rows": 48,
+      "bytes": 14806
     }
   },
   "point_csv_order": "Read the curves in array order and their zero-based point row slices without the CSV header.",
-  "native_snapshot_sha256": "cccf618227829fd205bc3b70187e3739413cb0f0ebac957977c9af2b508d73e1",
-  "native_csv_sha256": "9ea98992f7bde90dd84b9ce0ced1afc669cdd4ba685e3a99a852efd51a6479df"
+  "native_snapshot_sha256": "565f2ded52f770178591319effb506fa009ecf9f43ae85677959cec27367ed4d",
+  "native_csv_sha256": "6e8c5ec31b6b3ecef9119e2975ab643731a9849c94172c60580994ba229bceb1"
 }
