@@ -21,6 +21,7 @@ VARIANTS = {
     "sync_projector_bn": ("D Projection SyncBN", "#7352a4"),
     "padding_rebatch": ("E Nine-batch length grouping", "#497524"),
     "joint_lse_stop": ("F Joint logsumexp with stopped keys", "#9c507f"),
+    "momentum_queue": ("G Momentum teacher and queue", "#596629"),
     "joint_encoder": ("Joint encoder", "#816323"),
 }
 MARKERS = ("o", "s", "D", "^", "P", "v", "X")
@@ -83,8 +84,10 @@ def render_stage(measured, output, stage):
             ("checkpoint_step", "Further optimizer steps", 1, 0),
         )
     else:
-        title = "Orthrus mRNABench validation from scratch"
-        stem = "performance"
+        supplemental = stage == "e_walltime_diagnostic"
+        title = ("Orthrus E supplemental validation checkpoints" if supplemental
+                 else "Orthrus mRNABench validation from scratch")
+        stem = "performance-e-walltime" if supplemental else "performance"
         axis_specs = (
             ("checkpoint_train_seconds", "Cumulative training-stage time (min)", 60, 0),
             ("checkpoint_step", "Optimizer steps", 1, 0),
@@ -127,9 +130,13 @@ def main():
     data = json.loads(status.read_text())
     for stage in ("from_scratch", "further_from_20k"):
         measured = [row for row in data["experiments"]
-                    if row["stage"] == stage and row["validation_z"] is not None]
+                    if row["stage"] == stage and row["validation_z"] is not None and not row.get("e_walltime_protocol_sha256")]
         if measured:
             render_stage(measured, status.parent, stage)
+    supplemental = [row for row in data["experiments"]
+                    if row.get("e_walltime_protocol_sha256") and row["validation_z"] is not None]
+    if supplemental:
+        render_stage(supplemental, status.parent, "e_walltime_diagnostic")
 
 
 if __name__ == "__main__":

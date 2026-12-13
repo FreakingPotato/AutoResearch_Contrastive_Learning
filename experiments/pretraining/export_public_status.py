@@ -14,8 +14,10 @@ from panel_common import HERE, PANEL_SHA256, atomic_json, load_panel
 
 def encoded(value):
     data = json.dumps(value, indent=2, allow_nan=False, sort_keys=True) + "\n"
-    if "/home/" in data:
-        raise ValueError("The public artifact contains a local home-directory path.")
+    for literal in re.findall(r'"(?:[^"\\]|\\.)*"', data):
+        decoded = json.loads(literal)
+        if re.search(r"(?:^|\s)(?:/[^\s]+|[a-zA-Z]:[\\/]|\\\\|file://)", decoded) or "/home/" in decoded:
+            raise ValueError("The public artifact contains an absolute host path.")
     return data.encode()
 
 

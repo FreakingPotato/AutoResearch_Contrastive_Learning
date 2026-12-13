@@ -1867,10 +1867,10 @@ index deaa6eb..59ffe23 100644
      out.mkdir(exist_ok=True)
      path = out / "closeout.json"
 diff --git a/evaluation/plot_performance.py b/evaluation/plot_performance.py
-index 18239ef..acadb57 100644
+index 318e66f..d34dc43 100644
 --- a/evaluation/plot_performance.py
 +++ b/evaluation/plot_performance.py
-@@ -21,6 +21,7 @@ VARIANTS = {
+@@ -21,6 +21,7 @@
      "sync_projector_bn": ("D Projection SyncBN", "#7352a4"),
      "padding_rebatch": ("E Nine-batch length grouping", "#497524"),
      "joint_lse_stop": ("F Joint logsumexp with stopped keys", "#9c507f"),
@@ -1878,7 +1878,7 @@ index 18239ef..acadb57 100644
      "joint_encoder": ("Joint encoder", "#816323"),
  }
  MARKERS = ("o", "s", "D", "^", "P", "v", "X")
-@@ -83,8 +84,10 @@ def render_stage(measured, output, stage):
+@@ -83,8 +84,10 @@
              ("checkpoint_step", "Further optimizer steps", 1, 0),
          )
      else:
@@ -1891,7 +1891,7 @@ index 18239ef..acadb57 100644
          axis_specs = (
              ("checkpoint_train_seconds", "Cumulative training-stage time (min)", 60, 0),
              ("checkpoint_step", "Optimizer steps", 1, 0),
-@@ -123,9 +126,13 @@ def main():
+@@ -127,9 +130,13 @@
      data = json.loads(status.read_text())
      for stage in ("from_scratch", "further_from_20k"):
          measured = [row for row in data["experiments"]
