@@ -144,6 +144,8 @@ G 的动量教师与跨步负样本队列方案已条件预注册，完整在线
 
 总体方向一致，差值幅度缩小约 34–39%，个别来源和划分发生反转。此为事后敏感性诊断，不足以判断后续排名或解释全部因果。主分析继续使用既定的同档快速探针与两训练种子 2,700 步规则。
 
+同条件的 **1,800 步三臂五折探针诊断已于悉尼时间 12 月 13 日 18:24 启动**，使用 8 个低优先级 CPU 工作线程，双卡预训练继续运行。这是在观察到 B−B0 为 +0.201432、UTR5 约占总差 51% 后补做的事后检查，计划重拟合 396 项、原样复用 36 项回归，单列 UTR5 贡献和来源反转。当前仅代码与输入核验通过，尚无五折成绩；不改变主排名、七个保留划分和正式测试规则。[独立协议](experiments/pretraining/probe-sensitivity-1800.md) · [输入锁](experiments/pretraining/probe-sensitivity-1800-input-lock.json) · [代码与输入独立审查](experiments/pretraining/probe-sensitivity-1800-preflight-independent-audit.json) · [执行入口](experiments/pretraining/probe_sensitivity_1800.py)
+
 <details>
 <summary>展开五折探针诊断图与明细</summary>
 
