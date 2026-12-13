@@ -266,7 +266,7 @@ B 的双种子均分在 900 步尚未达标，在 1,800 步首次观测达到均
 
 本次新增 **396 项分类拟合、468 项标签级 C 选择**，复用旧 B 种子 0 的 144 项以及其余三格的 36 项 RidgeCV，每种探针四格共 **576 项观测**。四格全部 624 项标签级 C 记录均未触及迭代上限。新增拟合墙时 **38:38.2**，使用 16 个 CPU 工作线程、nice 10，CUDA 禁用。独立复算通过后已释放 80 个本次私有输入链接，原始特征、权重及全部结果保留。[结果说明与全部来源表](experiments/pretraining/probe-sensitivity-time-to-performance/note.md) · [531 项比较 CSV](experiments/pretraining/probe-sensitivity-time-to-performance/comparisons.csv) · [汇总](experiments/pretraining/probe-sensitivity-time-to-performance/summary.json) · [独立结果复核](experiments/pretraining/probe-sensitivity-time-to-performance/independent-audit.json) · [完成清单](experiments/pretraining/probe-sensitivity-time-to-performance/completion.json)
 
-另于 **2026-12-13 14:52:45 UTC** 锁定一项从头训练 **2,700 步**的事后敏感性诊断，检查同档 A/B/B0 排序对官方训练内五折选 C 的依赖。固定三法、两个训练种子和原三个探索划分，拟新增 A/B 四格 **528 项分类拟合**并复用 **48 项 RidgeCV**，B0 两格复用已完成的 288 项五折结果，每种探针六格共 864 项观测。该诊断已见过固定 C 结果，主比较为 B−A，另报 A−B0、B−B0 及全部来源差异；不改变本轮选型、训练队列或保留验证和测试。源码与输入锁已独立核验通过，准备启动新拟合。[固定协议](experiments/pretraining/probe-sensitivity-2700.md) · [拟合前证据快照](experiments/pretraining/probe-sensitivity-2700-evidence.json) · [诊断脚本](experiments/pretraining/probe_sensitivity_2700.py) · [固定输入锁](experiments/pretraining/probe-sensitivity-2700/input-lock.json) · [拟合前独立审核](experiments/pretraining/probe-sensitivity-2700/input-independent-audit.json)
+另于 **2026-12-13 14:52:45 UTC** 锁定一项从头训练 **2,700 步**的事后敏感性诊断，检查同档 A/B/B0 排序对官方训练内五折选 C 的依赖。固定三法、两个训练种子和原三个探索划分，拟新增 A/B 四格 **528 项分类拟合**并复用 **48 项 RidgeCV**，B0 两格复用已完成的 288 项五折结果，每种探针六格共 864 项观测。该诊断已见过固定 C 结果，主比较为 B−A，另报 A−B0、B−B0 及全部来源差异；不改变本轮选型、训练队列或保留验证和测试。源码与输入锁独立核验并公开后，已于 **2026-12-13 15:03:45 UTC** 启动，使用 16 个 CPU 工作线程、nice 10，CUDA 禁用。[固定协议](experiments/pretraining/probe-sensitivity-2700.md) · [拟合前证据快照](experiments/pretraining/probe-sensitivity-2700-evidence.json) · [诊断脚本](experiments/pretraining/probe_sensitivity_2700.py) · [固定输入锁](experiments/pretraining/probe-sensitivity-2700/input-lock.json) · [拟合前独立审核](experiments/pretraining/probe-sensitivity-2700/input-independent-audit.json) · [实际启动回执](experiments/pretraining/probe-sensitivity-2700/launch-receipt.json)
 
 [原始四格收据](experiments/pretraining/probe-sensitivity-time-to-performance/) · [事后检查协议](experiments/pretraining/probe-sensitivity-time-to-performance.md) · [冻结输入](experiments/pretraining/probe-sensitivity-time-to-performance/input-lock.json) · [执行脚本](experiments/pretraining/probe_sensitivity_time_to_performance.py) · [输入审计](experiments/pretraining/probe-sensitivity-time-to-performance-input-independent-audit.json) · [启动记录](experiments/pretraining/probe-sensitivity-time-to-performance/launch.json)
 
@@ -542,6 +542,7 @@ A7 用指数滑动平均的教师网络监督同一向量的另一个扰动视�
 | 多标签 | 1.8948 | 1.5389 | +0.3559 | 10 / 10 |
 
 两套权重各 660 条历史测试指标，按相同数据集、目标、划分和种子配对。预训练语料不同。完整 [mRNABench 总榜](https://taykhoomdalal.github.io/mRNABench/leaderboard/) 还需回归分项，这里不推算总榜成绩。
+
 
 
 
