@@ -1,0 +1,2689 @@
+diff --git a/adaptive_evidence.py b/adaptive_evidence.py
+index 252f01b..08a9319 100644
+--- a/adaptive_evidence.py
++++ b/adaptive_evidence.py
+@@ -16,14 +16,14 @@ PANEL = HERE / "evaluation" / "panel.json"
+ PROBE = HERE / "evaluation" / "validation_probe.py"
+ METHOD_ENTRY = {"B0": "train.py", "A": "differentiable_gather.py",
+                 "B": "single_logsumexp.py", "D": "sync_projector_bn.py", "E": "padding_rebatch.py",
+-                "F": "joint_lse_stop.py"}
++                "F": "joint_lse_stop.py", "G": "momentum_queue_g.py"}
+ METHOD_LOSS = {
+     "B0": "upstream_dcl", "A": "dcl_differentiable_gather",
+     "B": "dcl_differentiable_gather_single_logsumexp", "D": "upstream_dcl", "E": "upstream_dcl",
+-    "F": "dcl_stop_key_single_logsumexp",
++    "F": "dcl_stop_key_single_logsumexp", "G": "momentum_queue_dcl",
+ }
+ METHOD_STEM = {"B0": "baseline", "A": "gather", "B": "joint-lse", "D": "syncbn", "E": "padding",
+-               "F": "joint-lse-stop"}
++               "F": "joint-lse-stop", "G": "momentum-queue"}
+ F_LOSS = {"type": METHOD_LOSS["F"], "temperature": 0.1, "ortho_weight": 0.8}
+ F_PROTOCOL_SHA = "4ebabb44c3937a3efc2f50938fecc01df96ce71bc2b36b688fdbc8efae6c1b64"
+ FURTHER_ENTRY = {"B0": "further_train.py", "A": "further_train_a.py", "B": "further_train_b.py"}
+@@ -106,6 +106,11 @@ def _checkpoint_receipt(path, token):
+                 f"Invalid E window or rank-source evidence in {path}.")
+         proof["complete_source"] = expected
+         proof["rank_batch_chain_sha256"] = chains
++    if ckpt["metadata"].get("method") == "G":
++        from g_evidence import g_checkpoint
++
++        proof["g"] = g_checkpoint(ckpt, proof["encoder_sha256"])
++    require(file_token(path) == token, f"Checkpoint changed while auditing: {path}")
+     return proof
+ 
+ 
+@@ -265,6 +270,12 @@ class Stage:
+ 
+ def audit_stage(directory, plan, panel, job, state, previous, *, allow_nonmatching=False):
+     method = next((name for name, entry in METHOD_ENTRY.items() if entry == job.get("entry")), None)
++    if "e_walltime_protocol_sha256" in job:
++        from e_walltime import history, protocol_pin
++
++        require(method == "E" and any(job["id"] in row["jobs"] for row in history(plan)),
++                "E wall-time stage is missing its frozen appointment.")
++        protocol_pin(directory)
+     require(method is not None and state.get("status") == "complete" and state.get("definition") == job,
+             "Stage is not an accepted scratch training result.")
+     stage = directory / "runs" / job["id"]
+@@ -308,6 +319,12 @@ def audit_stage(directory, plan, panel, job, state, previous, *, allow_nonmatchi
+             "Run seed, objective, batch stream, or scheduler differs from its paired protocol.")
+     if method == "F":
+         require(manifest["loss"] == F_LOSS, "F uses a different registered objective or weighting.")
++    if method == "G":
++        from g_evidence import audit_g_stage, verify_g_admission
++
++        verify_g_admission(directory, plan, previous[stage_id("B0", 0, 900)])
++        parent = previous.get(job.get("parent"))
++        audit_g_stage(directory, stage, job, manifest, summary, receipt, parent)
+     require((manifest.get("projection_normalization", {}).get("type") == "SyncBatchNorm") == (method == "D"),
+             "Projection normalization is inconsistent with the named method.")
+     progress = receipt["progress"]
+@@ -338,7 +355,9 @@ def audit_stage(directory, plan, panel, job, state, previous, *, allow_nonmatchi
+         if job.get("post_lock_replication") is True:
+             require(lineage["parent_checkpoint_sha256"] == job["post_lock_parent_checkpoint_sha256"],
+                     "Post-lock continuation did not load the checkpoint recorded at admission.")
+-        pairs, nt, ortho = observed["pairs"], observed["nt"], observed["ortho"]
++        pairs, nt, ortho = (observed[key] for key in ("pairs", "nt", "ortho"))
++        if method == "G":
++            pairs, nt, ortho = (progress[key] - lineage["parent_progress"][key] for key in ("pairs", "nt", "ortho"))
+         parent_padded = lineage["parent_progress"].get("padded_nt")
+         padded = progress["padded_nt"] - parent_padded if parent_padded is not None else None
+     else:
+@@ -364,7 +383,7 @@ def paired_difference(baseline, candidate):
+     for key in baseline.rows:
+         require(all(baseline.rows[key][field] == candidate.rows[key][field] for field in PAIRING_FIELDS),
+                 f"Paired data or split differs for {key}.")
+-    if candidate.job.get("entry") in (METHOD_ENTRY["E"], METHOD_ENTRY["F"]):
++    if candidate.job.get("entry") in (METHOD_ENTRY["E"], METHOD_ENTRY["F"], METHOD_ENTRY["G"]):
+         require((baseline.pairs, baseline.nucleotides, baseline.ortho_pairs)
+                 == (candidate.pairs, candidate.nucleotides, candidate.ortho_pairs),
+                 "Candidate and B0 matched steps contain different original pair totals.")
+diff --git a/adaptive_planner.py b/adaptive_planner.py
+index 53afae5..9c86203 100644
+--- a/adaptive_planner.py
++++ b/adaptive_planner.py
+@@ -22,18 +22,24 @@ from adaptive_evidence import (
+     make_job, paired_difference, read_json, require, restore_step, stage_id, validate_d_diagnostic,
+     validate_e_preflight, validate_f_cpu, validate_further_receipt, validate_replication_suffix,
+ )
++from g_evidence import validate_g_preflight
++import e_walltime
+ 
+ RULE = "scheduler-plan.md"
+-RULE_SHA = "7874f6b3e24ee4cf1d2e68052edaa3fdafed52eea52cbeff220cb33cc45eb45a"
++RULE_SHA = "7a16e41cbe90cf0d5179dbb2b0ac29a641f804d54b45d5b7dde3a54c3e5e75fc"
+ BASE_JOB_COUNT = 20
++G_REVIEWED_JOB_COUNT = 29
++G_REVIEWED_ADMISSION_COUNT = 4
++G_ORIGINAL_PLAN_SHA = "55fe60d9e351107c3e43783326437e0a422ed9fcd93e4c2163dc19f2cc1c3d64"
+ LAST_STEP = 20_000
+ LONG_CURVE_START = 2700
+ FINAL_RESERVE = 6 * 3600
+ HANDOFF_SECONDS = 120
+ DISK_RESERVE = 8 * 1024**3
+ DISK_PER_JOB = 512 * 1024**2
++DISK_PER_G_JOB = 640 * 1024**2
+ TERMINAL = {"complete", "failed"}
+-METHODS = ("A", "B", "D", "E", "F")
++METHODS = ("A", "B", "D", "E", "F", "G")
+ RANK_TOL = 1e-10
+ 
+ 
+@@ -88,6 +94,69 @@ def normal_wall_estimate(path, state):
+     return max(2100, percentile + 60)
+ 
+ 
++def g_original_prefix(plan):
++    jobs = plan["jobs"]
++    admissions = plan["adaptive_admissions"]
++    prefix = {key: value for key, value in plan.items() if key != "adaptive_ranking"}
++    prefix["jobs"] = jobs[:G_REVIEWED_JOB_COUNT]
++    prefix["adaptive_admissions"] = admissions[:G_REVIEWED_ADMISSION_COUNT]
++    require(sha256(json_bytes(prefix)).hexdigest() == G_ORIGINAL_PLAN_SHA,
++            "The reviewed 29-job plan or its original decisions changed.")
++    tail = [job for job in jobs[G_REVIEWED_JOB_COUNT:] if not job.get("post_lock_replication")]
++    require(jobs[G_REVIEWED_JOB_COUNT:G_REVIEWED_JOB_COUNT + len(tail)] == tail,
++            "Post-lock replication is not a contiguous suffix.")
++    cursor = 0
++    decisions = {admission["id"] for admission in admissions[:G_REVIEWED_ADMISSION_COUNT]}
++    seen = {job["id"] for job in jobs[:G_REVIEWED_JOB_COUNT]}
++    for admission in admissions[G_REVIEWED_ADMISSION_COUNT:]:
++        identifiers = admission["jobs"]
++        group = tail[cursor:cursor + len(identifiers)]
++        require(identifiers and is_sha(admission["id"]) and admission["id"] not in decisions
++                and [job["id"] for job in group] == identifiers
++                and len(set(identifiers)) == len(identifiers) and not seen.intersection(identifiers),
++                "An adaptive append is missing, reordered or duplicated.")
++        seen.update(identifiers)
++        decisions.add(admission["id"])
++        method, kind = admission["method"], admission["kind"]
++        require(kind in {"append", "paired_curve", e_walltime.EVENT} and (method is None or method in METHODS),
++                "An append has an unregistered kind or method.")
++        if kind == e_walltime.EVENT:
++            cursor += len(group)
++            continue
++        for job in group:
++            arm = next((label for label, entry in METHOD_ENTRY.items() if job.get("entry") == entry), None)
++            if arm is None:
++                entry = job.get("entry")
++                tag = next((name.lower() for name, file in FURTHER_ENTRY.items() if entry == file), None)
++                require(tag and method is None and kind == "append"
++                        and job == {"id": f"further-20k-{tag}-s{FURTHER_SEED}-v1", "entry": entry,
++                                    "seed": FURTHER_SEED, "adaptive_decision_sha256": admission["id"]},
++                        "An appended warm-start job differs from its canonical definition.")
++                continue
++            step = restore_step(job, plan)
++            seed = job["seed"]
++            require(type(seed) is int and seed in (0, 1, 2) and type(step) is int
++                    and (step == LAST_STEP or step in range(900, LAST_STEP, 900))
++                    and (arm == method and kind == "append" and seed < 2 and step in (900, 1800, 2700)
++                         or kind == "paired_curve" and arm in {"B0", method})
++                    and job == {**make_job(arm, seed, step), "adaptive_decision_sha256": admission["id"]},
++                    "An adaptive stage differs from its registered method, seed, or parent.")
++        cursor += len(group)
++    require(cursor == len(tail), "The plan contains unrecorded adaptive jobs.")
++    e_walltime.history(plan)
++
++
++def allocated_run_bytes(root):
++    seen, total = set(), 0
++    for path in root.rglob("*"):
++        info = path.lstat()
++        identity = info.st_dev, info.st_ino
++        if stat.S_ISREG(info.st_mode) and identity not in seen:
++            total += info.st_blocks * 512
++            seen.add(identity)
++    return total
++
++
+ @dataclass
+ class Proposal:
+     action: str
+@@ -102,9 +171,15 @@ class Schedule:
+     def __init__(self, directory, plan_path, state_path, now):
+         self.directory = directory.resolve()
+         self.plan_path = plan_path.resolve()
++        self.state_path = state_path.resolve()
+         self.plan_bytes = self.plan_path.read_bytes()
+         self.plan_sha = sha256(self.plan_bytes).hexdigest()
+         self.plan = json.loads(self.plan_bytes)
++        g_original_prefix(self.plan)
++        if any(job.get("post_lock_replication") for job in self.plan["jobs"]):
++            require((self.directory / "finalizer-ready.json").is_file()
++                    and (self.directory / "gpu-released-for-replication.json").is_file(),
++                    "A replication suffix needs the frozen handoff and GPU-release receipt.")
+         self.state = read_json(state_path)
+         self.now = now
+         self.rules_sha = file_sha(self.directory / RULE)
+@@ -124,9 +199,18 @@ class Schedule:
+         self.remaining_time = self.deadline_delay - FINAL_RESERVE - sum(self.pending_cost(job) for job in self.pending)
+         self.duration_estimate = normal_wall_estimate(self.directory / "supervisor.log", self.state)
+         self.free_bytes = shutil.disk_usage(self.directory).free
++        self.disk_costs = {"ordinary": DISK_PER_JOB, "G": DISK_PER_G_JOB}
++        for name, job in self.jobs.items():
++            if self.done(name) and not job.get("archive"):
++                arm = "G" if job.get("entry") == METHOD_ENTRY["G"] else "ordinary"
++                self.disk_costs[arm] = max(self.disk_costs[arm], allocated_run_bytes(self.directory / "runs" / name))
+         self.evidence, self.blocked = {}, {}
+         self.reservations = {}
+         self._read_evidence()
++        events = e_walltime.history(self.plan)
++        self.e_terminal = recorded_e_terminal(self.directory / "adaptive-decisions.jsonl", events[0]["id"]) if events else None
++        if self.g_admitted():
++            self.g_budget_terminal = g_recorded_terminal(self, self.directory / "adaptive-decisions.jsonl")
+ 
+     def done(self, name):
+         return self.job_state.get(name, {}).get("status") in TERMINAL
+@@ -161,12 +245,18 @@ class Schedule:
+         return {"seed": seed, "step": step, "delta": delta, "baseline": b0.receipt(), "candidate": variant.receipt()}
+ 
+     def budget(self, jobs):
+-        return self.budget_slots(len(jobs))
++        return self.budget_slots(len(jobs), sum(job.get("entry") == METHOD_ENTRY["G"] for job in jobs))
+ 
+-    def budget_slots(self, slots):
++    def disk_need(self, slots, g_slots=0):
++        costs = getattr(self, "disk_costs", {"ordinary": DISK_PER_JOB, "G": DISK_PER_G_JOB})
++        g_pending = sum(job.get("entry") == METHOD_ENTRY["G"] for job in self.pending)
++        g_total = g_pending + g_slots
++        return DISK_RESERVE + (len(self.pending) + slots - g_total) * costs["ordinary"] + g_total * costs["G"]
++
++    def budget_slots(self, slots, g_slots=0):
+         if self.remaining_time < slots * self.job_budget:
+             return "Insufficient reserved time for the next complete group."
+-        if self.free_bytes < DISK_RESERVE + (len(self.pending) + slots) * DISK_PER_JOB:
++        if self.free_bytes < self.disk_need(slots, g_slots):
+             return "Insufficient free disk after checkpoint and evaluation allowance."
+         return None
+ 
+@@ -267,8 +357,16 @@ class Schedule:
+                 control = stage_id("B0", seed, step)
+                 if name in self.jobs:
+                     waiting |= not self.done(name)
++                    if method == "G" and self.done(name) and name not in self.evidence:
++                        self.blocked[name] = self.blocked.get(name, "Admitted G stage has no eligible exact checkpoint.")
+                     continue
+                 if parent not in self.jobs:
++                    if method == "G" and parent in self.blocked:
++                        self.blocked[name] = "An earlier G stage permanently blocked this seed."
++                    continue
++                if method == "G" and (self.done(parent) and parent not in self.evidence
++                                      or self.done(control) and control not in self.evidence):
++                    self.blocked[name] = "An exact G parent or same-step B0 comparison permanently failed."
+                     continue
+                 if not self.done(parent) or not self.done(control):
+                     waiting = True
+@@ -359,12 +457,84 @@ class Schedule:
+         return Proposal("append", "F passed the CPU reference and retains the complete seed-0 curve budget.",
+                         jobs, {"f_cpu_preflight": proof, "f_admission_budget": reserve}, method="F"), True
+ 
++    def g_admitted(self):
++        return any(job.get("entry") == METHOD_ENTRY["G"] for job in self.jobs.values())
++
++    def g_admission_budget(self):
++        originals = {method: self.uncommitted_screening(method) for method in ("D", "E", "F")}
++        screening = [make_job("G", seed, step) for seed in (0, 1) for step in (900, 1800, 2700)]
++        primary = 2 * remaining_rungs(LONG_CURVE_START)
++        slots = sum(map(len, originals.values())) + primary + len(screening)
++        g_slots = primary // 2 + len(screening)
++        return {"uncommitted_original_jobs": originals, "G_reserved_jobs": screening,
++                "primary_seed0_reserved_jobs": primary, "reserved_jobs": slots, "G_disk_slots": g_slots,
++                "required_time_seconds": slots * self.job_budget, "required_free_bytes": self.disk_need(slots, g_slots)}
++
++    def momentum_g(self):
++        first = [make_job("G", seed, 900) for seed in (0, 1)]
++        if self.g_admitted():
++            require(all(job["id"] in self.jobs for job in first), "G must begin with both registered seeds.")
++            return self.screening_extensions("G")
++        if (self.plan.get("adaptive_ranking") is not None or (self.directory / "finalizer-ready.json").exists()
++                or not any(job.get("entry") in METHOD_ENTRY.values() and restore_step(job, self.plan) <= LONG_CURVE_START
++                           for job in self.pending)):
++            self.blocked["G admission"] = "The original comparison window has closed."
++            return None, False
++        controls = [stage_id("B0", seed, step) for seed in (0, 1) for step in (900, 1800, 2700)]
++        if any(name not in self.jobs or (self.done(name) and name not in self.evidence) for name in controls):
++            self.blocked["G admission"] = "The full two-seed B0 comparison is unavailable."
++            return None, False
++        if controls[0] not in self.evidence:
++            self.blocked["G admission"] = "B0 seed 0 lacks its verified first checkpoint."
++            return None, False
++        reserve = self.g_admission_budget()
++        self.reservations["G"] = reserve
++        reason = self.budget_slots(reserve["reserved_jobs"], reserve["G_disk_slots"])
++        if reason:
++            self.blocked["G admission"] = reason
++            return None, False
++        try:
++            proof = validate_g_preflight(self.directory, self.evidence[controls[0]])
++        except (OSError, ValueError, KeyError, TypeError, RuntimeError, EOFError) as exc:
++            self.blocked["G admission"] = str(exc)
++            return None, False
++        return Proposal("append", "G passed its sealed two-GPU gate and retains the six-stage allowance.", first,
++                        {"g_preflight": proof, "g_admission_budget": reserve}, method="G"), True
++
++    def proposal_slots(self, proposal):
++        if proposal.action == e_walltime.EVENT:
++            budget = proposal.evidence["e_walltime"]["budget"]
++            return budget["total_unsubmitted_jobs"], budget["g_unsubmitted_jobs"]
++        if "g_preflight" in proposal.evidence:
++            reserve = proposal.evidence["g_admission_budget"]
++            return reserve["reserved_jobs"], reserve["G_disk_slots"]
++        jobs = proposal.jobs
++        ids = {job["id"] for job in jobs}
++        g_count = sum(job.get("entry") == METHOD_ENTRY["G"] for job in jobs)
++        if "f_cpu_preflight" in proposal.evidence:
++            slots = proposal.evidence["f_admission_budget"]["reserved_jobs"]
++        else:
++            slots = len(jobs)
++        if (self.g_admitted() and not self.plan.get("adaptive_ranking") and proposal.ranking is None
++                and proposal.action in {"append", "reclaim"}):
++            primary = remaining_rungs(LONG_CURVE_START)
++            if "f_cpu_preflight" not in proposal.evidence:
++                originals = {name for method in ("D", "E", "F") for name in self.uncommitted_screening(method)}
++                slots += 2 * primary + len(originals - ids)
++            if not getattr(self, "g_budget_terminal", None):
++                g_pending = sum(name not in ids for name in self.uncommitted_screening("G"))
++                slots += g_pending
++                g_count += g_pending + primary
++        if proposal.action in {"paired_curve", "reclaim"}:
++            slots += len(set(getattr(self, "e_open", ())) - ids)
++        return slots, g_count
++
+     def rank_methods(self):
+         formal = []
+         exploratory = []
+         for method in METHODS:
+             pairs = [pair for seed in (0, 1) if (pair := self.pair(method, seed, LONG_CURVE_START))]
+-            if not pairs:
++            if not pairs or (method == "G" and len(pairs) != 2):
+                 continue
+             deltas = [pair["delta"] for pair in pairs]
+             row = {
+@@ -397,6 +567,7 @@ class Schedule:
+             "optimizer_step": LONG_CURVE_START, "candidates": candidates,
+             "formal_two_seed_ranking": bool(formal), "attribution": attribution,
+             "dcl_factorial": factorial_differences(self.evidence),
++            "g_2700_paired_validation": [pair for seed in (0, 1) if (pair := self.pair("G", seed, LONG_CURVE_START))],
+             "selection_status": "directionally_positive" if candidates and candidates[0]["both_positive"] else "exploratory",
+         }
+ 
+@@ -429,14 +600,146 @@ class Schedule:
+             return "ready", deepest, added, evidence
+         return "at_limit", deepest, [], evidence
+ 
+-    def long_curve(self, ranking):
++    def curve_candidates(self, ranking):
+         candidates = ranking["candidates"]
+         last = next((event["method"] for event in reversed(self.plan.get("adaptive_admissions", []))
+                      if event["kind"] == "paired_curve"), None)
+         methods = [item["method"] for item in candidates]
+         if last in methods:
+             candidates = candidates[methods.index(last):]
+-        for row in candidates:
++        return candidates
++
++    def active_method(self, ranking):
++        return next((row["method"] for row in self.curve_candidates(ranking)
++                     if any(self.next_group(row["method"], seed)[0] != "blocked"
++                            for seed in row["eligible_seeds"])), None)
++
++    def primary_missing(self, method, frontier):
++        missing = []
++        while frontier < LAST_STEP:
++            frontier = next_step(frontier)
++            missing.extend(job for arm in ("B0", method)
++                           if (job := make_job(arm, 0, frontier))["id"] not in self.jobs)
++        return missing
++
++    def end_walltime(self, reason, **proof):
++        view = self.e_view
++        released = [name for name, item in view["stages"].items() if item["status"] == "unsubmitted"]
++        terminal = {"booking_decision_sha256": view["booking_decision_sha256"], "reason": reason,
++                    "released_jobs": released, **proof}
++        if view["booking_decision_sha256"] and not getattr(self, "e_terminal", None) and released:
++            self.e_terminal = terminal
++            self.e_new_terminal = terminal
++        view.update(status=reason, terminal=getattr(self, "e_terminal", None))
++        for name in released:
++            view["stages"][name]["status"] = "released_" + reason
++        self.e_open = ()
++
++    def prepare_walltime(self):
++        self.e_open = ()
++        self.e_view = None
++        ranking = self.plan.get("adaptive_ranking")
++        if (not ranking or not ranking["candidates"] or ranking["formal_two_seed_ranking"] is not True
++                or ranking["optimizer_step"] != LONG_CURVE_START):
++            return
++        events = e_walltime.history(self.plan)
++        if not any(event["kind"] == "paired_curve" and event["method"]
++                   for event in self.plan.get("adaptive_admissions", [])):
++            return
++        active = self.active_method(ranking)
++        if ranking["candidates"][0]["method"] == "E" and not events:
++            return
++        ledger = e_walltime.stage_ledger(self)
++        self.e_view = {"protocol_sha256": e_walltime.PROTOCOL_SHA, "frozen_ranking_sha256": e_walltime.ranking_pin(ranking),
++                       "booking_decision_sha256": events[0]["id"] if events else None, "active_primary_method": active,
++                       "status": "reserved" if events else "eligible", "stages": ledger}
++        if getattr(self, "e_terminal", None):
++            self.end_walltime(self.e_terminal["reason"])
++            return
++        regular_e = active == "E" or any(event["kind"] == "paired_curve" and event["method"] == "E"
++                                         for event in self.plan.get("adaptive_admissions", []))
++        if active is None or regular_e:
++            self.end_walltime("regular_e_takeover" if regular_e else "regular_primary_unavailable")
++            return
++        active_row = next(row for row in ranking["candidates"] if row["method"] == active)
++        if (active_row["eligible_seeds"] != [0, 1]
++                or active_row["pairs"] != [self.pair(active, seed, LONG_CURVE_START) for seed in (0, 1)]):
++            self.end_walltime("unavailable_anchor_chain")
++            return
++        if self.deadline_delay <= FINAL_RESERVE:
++            self.end_walltime("final_reserve")
++            return
++        try:
++            e_walltime.protocol_pin(self.directory)
++            if events:
++                verify_e_booking(self.directory / "adaptive-decisions.jsonl", events[0])
++            anchors = e_walltime.anchor_evidence(self)
++        except (OSError, ValueError, KeyError) as exc:
++            self.blocked["E wall-time evidence"] = str(exc)
++            self.end_walltime("unavailable_evidence")
++            return
++        if anchors is None:
++            self.end_walltime("unavailable_anchor_chain")
++            return
++        self.e_anchors = anchors
++        if events:
++            self.e_open = tuple(name for name, item in ledger.items() if item["status"] == "unsubmitted")
++            if not self.e_open and not any(item["status"] == "pending" for item in ledger.values()):
++                self.e_view["status"] = "settled"
++
++    def walltime_budget(self, active, requested):
++        # Pending jobs are already deducted by remaining_time and represented in disk_need.
++        disk_jobs = {job["id"]: job for job in requested}
++        original = []
++        for method in ("D", "E", "F", "G"):
++            if (method == "G" and getattr(self, "g_budget_terminal", None)
++                    or not all(stage_id(method, seed, 900) in self.jobs for seed in (0, 1))):
++                continue
++            uncommitted = set(self.uncommitted_screening(method))
++            original.extend(make_job(method, seed, step) for seed in (0, 1) for step in (900, 1800, 2700)
++                            if stage_id(method, seed, step) in uncommitted)
++        primary_status, frontier, _, _ = self.next_group(active, 0)
++        primary = self.primary_missing(active, frontier) if primary_status != "blocked" else []
++        for job in original + primary:
++            disk_jobs.setdefault(job["id"], job)
++        require(not set(disk_jobs).intersection(self.jobs), "E wall-time budget double-counted queued work.")
++        slots = len(disk_jobs)
++        g_slots = sum(job["entry"] == METHOD_ENTRY["G"] for job in disk_jobs.values())
++        return {"unsubmitted_e_jobs": [job["id"] for job in requested],
++                "unsubmitted_original_jobs": [job["id"] for job in original],
++                "protected_primary_seed0_jobs": [job["id"] for job in primary],
++                "primary_seed0_frontier_step": frontier, "primary_seed0_status": primary_status,
++                "total_unsubmitted_jobs": slots, "g_unsubmitted_jobs": g_slots,
++                "required_seconds": slots * self.job_budget, "required_free_bytes": self.disk_need(slots, g_slots),
++                "available_seconds": self.remaining_time, "usable_starting_free_bytes": self.free_bytes}
++
++    def walltime_proposal(self):
++        view = self.e_view
++        if not view or view["status"] not in {"eligible", "reserved"}:
++            return None
++        ledger = view["stages"]
++        booked = view["booking_decision_sha256"]
++        jobs = e_walltime.next_diagnostics(ledger)
++        if not jobs:
++            return None
++        requested = [e_walltime.diagnostic_job(seed, step) for step in e_walltime.STEPS for seed in e_walltime.SEEDS
++                     if not booked or stage_id("E", seed, step) in self.e_open]
++        budget = self.walltime_budget(view["active_primary_method"], requested)
++        view["budget"] = budget
++        reason = self.budget_slots(budget["total_unsubmitted_jobs"], budget["g_unsubmitted_jobs"])
++        if reason:
++            self.blocked["E wall-time surplus"] = reason
++            if booked and not self.pending:
++                self.end_walltime("budget_exhausted_terminal", budget=budget)
++            return None
++        parents = [self.evidence[job["parent"]].receipt() for job in jobs]
++        proof = {**view, "anchor_pairs": self.e_anchors, "parent_checkpoints": parents,
++                 "booked_jobs": requested if not booked else None}
++        return Proposal(e_walltime.EVENT, "Spend surplus on the registered E wall-time comparison.", jobs,
++                        {"e_walltime": proof}, method="E")
++
++    def long_curve(self, ranking):
++        for row in self.curve_candidates(ranking):
+             method = row["method"]
+             eligible = row["eligible_seeds"]
+             branches = {seed: self.next_group(method, seed) for seed in eligible}
+@@ -458,10 +761,14 @@ class Schedule:
+                 return None
+             seed = ready[0]
+             if seed == 1 and 0 in ready:
+-                cost = self.job_budget * len(branches[1][2])
+-                unit = self.job_budget if stage_id("F", 0, 900) in self.jobs else self.duration_estimate
+-                path_cost = 2 * remaining_rungs(branches[0][1]) * unit
+-                if self.remaining_time - cost < path_cost:
++                primary = self.primary_missing(method, branches[0][1])
++                others = branches[1][2]
++                unit = self.job_budget if stage_id("F", 0, 900) in self.jobs or self.g_admitted() else self.duration_estimate
++                slots = primary + others
++                g_count = sum(job["entry"] == METHOD_ENTRY["G"] for job in slots)
++                claimed = len(getattr(self, "e_open", ()))
++                path_cost = len(primary) * unit + (len(others) + claimed) * self.job_budget
++                if self.remaining_time < path_cost or getattr(self, "free_bytes", math.inf) < self.disk_need(len(slots) + claimed, g_count):
+                     seed = 0
+             return self.curve_proposal(method, seed, branches[seed], ranking,
+                                        "Continue the frozen candidate and B0 from their exact shared checkpoint.")
+@@ -488,8 +795,11 @@ class Schedule:
+ 
+     def choose(self):
+         ranked = self.plan.get("adaptive_ranking")
++        self.prepare_walltime()
+         if self.deadline_delay <= FINAL_RESERVE:
+             action = "wait" if self.pending else "finalize"
++            if self.g_admitted() and (unreachable := self.uncommitted_screening("G")):
++                self.blocked["G incomplete at final reserve"] = unreachable
+             ranking = ranked if ranked is not None else self.rank_methods()
+             return Proposal(action, "The six-hour confirmation and official-test reserve has started.", ranking=ranking)
+         if not ranked:
+@@ -502,10 +812,30 @@ class Schedule:
+             f, waiting_for_f = None, False
+         additions = [item for item in (d, self.further(), e, f) if item is not None]
+         for proposal in additions:
+-            reason = self.budget(proposal.jobs)
++            reason = self.budget_slots(*self.proposal_slots(proposal))
+             if reason is None:
+                 return proposal
+             self.blocked[proposal.method or "20k warm start"] = reason
++        if ranked is None and not getattr(self, "g_budget_terminal", None):
++            g, waiting_for_g = self.momentum_g()
++            if g is not None:
++                reason = self.budget_slots(*self.proposal_slots(g))
++                if reason is None:
++                    return g
++                self.blocked["G comparison allowance"] = reason
++                if self.g_admitted() and "disk" in reason and not self.pending:
++                    g.action, g.reason = "reclaim", reason
++                    return g
++                if self.g_admitted() and not self.pending:
++                    self.g_budget_terminal = {
++                        "resource": "time", "uncommitted_jobs": self.uncommitted_screening("G"),
++                        "required_seconds": self.proposal_slots(g)[0] * self.job_budget,
++                        "available_seconds": self.remaining_time,
++                    }
++                    self.blocked["G budget_exhausted_terminal"] = self.g_budget_terminal
++                    return self.choose()
++            if self.g_admitted() and waiting_for_g:
++                return Proposal("wait", "The admitted G comparison still has a reachable, unresolved stage.")
+         if not self.initial_done():
+             return Proposal("wait", "The initially committed jobs are still producing paired evidence.")
+         if waiting_for_d and self.pending:
+@@ -517,8 +847,14 @@ class Schedule:
+         if ranked is None:
+             ranked = self.rank_methods()
+         proposal = self.long_curve(ranked)
++        diagnostic = self.walltime_proposal()
++        if diagnostic and (proposal is None or proposal.evidence["seed"] != 0):
++            return diagnostic
+         if proposal:
+-            reason = self.budget(proposal.jobs)
++            reason = self.budget_slots(*self.proposal_slots(proposal))
++            if reason and self.e_open and not self.pending and self.budget(proposal.jobs) is None:
++                self.end_walltime("budget_exhausted_terminal", protected_job_ids=[job["id"] for job in proposal.jobs])
++                reason = self.budget(proposal.jobs)
+             if reason is None:
+                 return proposal
+             if "disk" in reason and not self.pending:
+@@ -599,10 +935,11 @@ def log(journal, record):
+ 
+ 
+ def record_snapshot(snapshot, proposal):
+-    return {
++    record = {
+         "time_utc": snapshot.now.isoformat(),
+         "rule_sha256": snapshot.rules_sha, "planner_source_sha256": file_sha(Path(__file__)),
+         "evidence_source_sha256": file_sha(snapshot.directory / "adaptive_evidence.py"),
++        "g_evidence_source_sha256": file_sha(Path(__file__).resolve().with_name("g_evidence.py")),
+         "old_plan_sha256": snapshot.plan_sha, "kind": proposal.action, "reason": proposal.reason,
+         "method": proposal.method, "jobs": proposal.jobs, "evidence": proposal.evidence,
+         "ranking": proposal.ranking, "blocked": snapshot.blocked, "pending_jobs": len(snapshot.pending),
+@@ -611,12 +948,21 @@ def record_snapshot(snapshot, proposal):
+         "estimated_normal_job_seconds": snapshot.duration_estimate,
+         "conservative_new_job_seconds": snapshot.job_budget, "free_disk_bytes": snapshot.free_bytes,
+     }
++    if view := getattr(snapshot, "e_view", None):
++        record["e_walltime_ledger"] = view
++        record["e_walltime_source_sha256"] = file_sha(Path(e_walltime.__file__))
++    return record
+ 
+ 
+ def decision_id(record):
+     items = ("old_plan_sha256", "rule_sha256", "kind", "reason", "method", "jobs", "evidence", "ranking", "blocked",
+              "reservations")
+-    return document_sha({key: record[key] for key in items})
++    payload = {key: record[key] for key in items}
++    if "e_walltime_ledger" in record:
++        payload["e_walltime_ledger"] = {key: value for key, value in record["e_walltime_ledger"].items()
++                                        if key != "budget"}
++        payload["e_walltime_source_sha256"] = record["e_walltime_source_sha256"]
++    return document_sha(payload)
+ 
+ 
+ def job_key(job, plan):
+@@ -634,25 +980,49 @@ def evidence_stages(value):
+             yield from evidence_stages(child)
+ 
+ 
++def queue_readiness(jobs):
++    return {name: (item["definition"], item.get("status"), bool(item.get("training_verified")))
++            for name, item in jobs.items()}
++
++
+ def append_plan(snapshot, proposal, journal):
+     path = snapshot.plan_path
+     with path.with_suffix(".append.lock").open("a") as lock:
+         fcntl.flock(lock, fcntl.LOCK_EX)
+         require(path.read_bytes() == snapshot.plan_bytes, "Plan changed while gathering validation evidence.")
+         require(file_sha(snapshot.directory / RULE) == snapshot.rules_sha, "The reviewed scheduling rules changed.")
++        g_preflight = proposal.evidence.get("g_preflight")
++        e_extension = proposal.action == e_walltime.EVENT
++        if g_preflight:
++            snapshot = Schedule(snapshot.directory, path, snapshot.state_path, utc_now())
++            fresh, _ = snapshot.momentum_g()
++            require(fresh is not None and fresh.jobs == proposal.jobs and fresh.evidence["g_preflight"] == g_preflight,
++                    "G evidence, B0 chain, original comparison window or protected allowance changed before admission.")
++            proposal = fresh
++        if e_extension:
++            reviewed = proposal.evidence["e_walltime"]
++            snapshot = Schedule(snapshot.directory, path, snapshot.state_path, utc_now())
++            fresh = snapshot.choose()
++            require(fresh.action == e_walltime.EVENT and fresh.jobs == proposal.jobs,
++                    "The E wall-time stage or its scheduling priority changed before admission.")
++            observed = fresh.evidence["e_walltime"]
++            require(all(observed[key] == reviewed[key] for key in
++                        ("protocol_sha256", "frozen_ranking_sha256", "booking_decision_sha256",
++                         "anchor_pairs", "parent_checkpoints")),
++                    "The E wall-time protocol, ranking or parent evidence changed before admission.")
++            proposal = fresh
+         remaining = (proposal.evidence["remaining_post_lock_seconds"] if proposal.action == "post_lock_pair"
+                      else snapshot.remaining_time)
+-        slots = len(proposal.jobs)
++        slots, g_slots = snapshot.proposal_slots(proposal)
+         if "f_cpu_preflight" in proposal.evidence:
+             reserve = snapshot.f_admission_budget()
+             require(reserve == proposal.evidence["f_admission_budget"]
+                     and validate_f_cpu(snapshot.directory) == proposal.evidence["f_cpu_preflight"],
+                     "The F diagnostic or protected screening allowance changed before admission.")
+-            slots = reserve["reserved_jobs"]
+         elapsed = (utc_now() - snapshot.now).total_seconds()
+         require(remaining - elapsed >= slots * snapshot.job_budget
+                 and shutil.disk_usage(snapshot.directory).free
+-                >= DISK_RESERVE + (len(snapshot.pending) + slots) * DISK_PER_JOB,
++                >= snapshot.disk_need(slots, g_slots),
+                 "The remaining deadline or disk allowance changed before admission.")
+         witnesses = {stage["job"]: stage for stage in evidence_stages([proposal.evidence, proposal.ranking])}
+         for name, witness in witnesses.items():
+@@ -675,6 +1045,17 @@ def append_plan(snapshot, proposal, journal):
+         if proposal.action == "post_lock_pair":
+             refreshed = post_lock(snapshot, snapshot.directory / "finalizer-ready.json")
+             require(refreshed == proposal, "The frozen selection or released GPU window changed before admission.")
++        if g_preflight or e_extension:
++            newest = read_json(snapshot.state_path).get("jobs", {})
++            require(queue_readiness(newest) == queue_readiness(snapshot.job_state)
++                    and not (snapshot.directory / "finalizer-ready.json").exists()
++                    and file_sha(snapshot.directory / RULE) == snapshot.rules_sha,
++                    "Queue, handoff or reviewed rules changed at the point of diagnostic append.")
++            if e_extension:
++                e_walltime.protocol_pin(snapshot.directory)
++            require(snapshot.remaining_time - (utc_now() - snapshot.now).total_seconds() >= slots * snapshot.job_budget
++                    and shutil.disk_usage(snapshot.directory).free >= snapshot.disk_need(slots, g_slots),
++                    "The diagnostic no longer retains its full time and disk reservation.")
+         record = record_snapshot(snapshot, proposal)
+         event = decision_id(record)
+         new_jobs = [{**job, "adaptive_decision_sha256": event} for job in proposal.jobs]
+@@ -703,13 +1084,19 @@ def append_plan(snapshot, proposal, journal):
+             validate_replication_suffix(read_json(committed), updated, proposal.method)
+         else:
+             prior = snapshot.plan.get("adaptive_admissions", [])
+-            updated["adaptive_admissions"] = prior + [{
++            admission = {
+                 "id": event, "kind": proposal.action, "method": proposal.method,
+                 "jobs": [job["id"] for job in new_jobs],
+-            }]
++            }
++            if e_extension:
++                admission.update({e_walltime.TAG: e_walltime.PROTOCOL_SHA,
++                                  "frozen_ranking_sha256": e_walltime.ranking_pin(snapshot.plan["adaptive_ranking"])})
++            updated["adaptive_admissions"] = prior + [admission]
+             if proposal.ranking is not None and "adaptive_ranking" not in updated:
+                 updated["adaptive_ranking"] = proposal.ranking
+         require(updated["jobs"][:len(by_id)] == snapshot.plan["jobs"], "The accepted job prefix has changed.")
++        if e_extension:
++            e_walltime.history(updated)
+         content = json_bytes(updated)
+         receipt = {**record, "event_id": event, "new_plan_sha256": sha256(content).hexdigest()}
+         log(journal, {**receipt, "status": "proposed"})
+@@ -744,6 +1131,60 @@ def recover_journal(snapshot, journal):
+     return finished
+ 
+ 
++def e_journal_records(journal, *, reverse=False):
++    if journal.is_file():
++        lines = journal.read_text().splitlines()
++        for line in reversed(lines) if reverse else lines:
++            try:
++                yield json.loads(line)
++            except json.JSONDecodeError:
++                continue
++
++
++def verify_e_booking(journal, booking):
++    expected_jobs = [e_walltime.diagnostic_job(seed, step) for step in e_walltime.STEPS for seed in e_walltime.SEEDS]
++    for row in e_journal_records(journal, reverse=True):
++        if row.get("event_id") != booking["id"] or row.get("status") not in {"committed", "committed_recovered"}:
++            continue
++        proof = row["evidence"]["e_walltime"]
++        require(row["kind"] == e_walltime.EVENT and row["method"] == "E" and decision_id(row) == booking["id"]
++                and proof["booking_decision_sha256"] is None and proof["frozen_ranking_sha256"] == booking["frozen_ranking_sha256"]
++                and proof["protocol_sha256"] == e_walltime.PROTOCOL_SHA and proof["booked_jobs"] == expected_jobs,
++                "The original E wall-time reservation does not match its committed journal.")
++        return
++    raise ValueError("The original E wall-time reservation lacks a committed or recovered journal receipt.")
++
++
++def recorded_e_terminal(journal, booking_id):
++    for row in e_journal_records(journal, reverse=True):
++        if row.get("status") == "e_walltime_terminal" and row["terminal"]["booking_decision_sha256"] == booking_id:
++            terminal = row["terminal"]
++            require(row["event_id"] == document_sha(terminal) and terminal["reason"] in {
++                "regular_e_takeover", "regular_primary_unavailable", "final_reserve", "unavailable_evidence",
++                "unavailable_anchor_chain", "budget_exhausted_terminal",
++            }, "An E wall-time terminal decision is invalid.")
++            return terminal
++    return None
++
++
++def persist_e_terminal(snapshot, journal, terminal):
++    path = snapshot.plan_path
++    with path.with_suffix(".append.lock").open("a") as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX)
++        if path.read_bytes() != snapshot.plan_bytes:
++            return False
++        if recorded_e_terminal(journal, terminal["booking_decision_sha256"]):
++            return True
++        freshest = read_json(snapshot.state_path).get("jobs", {})
++        if queue_readiness(freshest) != queue_readiness(snapshot.job_state):
++            return False
++        log(journal, {"status": "e_walltime_terminal", "event_id": document_sha(terminal),
++                      "old_plan_sha256": snapshot.plan_sha, "time_utc": snapshot.now.isoformat(),
++                      "rule_sha256": snapshot.rules_sha, "e_walltime_source_sha256": file_sha(Path(e_walltime.__file__)),
++                      "terminal": terminal})
++    return True
++
++
+ def reclaim_features(snapshot, proposal, journal):
+     """Reclaim only content-checked, reproducible matrices from old verified runs."""
+     newest = {}
+@@ -752,7 +1193,7 @@ def reclaim_features(snapshot, proposal, journal):
+         if key not in newest or stage.receipt()["step"] > newest[key].receipt()["step"]:
+             newest[key] = stage
+     protected = {item.job["id"] for item in newest.values()}
+-    required = DISK_RESERVE + (len(snapshot.pending) + len(proposal.jobs)) * DISK_PER_JOB
++    required = snapshot.disk_need(*snapshot.proposal_slots(proposal))
+     before = snapshot.free_bytes
+     removed = 0
+     for name, stage in snapshot.evidence.items():
+@@ -793,7 +1234,42 @@ def reclaim_features(snapshot, proposal, journal):
+                           "score_sha256": stage.score_sha, "bytes": count})
+             feature.unlink()
+             removed += count
+-    return {"before": before, "after": shutil.disk_usage(snapshot.directory).free, "removed": removed}
++    return {"before": before, "after": shutil.disk_usage(snapshot.directory).free, "removed": removed,
++            "required_bytes": required}
++
++
++def g_admission_decision(snapshot):
++    return snapshot.jobs[stage_id("G", 0, 900)]["adaptive_decision_sha256"]
++
++
++def g_recorded_terminal(snapshot, journal):
++    if not journal.is_file():
++        return None
++    for line in reversed(journal.read_text().splitlines()):
++        try:
++            row = json.loads(line)
++        except json.JSONDecodeError:
++            continue
++        if (row.get("status") == "g_screening_terminal"
++                and row.get("g_admission_decision_sha256") == g_admission_decision(snapshot)):
++            return row["g_budget_exhausted_terminal"]
++    return None
++
++
++def persist_g_terminal(snapshot, journal, receipt, terminal):
++    with snapshot.plan_path.with_suffix(".append.lock").open("a") as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX)
++        if snapshot.plan_path.read_bytes() != snapshot.plan_bytes:
++            return False
++        latest = read_json(snapshot.state_path)["jobs"]
++        if any(latest.get(name, {}).get("status") not in TERMINAL
++               or latest[name]["definition"] != job for name, job in snapshot.jobs.items()):
++            return False
++        if terminal["resource"] == "disk" and shutil.disk_usage(snapshot.directory).free >= terminal["required_bytes"]:
++            return False
++        log(journal, {**receipt, "status": "g_screening_terminal", "g_budget_exhausted_terminal": terminal,
++                      "g_admission_decision_sha256": g_admission_decision(snapshot)})
++    return True
+ 
+ 
+ def validate_finalizer_artifacts(snapshot, finalization, pair, released):
+@@ -884,7 +1360,7 @@ def replication_proposal(snapshot, method, evidence):
+         reused = [snapshot.evidence[stage_id(arm, seed, step)].receipt() for arm in ("B0", method)
+                   if stage_id(arm, seed, step) in snapshot.evidence]
+         need_seconds = len(jobs) * snapshot.job_budget
+-        need_bytes = DISK_RESERVE + len(jobs) * DISK_PER_JOB
++        need_bytes = snapshot.disk_need(len(jobs), sum(job["entry"] == METHOD_ENTRY["G"] for job in jobs))
+         evidence.update(reused_same_step_arms=reused, required_seconds=need_seconds, required_free_bytes=need_bytes)
+         if available >= need_seconds and snapshot.free_bytes >= need_bytes:
+             return Proposal("post_lock_pair", f"Continue the locked B0 comparison on training seed {seed}.",
+@@ -1007,6 +1483,12 @@ def loop(args):
+     seen = None
+     while True:
+         snapshot = Schedule(directory, path, state, utc_now())
++        prior_terminal = None
++        if snapshot.g_admitted():
++            prior_terminal = g_recorded_terminal(snapshot, journal)
++            if prior_terminal:
++                snapshot.g_budget_terminal = prior_terminal
++                snapshot.blocked["G budget_exhausted_terminal"] = prior_terminal
+         if args.apply and seen is None:
+             seen = recover_journal(snapshot, journal)
+         proposal = post_lock(snapshot, handoff_path) if handoff_path.is_file() else snapshot.choose()
+@@ -1016,7 +1498,13 @@ def loop(args):
+         if not args.apply:
+             print(json.dumps({**receipt, "status": "dry_run"}, indent=2, allow_nan=False))
+             return
+-        if proposal.action in ("append", "paired_curve", "post_lock_pair"):
++        terminal = getattr(snapshot, "g_budget_terminal", None)
++        if terminal and not prior_terminal and not persist_g_terminal(snapshot, journal, receipt, terminal):
++            continue
++        e_terminal = getattr(snapshot, "e_new_terminal", None)
++        if e_terminal and not persist_e_terminal(snapshot, journal, e_terminal):
++            continue
++        if proposal.action in ("append", "paired_curve", "post_lock_pair", e_walltime.EVENT):
+             try:
+                 committed = append_plan(snapshot, proposal, journal)
+                 atomic_bytes(activity, json_bytes({**committed, "status": "committed"}))
+@@ -1034,7 +1522,13 @@ def loop(args):
+         elif proposal.action == "reclaim":
+             cleanup = reclaim_features(snapshot, proposal, journal)
+             log(journal, {**receipt, "status": "reclaimed", "disk": cleanup})
+-            if cleanup["removed"] == 0 and not snapshot.pending:
++            if (cleanup["after"] < cleanup["required_bytes"] and not snapshot.pending
++                    and proposal.method == "G" and proposal.ranking is None):
++                terminal = {"resource": "disk", "uncommitted_jobs": snapshot.uncommitted_screening("G"),
++                            "required_bytes": cleanup["required_bytes"], "available_bytes": cleanup["after"]}
++                persist_g_terminal(snapshot, journal, receipt, terminal)
++                continue
++            elif cleanup["removed"] == 0 and not snapshot.pending:
+                 fallback = Proposal("finalize", "Insufficient space after verifying reclaimable features.",
+                                     ranking=proposal.ranking, method=proposal.method)
+                 with path.with_suffix(".append.lock").open("a") as lock:
+diff --git a/check_adaptive_planner.py b/check_adaptive_planner.py
+index 5ededc7..0c20d0c 100644
+--- a/check_adaptive_planner.py
++++ b/check_adaptive_planner.py
+@@ -128,16 +128,20 @@ def tamper_checks():
+     raise AssertionError("Duplicate validation units were accepted.")
+ 
+ 
+-def post_lock_checks():
++def post_lock_checks(method="B"):
+     with TemporaryDirectory() as directory:
+         root = Path(directory)
+         schedule = fixture()
+         schedule.directory = root
+         schedule.panel = read_json(HERE / "evaluation" / "panel.json")
++        if method == "G":
++            screening = [make_job("G", seed, step) for seed in (0, 1) for step in (900, 1800, 2700)]
++            schedule.plan["jobs"].extend(screening)
++            schedule.jobs.update({job["id"]: job for job in screening})
+         schedule.deadline_delay = 20_000
+         schedule.free_bytes = 50 * 1024**3
+         for seed in (0, 1):
+-            for arm, score in (("B0", 0.5), ("B", 0.52)):
++            for arm, score in (("B0", 0.5), (method, 0.52)):
+                 stage(schedule, arm, seed, 2700, score)
+                 name = stage_id(arm, seed, 2700)
+                 item = schedule.evidence[name]
+@@ -158,7 +162,7 @@ def post_lock_checks():
+         committed.write_bytes(json_bytes(schedule.plan))
+         selection = finalization / "selection-lock.json"
+         reference = finalization / "reference-lock.json"
+-        pair = schedule.pair("B", 0, 2700)
++        pair = schedule.pair(method, 0, 2700)
+ 
+         def sealed(stage):
+             return {"checkpoint_sha256": stage["checkpoint_sha256"],
+@@ -181,7 +185,7 @@ def post_lock_checks():
+         bundle = finalization / "feature-bundle.json"
+         bundle.write_bytes(json_bytes(matrices))
+         initial = {
+-            "pair": pair, "selected_method": "B", "selected_entry": METHOD_ENTRY["B"],
++            "pair": pair, "selected_method": method, "selected_entry": METHOD_ENTRY[method],
+             "plan_sha256": file_sha(committed), "committed_job_ids": [job["id"] for job in schedule.plan["jobs"]],
+             "ranking": schedule.rank_methods(), "schema_version": 1, "status": "finalizer_ready",
+             "deadline_utc": schedule.plan["deadline_utc"],
+@@ -194,7 +198,7 @@ def post_lock_checks():
+             "selection_sha256": file_sha(selection), "plan_sha256": initial["plan_sha256"],
+             "reference_selection_sha256": file_sha(reference), "feature_bundle_sha256": file_sha(bundle),
+             "confirmation_sha256": confirmation,
+-            "selected_method": "B", "selected_entry": METHOD_ENTRY["B"], "seed": 0, "step": 2700,
++            "selected_method": method, "selected_entry": METHOD_ENTRY[method], "seed": 0, "step": 2700,
+             "checkpoint_sha256": {"candidate": pair["candidate"]["checkpoint_sha256"],
+                                   "reference": pair["baseline"]["checkpoint_sha256"]},
+         }
+@@ -228,14 +232,14 @@ def post_lock_checks():
+         schedule.rules_sha = file_sha(rules)
+         appended = append_plan(schedule, post_lock(schedule, handoff), root / "decisions.jsonl")
+         saved = read_json(schedule.plan_path)
+-        suffix = validate_replication_suffix(schedule.plan, saved, "B")
++        suffix = validate_replication_suffix(schedule.plan, saved, method)
+         assert [job["post_lock_parent_checkpoint_sha256"] for job in suffix] == [
+             schedule.evidence[job["parent"]].checkpoint_sha for job in proposal.jobs
+         ] and appended["new_plan_sha256"] == file_sha(schedule.plan_path)
+-        restart_checks(root, finalization, handoff, release, schedule, proposal.jobs)
++        restart_checks(root, finalization, handoff, release, schedule, proposal.jobs, method)
+ 
+ 
+-def restart_checks(root, finalization, handoff, release, schedule, jobs):
++def restart_checks(root, finalization, handoff, release, schedule, jobs, method):
+     original = copy.deepcopy(schedule.plan)
+     suffix = []
+     for job in jobs:
+@@ -251,7 +255,7 @@ def restart_checks(root, finalization, handoff, release, schedule, jobs):
+         suffix.append({**job, "adaptive_decision_sha256": "b" * 64, "post_lock_replication": True,
+                        "post_lock_parent_checkpoint_sha256": digest})
+     plan = {**original, "jobs": original["jobs"] + suffix}
+-    assert validate_replication_suffix(original, plan, "B") == suffix
++    assert validate_replication_suffix(original, plan, method) == suffix
+     args = SimpleNamespace(plan=root / "trials.json", signal=handoff, release=release, output=finalization)
+     sys.path.insert(0, str(HERE / "evaluation"))
+     from finalize_research import read_handoff
+@@ -280,14 +284,14 @@ def restart_checks(root, finalization, handoff, release, schedule, jobs):
+         [{**suffix[0], "post_lock_parent_checkpoint_sha256": "bad"}, suffix[1]],
+         [{**suffix[0], "target_steps": 4500}, suffix[1]],
+     ):
+-        reject(lambda: validate_replication_suffix(original, {**original, "jobs": original["jobs"] + bad_suffix}, "B"))
+-    reject(lambda: validate_replication_suffix(original, {**plan, "train_seconds": 1}, "B"))
++        reject(lambda: validate_replication_suffix(original, {**original, "jobs": original["jobs"] + bad_suffix}, method))
++    reject(lambda: validate_replication_suffix(original, {**plan, "train_seconds": 1}, method))
+     new_seed = [{**make_job(arm, 2, 900), "adaptive_decision_sha256": "c" * 64, "post_lock_replication": True}
+-                for arm in ("B0", "B")]
+-    reject(lambda: validate_replication_suffix(original, {**original, "jobs": original["jobs"] + new_seed}, "B"))
++                for arm in ("B0", method)]
++    reject(lambda: validate_replication_suffix(original, {**original, "jobs": original["jobs"] + new_seed}, method))
+     at_20k = {**original, "jobs": original["jobs"] + [make_job(arm, seed, 20_000)
+-               for arm in ("B0", "B") for seed in (0, 1)]}
+-    assert validate_replication_suffix(at_20k, {**at_20k, "jobs": at_20k["jobs"] + new_seed}, "B") == new_seed
++               for arm in ("B0", method) for seed in (0, 1)]}
++    assert validate_replication_suffix(at_20k, {**at_20k, "jobs": at_20k["jobs"] + new_seed}, method) == new_seed
+     wrong_parent = [{**suffix[0], "post_lock_parent_checkpoint_sha256": "d" * 64}, suffix[1]]
+     schedule.plan = {**original, "jobs": original["jobs"] + wrong_parent}
+     assert "checkpoint SHA changed" in post_lock(schedule, handoff).reason
+@@ -354,23 +358,30 @@ def replication_seed_checks():
+     assert [(job["parent_step"], job["target_steps"]) for job in last.jobs] == [(19_800, 20_000)] * 2
+ 
+ 
+-def formal_handoff_checks():
++def formal_handoff_checks(method="B"):
+     schedule = fixture()
+     schedule.now = utc_now()
+     schedule.plan_sha = document_sha(schedule.plan)
+     stage(schedule, "B0", 0, 2700, 0.50)
+-    stage(schedule, "B", 0, 2700, 0.52)
++    stage(schedule, method, 0, 2700, 0.52)
+     single_seed = schedule.handoff(Proposal("finalize", "Synthetic incomplete pair.", ranking=schedule.rank_methods()))
+     assert single_seed["pair"] is None and single_seed["selected_entry"] is None
+     stage(schedule, "B0", 1, 2700, 0.55)
+-    stage(schedule, "B", 1, 2700, 0.57)
++    stage(schedule, method, 1, 2700, 0.57)
+     stage(schedule, "B0", 0, 3600, 0.60)
+-    stage(schedule, "B", 0, 3600, 0.59)
++    stage(schedule, method, 0, 3600, 0.59)
+     both = schedule.handoff(Proposal("finalize", "Synthetic complete pair.", ranking=schedule.rank_methods()))
+     assert both["pair"]["seed"] == 0 and both["pair"]["step"] == 3600
+     assert both["deepest_two_seed_shared_step"] == 2700
+ 
+ 
++    sys.path.insert(0, str(HERE / "evaluation"))
++    from finalize_research import choose_pair
++
++    pair, rejection = choose_pair(both, schedule.evidence)
++    assert rejection is None and pair["candidate"].job["entry"] == METHOD_ENTRY[method]
++
++
+ def padding_e_checks():
+     schedule = fixture()
+     schedule.free_bytes = 50 * 1024**3
+@@ -499,9 +510,11 @@ if __name__ == "__main__":
+     compare_and_swap_checks()
+     tamper_checks()
+     post_lock_checks()
++    post_lock_checks("G")
+     replication_seed_checks()
+     formal_handoff_checks()
++    formal_handoff_checks("G")
+     padding_e_checks()
+     factorial_f_checks()
+     factorial_append_checks()
+-    print("Planner ranking, budget, immutable append, recovery, score validation, GPU release, replication and F admission checks passed.")
++    print("Planner ranking, budget, immutable append, recovery, score validation, GPU release, replication and F/G admission paths passed.")
+diff --git a/check_e_walltime.py b/check_e_walltime.py
+new file mode 100644
+index 0000000..9cc8172
+--- /dev/null
++++ b/check_e_walltime.py
+@@ -0,0 +1,322 @@
++"""CPU-only tests of the E supplemental ledger and isolated append transaction."""
++
++from copy import deepcopy
++from pathlib import Path
++import json
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++
++import e_walltime as extension
++from adaptive_evidence import HERE, file_sha, make_job, read_json, stage_id
++from adaptive_planner import (
++    DISK_PER_G_JOB, DISK_PER_JOB, DISK_RESERVE, Schedule, append_plan, g_original_prefix, json_bytes,
++    recover_journal, recorded_e_terminal, persist_e_terminal, utc_now,
++)
++from check_adaptive_planner import stage
++from check_g_admission import rejects
++
++
++def configured(directory, *, selected="A"):
++    schedule = Schedule.__new__(Schedule)
++    original = read_json(HERE / "trials.json")
++    original = {key: value for key, value in original.items() if key != "adaptive_ranking"}
++    original["jobs"] = original["jobs"][:29]
++    original["adaptive_admissions"] = original["adaptive_admissions"][:4]
++    schedule.plan = deepcopy(original)
++    schedule.jobs = {job["id"]: job for job in original["jobs"]}
++    for step, decision in ((1800, "1" * 64), (2700, "2" * 64)):
++        group = [{**make_job("E", seed, step), "adaptive_decision_sha256": decision} for seed in (0, 1)]
++        schedule.plan["jobs"].extend(group)
++        schedule.jobs.update({job["id"]: job for job in group})
++        schedule.plan["adaptive_admissions"].append({"id": decision, "kind": "append", "method": "E",
++                                                    "jobs": [job["id"] for job in group]})
++    schedule.pending = []
++    schedule.job_state = {}
++    schedule.evidence = {}
++    schedule.blocked = {}
++    schedule.reservations = {}
++    schedule.remaining_time = 200000
++    schedule.deadline_delay = 225000
++    schedule.duration_estimate = 2400
++    schedule.job_budget = 2820
++    schedule.free_bytes = 100 * 1024**3
++    schedule.now = utc_now()
++    schedule.directory = directory
++    schedule.e_terminal = None
++    (directory / extension.PROTOCOL).write_bytes((HERE / extension.PROTOCOL).read_bytes())
++    for name in ("scheduler-plan.md", "adaptive_evidence.py"):
++        (directory / name).write_bytes((HERE / name).read_bytes())
++    schedule.rules_sha = file_sha(directory / "scheduler-plan.md")
++    for seed in (0, 1):
++        for step in extension.ANCHORS:
++            for method, score in (("B0", 0.5), ("A", 0.70 if selected == "A" else 0.52),
++                                  ("E", 0.60 if selected == "A" else 0.70)):
++                measured(schedule, method, seed, step, score, 1400)
++    for name in schedule.jobs:
++        schedule.job_state.setdefault(name, {"status": "failed", "definition": schedule.jobs[name]})
++    schedule.plan["adaptive_ranking"] = schedule.rank_methods()
++    assert schedule.plan["adaptive_ranking"]["candidates"][0]["method"] == selected
++    regular_decision = "a" * 64
++    ordinary = [{**make_job(arm, 0, 3600), "adaptive_decision_sha256": regular_decision}
++                for arm in ("B0", selected)]
++    for job in ordinary:
++        schedule.jobs[job["id"]] = job
++    schedule.plan["jobs"].extend(ordinary)
++    schedule.plan["adaptive_admissions"].append({"id": regular_decision, "kind": "paired_curve", "method": selected,
++                                                "jobs": [job["id"] for job in ordinary]})
++    for arm in ("B0", selected):
++        measured(schedule, arm, 0, 3600, 0.65, 1000)
++    schedule.plan_path = directory / "trials.json"
++    schedule.state_path = directory / "trials.state.json"
++    stage_state(schedule)
++    g_original_prefix(schedule.plan)
++    return schedule, original
++
++
++def measured(schedule, method, seed, step, score, seconds):
++    stage(schedule, method, seed, step, score)
++    item = schedule.evidence[stage_id(method, seed, step)]
++    item.actual_step = step
++    item.stage_seconds = seconds
++    run = schedule.directory / "runs" / item.job["id"]
++    panel = run / "panel"
++    panel.mkdir(parents=True, exist_ok=True)
++    receipt = panel / "scores-exploration.json"
++    receipt.write_text(json.dumps({"synthetic_fixture_validation_z": score}))
++    item.score_sha = file_sha(receipt)
++    item.checkpoint = run / "synthetic-step.ckpt"
++    item.checkpoint.write_text(f"Synthetic test bytes for {item.job['id']}")
++    item.checkpoint_sha = file_sha(item.checkpoint)
++    return item
++
++
++def stage_state(schedule):
++    schedule.plan_bytes = json_bytes(schedule.plan)
++    schedule.plan_path.write_bytes(schedule.plan_bytes)
++    schedule.plan_sha = file_sha(schedule.plan_path)
++    schedule.state_path.write_bytes(json_bytes({"jobs": schedule.job_state}))
++
++
++def resnapshot(schedule):
++    schedule.plan = read_json(schedule.plan_path)
++    schedule.plan_bytes = schedule.plan_path.read_bytes()
++    schedule.plan_sha = file_sha(schedule.plan_path)
++    schedule.jobs = {job["id"]: job for job in schedule.plan["jobs"]}
++    schedule.pending = [job for job in schedule.jobs.values() if not schedule.done(job["id"])]
++
++
++def budget_and_real_synthetic_cas():
++    with TemporaryDirectory() as folder:
++        schedule, original = configured(Path(folder))
++        schedule.prepare_walltime()
++        proposal = schedule.walltime_proposal()
++        budget = proposal.evidence["e_walltime"]["budget"]
++        assert budget["total_unsubmitted_jobs"] == 42 and budget["g_unsubmitted_jobs"] == 0
++        assert len(budget["protected_primary_seed0_jobs"]) == 38
++        assert budget["required_seconds"] == 42 * 2820 and budget["required_free_bytes"] == DISK_RESERVE + 42 * DISK_PER_JOB
++        assert len(proposal.evidence["e_walltime"]["booked_jobs"]) == 4
++        schedule.remaining_time = budget["required_seconds"]
++        schedule.free_bytes = budget["required_free_bytes"]
++        assert schedule.walltime_proposal() is not None
++        schedule.remaining_time -= 1
++        assert schedule.walltime_proposal() is None
++        schedule.remaining_time += 1
++        schedule.free_bytes -= 1
++        assert schedule.walltime_proposal() is None
++        schedule.free_bytes += 1
++        assert schedule.walltime_proposal() is not None
++        schedule.remaining_time += 120
++        schedule.free_bytes = 100 * 1024**3
++        proposal = schedule.choose()
++        assert proposal.action == extension.EVENT and [job["seed"] for job in proposal.jobs] == [0, 1]
++        journal = schedule.directory / "adaptive-decisions.jsonl"
++        prior_jobs = deepcopy(schedule.plan["jobs"])
++        prior_rank = deepcopy(schedule.plan["adaptive_ranking"])
++        with patch("adaptive_planner.Schedule", return_value=schedule):
++            record = append_plan(schedule, proposal, journal)
++            rejects(lambda: append_plan(schedule, proposal, journal), "Plan changed")
++        resnapshot(schedule)
++        assert schedule.plan["jobs"][:len(prior_jobs)] == prior_jobs
++        assert schedule.plan["jobs"][:29] == original["jobs"] and schedule.plan["adaptive_ranking"] == prior_rank
++        assert len(extension.history(schedule.plan)) == 1
++        assert all(extension.is_diagnostic(job) for job in schedule.pending)
++        assert schedule.curve_candidates(prior_rank)[0]["method"] == "A"
++        # A crash after compare-and-swap and before the final journal write.
++        journal.write_text(journal.read_text().splitlines()[0] + "\n")
++        assert record["event_id"] in recover_journal(schedule, journal)
++        assert json.loads(journal.read_text().splitlines()[-1])["status"] == "committed_recovered"
++        schedule.prepare_walltime()
++        assert len(schedule.e_open) == 2 and schedule.walltime_proposal() is None
++        quota = schedule.walltime_budget("A", [extension.diagnostic_job(seed, 4500) for seed in (0, 1)])
++        assert quota["total_unsubmitted_jobs"] == 40
++        assert quota["required_free_bytes"] == DISK_RESERVE + 42 * DISK_PER_JOB
++        schedule.job_state[stage_id("E", 0, 3600)] = {"status": "failed", "definition": schedule.jobs[stage_id("E", 0, 3600)]}
++        measured(schedule, "E", 1, 3600, 0.90, 1199)
++        resnapshot(schedule)
++        assert not schedule.pending
++        stage_state(schedule)
++        schedule.prepare_walltime()
++        resume = schedule.walltime_proposal()
++        assert [(job["seed"], job["target_steps"]) for job in resume.jobs] == [(1, 4500)]
++        assert len(schedule.e_open) == 1
++        # Neither beating the 2700-step reference nor falling below it stops work.
++        schedule.evidence[stage_id("E", 1, 3600)].score = -10.0
++        assert schedule.walltime_proposal().jobs == resume.jobs
++        schedule.evidence[stage_id("E", 1, 3600)].stage_seconds = 1200
++        schedule.prepare_walltime()
++        assert not schedule.e_open and schedule.walltime_proposal() is None
++        schedule.evidence[stage_id("E", 1, 3600)].stage_seconds = 1300
++        ledger = extension.stage_ledger(schedule)
++        assert ledger[stage_id("E", 1, 3600)]["status"] == "excluded_over_ceiling"
++
++
++def pending_original_protection():
++    with TemporaryDirectory() as folder:
++        schedule, _ = configured(Path(folder))
++        schedule.prepare_walltime()
++        # Model outstanding and unsubmitted G originals without reading a GPU gate.
++        pending = make_job("G", 0, 1800)
++        schedule.pending = [pending]
++        schedule.jobs[pending["id"]] = pending
++        for seed in (0, 1):
++            initial = make_job("G", seed, 900)
++            schedule.jobs[initial["id"]] = initial
++        guard = make_job("G", 1, 1800)
++        jobs = [extension.diagnostic_job(seed, step) for step in extension.STEPS for seed in extension.SEEDS]
++        with patch.object(schedule, "uncommitted_screening", side_effect=lambda method: [guard["id"]] if method == "G" else []):
++            budget = schedule.walltime_budget("A", jobs)
++        assert budget["g_unsubmitted_jobs"] == 1
++        assert budget["total_unsubmitted_jobs"] == 43
++        assert budget["required_free_bytes"] == DISK_RESERVE + 42 * DISK_PER_JOB + 2 * DISK_PER_G_JOB
++        assert pending["id"] not in budget["unsubmitted_original_jobs"]
++
++
++def primary_and_takeover():
++    with TemporaryDirectory() as folder:
++        schedule, _ = configured(Path(folder), selected="E")
++        schedule.prepare_walltime()
++        assert schedule.e_view is None and schedule.walltime_proposal() is None
++    with TemporaryDirectory() as folder:
++        schedule, _ = configured(Path(folder))
++        schedule.prepare_walltime()
++        journal = schedule.directory / "adaptive-decisions.jsonl"
++        first = schedule.choose()
++        with patch("adaptive_planner.Schedule", return_value=schedule):
++            append_plan(schedule, first, journal)
++        resnapshot(schedule)
++        for seed in (0, 1):
++            measured(schedule, "E", seed, 3600, 0.55, 1050)
++        # Break the regular A branches, so the pre-existing fallback selects E.
++        schedule.evidence.pop(stage_id("A", 0, 3600))
++        a1 = make_job("A", 1, 3600)
++        schedule.jobs[a1["id"]] = a1
++        schedule.job_state[a1["id"]] = {"status": "failed", "definition": a1}
++        schedule.pending = []
++        stage_state(schedule)
++        schedule.prepare_walltime()
++        assert schedule.e_view["status"] == "regular_e_takeover"
++        assert not schedule.e_open and schedule.walltime_proposal() is None
++        assert persist_e_terminal(schedule, journal, schedule.e_new_terminal)
++        loaded = recorded_e_terminal(journal, schedule.e_view["booking_decision_sha256"])
++        assert set(loaded["released_jobs"]) == {stage_id("E", seed, 4500) for seed in (0, 1)}
++        # Same-step B0 on seed 0 permits reuse. Seed 1 only needs its B0 arm.
++        assert schedule.pair("E", 0, 3600)
++        kind, _, jobs, _ = schedule.next_group("E", 1)
++        assert kind == "ready" and [job["entry"] for job in jobs] == ["train.py"]
++        assert all(job["id"] not in schedule.jobs for job in jobs)
++        bad = deepcopy(schedule.plan)
++        bad["adaptive_ranking"]["optimizer_step"] = 3600
++        rejects(lambda: extension.history(bad), "frozen ranking")
++
++
++def priority_and_reserve_terminal():
++    from g_evidence import validate_g_preflight
++
++    with TemporaryDirectory() as folder:
++        directory = Path(folder)
++        schedule, _ = configured(directory)
++        failed_gate = directory / "diagnostics/G-preflight/receipt.json"
++        failed_gate.parent.mkdir(parents=True)
++        failed_gate.write_text(json.dumps({"status": "failed", "synthetic_fixture": True}))
++        baseline = schedule.evidence[stage_id("B0", 0, 900)]
++        rejects(lambda: validate_g_preflight(directory, baseline), "passed GPU gate")
++        original_open = Path.open
++
++        def only_visible_evidence(path, *args, **kwargs):
++            assert not any(part.startswith(("official", "confirmation", "heldout")) for part in path.parts), path
++            return original_open(path, *args, **kwargs)
++
++        active_name = stage_id("A", 0, 3600)
++        schedule.evidence.pop(active_name)
++        schedule.job_state[active_name]["status"] = "running"
++        schedule.pending = [schedule.jobs[active_name]]
++        stage_state(schedule)
++        with patch.object(Path, "open", only_visible_evidence):
++            first = schedule.choose()
++        assert first.action == extension.EVENT
++        # The existing A job is ahead of every E job in the unchanged prefix.
++        journal = directory / "adaptive-decisions.jsonl"
++        with patch("adaptive_planner.Schedule", return_value=schedule):
++            append_plan(schedule, first, journal)
++        resnapshot(schedule)
++        assert schedule.plan["jobs"].index(schedule.jobs[stage_id("A", 0, 3600)]) < len(schedule.plan["jobs"]) - 2
++        measured(schedule, "A", 0, 3600, 0.65, 1000)
++        for seed in (0, 1):
++            measured(schedule, "E", seed, 3600, 0.61, 1100)
++        resnapshot(schedule)
++        assert not schedule.pending
++        stage_state(schedule)
++        schedule.remaining_time = 39 * 2820
++        next_step = schedule.choose()
++        assert next_step.action == "paired_curve"
++        assert schedule.e_new_terminal["reason"] == "budget_exhausted_terminal"
++        assert not schedule.e_open and persist_e_terminal(schedule, journal, schedule.e_new_terminal)
++        assert recorded_e_terminal(journal, schedule.e_view["booking_decision_sha256"]) == schedule.e_new_terminal
++
++
++def timing_filters():
++    import sys
++
++    sys.path.insert(0, str(HERE / "evaluation"))
++    from time_to_performance import e_supplement, paired_mean, reach, within
++
++    def point(seed, step, seconds, score, diagnostic=False, on_grid=True):
++        return {"seed": seed, "step": step, "validation_z": score, "cumulative_training_wall_seconds": seconds,
++                "score_sha256": f"Synthetic CPU only {seed}/{step}", "on_preregistered_grid": on_grid,
++                **({"e_walltime_diagnostic": True} if diagnostic else {})}
++
++    e = {seed: [point(seed, 900, 1400, 0.2), point(seed, 1800, 2800, 0.3), point(seed, 2700, 4200, 0.4)]
++         for seed in (0, 1)}
++    baseline = {seed: [point(seed, 900, 1600, 0.1), point(seed, 1800, 3200, 0.3),
++                       point(seed, 2700, 4800, 0.6), point(seed, 3600, 6200, 0.7)]
++                for seed in (0, 1)}
++    extras = {
++        0: [point(0, 3600, 5300, 0.58, True), point(0, 4500, 5400.001, 1.1, True)],
++        1: [point(1, 3600, 5400, 0.65, True), point(1, 4400, 5410, 1.5, True, False)],
++    }
++    packets = {seed: e[seed] + extras[seed] for seed in (0, 1)}
++    assert reach(packets[0], 0.60)["status"] == "not_observed"
++    assert reach(packets[1], 0.60)["hit"]["step"] == 3600
++    assert [point["step"] for point in paired_mean(packets)] == [900, 1800, 2700, 3600]
++    assert within(packets[0], 6000)["step"] == 3600 and within(packets[1], 6000)["step"] == 3600
++    assert reach(baseline[0], 0.65)["hit"]["step"] == 3600
++    assert paired_mean(baseline)[-1]["cumulative_training_wall_seconds"] == 6200
++    assert within(baseline[1], 6300)["step"] == 3600
++    references = {seed: baseline[seed][2] for seed in (0, 1)}
++    result = e_supplement(extras, {"B0": baseline, "E": e}, references, 0.6, 1.1647386409321967)
++    assert result["excluded_diagnostic_points"][0][0]["score_sha256"] == extras[0][1]["score_sha256"]
++    assert result["excluded_diagnostic_points"][1][0]["step"] == 4400
++    assert result["earlier_observed_than_b0_by_training_seed"] == {0: None, 1: False}
++    assert result["comparisons"]["same_time_budgets_by_training_seed"][1]["5400"]["validation_z_delta_vs_b0"] > 0
++    reuse = {key: value for key, value in extras[0][1].items() if key != "e_walltime_diagnostic"}
++    reuse["regular_paired_reuse"] = True
++    assert reach([reuse], 1.0)["hit"]["step"] == 4500
++
++
++if __name__ == "__main__":
++    budget_and_real_synthetic_cas()
++    pending_original_protection()
++    primary_and_takeover()
++    priority_and_reserve_terminal()
++    timing_filters()
++    print("Synthetic E CPU checks passed for exact resource bounds, CAS, restart, takeover, source isolation and all timing filters.")
+diff --git a/check_g_admission.py b/check_g_admission.py
+new file mode 100644
+index 0000000..69cb058
+--- /dev/null
++++ b/check_g_admission.py
+@@ -0,0 +1,295 @@
++"""Synthetic CPU fixtures for G admission. These fixtures never issue a gate receipt."""
++
++from copy import deepcopy
++from datetime import timedelta
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++import json
++import math
++
++from adaptive_evidence import HERE, METHOD_ENTRY, file_sha, make_job, paired_difference, read_json, stage_id
++from adaptive_planner import DISK_PER_G_JOB, DISK_PER_JOB, DISK_RESERVE, Proposal, g_original_prefix, replication_proposal
++from check_adaptive_planner import fixture, stage
++from g_evidence import CAPACITY, DIRECTION, INDEX_SHA, LOSS, SHUFFLE, budget_receipt, g_checkpoint, measured_gate_seconds, validate_g_preflight
++
++
++def rejects(callback, text):
++    try:
++        callback()
++    except (ValueError, FileNotFoundError) as exc:
++        assert text in str(exc), str(exc)
++    else:
++        raise AssertionError(f"Synthetic bad input was accepted: {text}")
++
++
++def timing_and_budget():
++    def timing(last):
++        durations = [1.0] * 17 + [last]
++        return {"seconds": {"G": {"main_loop_seconds": sum(durations),
++                                  "slower_rank_per_step": {"main_loop_seconds": durations}}}}
++    assert measured_gate_seconds(timing(16.6)) == 33.6
++    rejects(lambda: measured_gate_seconds(timing(math.nextafter(16.6, math.inf) + 1e-10)), "33.6")
++    rejects(lambda: measured_gate_seconds(timing(float("nan"))), "complete measured block")
++    gate = 825
++    n = 2
++    needed = (46 + n) * 2820 + gate
++    risk_disk = DISK_RESERVE + (2 + n + 20) * DISK_PER_JOB + 26 * DISK_PER_G_JOB
++    diagnostics = 5 * 1024**3 // 2
++    deadline = read_json(HERE / "trials.json")["deadline_utc"]
++    from datetime import datetime
++
++    now = datetime.fromisoformat(deadline) - timedelta(seconds=21600 + 3840 + needed)
++    report = {"uncommitted_original_jobs": {"D": ["d1"], "E": [], "F": ["f1"]},
++              "pending_jobs": ["b1", "b2"], "ordinary_disk_slots": 24, "g_disk_slots": 26,
++              "diagnostic_bytes_already_used": 0, "required_seconds": needed, "research_required_bytes": risk_disk,
++              "required_bytes": risk_disk + diagnostics, "available_bytes": risk_disk + diagnostics,
++              "pending_cost_seconds": 3840, "time_utc": now.isoformat(), "plan_sha256": "a" * 64,
++              "remaining_after_reserve_and_pending_seconds": needed, "original_comparison_jobs_pending": ["b1"],
++              "broken_control_stages": [], "blockers": [], "terminal": False}
++    budget_receipt(report, gate)
++    rejects(lambda: budget_receipt({**report, "available_bytes": report["available_bytes"] - 1}, gate), "archived budget")
++    rejects(lambda: budget_receipt({**report, "remaining_after_reserve_and_pending_seconds": needed - 1,
++                                    "time_utc": (now + timedelta(seconds=1)).isoformat()}, gate), "archived budget")
++    schedule = fixture()
++    job = make_job("B0", 0, 1800)
++    schedule.job_state[job["id"]] = {"training_verified": {}}
++    assert schedule.pending_cost(job) == 2820
++    schedule.job_state[job["id"]]["training_verified"] = {"step": 1800}
++    assert schedule.pending_cost(job) == 1020
++    schedule.pending = [job, make_job("G", 0, 900)]
++    disk = DISK_RESERVE + DISK_PER_JOB + 2 * DISK_PER_G_JOB
++    schedule.remaining_time = schedule.job_budget
++    schedule.free_bytes = disk
++    assert schedule.budget([make_job("G", 1, 900)]) is None
++    schedule.free_bytes -= 1
++    assert "disk" in schedule.budget([make_job("G", 1, 900)])
++    schedule.free_bytes = disk
++    schedule.remaining_time -= 1
++    assert "time" in schedule.budget([make_job("G", 1, 900)])
++
++
++def checkpoint_checks():
++    import torch
++    from g_evidence import check_directions, model_digest
++
++    torch.set_num_threads(1)
++    step = 900
++    t = 56700
++    ordinary = {f"model.weight{i}": torch.ones(1) * i for i in range(79)}
++    buffers = {f"head{i}.{key}": value for i in range(2) for key, value in
++               (("num_batches_tracked", torch.tensor(step)), ("mean", torch.zeros(1)), ("var", torch.ones(1)))}
++    online = {**ordinary, **buffers}
++    teacher = {key: value.clone() for key, value in online.items()}
++    teacher["model.weight1"] *= 0.995
++    keys = torch.zeros((CAPACITY, 128))
++    keys[:, 1] = 1
++    rng = {"python": (), "numpy": (), "torch": torch.tensor([0], dtype=torch.uint8),
++           "cuda": torch.tensor([1], dtype=torch.uint8)}
++    lr = 0.000505
++    payload = {
++        "metadata": {"target_steps": 1000, "initialization": {"seed": 0}, "loss": LOSS,
++                     "index_manifest_sha256": INDEX_SHA, "g": {"loss_and_queue_dtype": "float32",
++                     "direction_domain": DIRECTION.hex(), "shuffle_domain": SHUFFLE.hex()}},
++        "global_step": step, "progress": {"step": step, "pairs": t, "ortho": 20000,
++                                         "directions": [[0, 0], [18000, 18700], [10000, 10000]]},
++        "scheduler": {"last_epoch": step, "_last_lr": [lr, lr]},
++        "data_cursor": {"algorithm": "pair-stream-v1", "next_step": step, "seed": 0},
++        "state_dict": online, "teacher": teacher, "optimizer": {
++            "param_groups": [{"params": list(range(70)), "lr": lr}, {"params": list(range(70, 79)), "lr": lr}],
++            "state": {index: {"step": torch.tensor(step)} for index in range(79)}},
++        "queue": {"keys": keys, "gids": torch.arange(CAPACITY), "length": CAPACITY, "pointer": t % CAPACITY, "total": t},
++        "encoder": None, "rng": [rng, deepcopy(rng)],
++    }
++    encoder = model_digest(ordinary)
++    proof = g_checkpoint(payload, encoder)
++    assert proof["replica"]["teacher"] != proof["replica"]["online"] and not proof["has_encoder_receipt"]
++    for field, replacement, message in (
++        ("teacher", {**teacher, "model.weight0": torch.tensor([float("nan")])}, "teacher tensors"),
++        ("queue", {**payload["queue"], "pointer": 0}, "FIFO"),
++        ("queue", {**payload["queue"], "gids": torch.full((CAPACITY,), -1)}, "FIFO"),
++        ("data_cursor", {**payload["data_cursor"], "seed": 1}, "input cursor"),
++        ("rng", [rng], "two CPU and CUDA"),
++    ):
++        rejects(lambda: g_checkpoint({**payload, field: replacement}, encoder), message)
++    rejects(lambda: check_directions([[0, 0], [18000, 18500], [10000, 10000]], t, 20000), "direction counters")
++    schedule = fixture()
++    stage(schedule, "B0", 0, 900, 0.5)
++    stage(schedule, "G", 0, 900, 0.6)
++    b0 = schedule.evidence[stage_id("B0", 0, 900)]
++    candidate = schedule.evidence[stage_id("G", 0, 900)]
++    candidate.pairs += 1
++    rejects(lambda: paired_difference(b0, candidate), "pair totals")
++    candidate.pairs -= 1
++    candidate.job = {**candidate.job, "seed": 1}
++    rejects(lambda: paired_difference(b0, candidate), "seed")
++
++
++def scheduler_checks():
++    plan = read_json(HERE / "trials.json")
++    g_original_prefix(plan)
++    altered = deepcopy(plan)
++    altered["jobs"][0]["seed"] = 4
++    rejects(lambda: g_original_prefix(altered), "29-job")
++    schedule = fixture()
++    schedule.free_bytes = 99 * 1024**3
++    schedule.deadline_delay = 200000
++    for seed in (0, 1):
++        for step in (900, 1800, 2700):
++            stage(schedule, "B0", seed, step, 0.65)
++    schedule.pending = [make_job("B", 1, 2700)]
++    with patch.object(schedule, "uncommitted_screening", side_effect=lambda method: ["one"] if method == "D" else []):
++        reserve = schedule.g_admission_budget()
++    assert reserve["reserved_jobs"] == 47 and reserve["G_disk_slots"] == 26
++    assert reserve["required_free_bytes"] == DISK_RESERVE + 22 * DISK_PER_JOB + 26 * DISK_PER_G_JOB
++    with patch("adaptive_planner.validate_g_preflight", side_effect=ValueError("gate pending")):
++        assert schedule.momentum_g() == (None, False)
++    with patch("adaptive_planner.validate_g_preflight", return_value={"synthetic_test_only": True}) as seal:
++        first, waiting = schedule.momentum_g()
++        assert waiting and [job["seed"] for job in first.jobs] == [0, 1] and seal.call_count == 1
++        schedule.pending = []
++        assert schedule.momentum_g() == (None, False) and seal.call_count == 1
++    for seed in (0, 1):
++        stage(schedule, "G", seed, 900, 0.60)
++    extension, pending = schedule.momentum_g()
++    assert pending and all(job["target_steps"] == 1800 for job in extension.jobs)
++    failed = extension.jobs[0]
++    schedule.jobs[failed["id"]] = failed
++    schedule.job_state[failed["id"]] = {"status": "failed"}
++    stage(schedule, "G", 1, 1800, 0.59)
++    extension, pending = schedule.momentum_g()
++    assert pending and [(job["seed"], job["target_steps"]) for job in extension.jobs] == [(1, 2700)]
++    assert stage_id("G", 0, 2700) in schedule.blocked
++    for name in schedule.jobs:
++        schedule.job_state.setdefault(name, {"status": "failed"})
++    schedule.remaining_time = 0
++    with patch.object(schedule, "diagnostic_d", return_value=(None, False)), \
++         patch.object(schedule, "padding_e", return_value=(None, False)), \
++         patch.object(schedule, "factor_f", return_value=(None, False)), \
++         patch.object(schedule, "further", return_value=None):
++        assert schedule.choose().action == "finalize"
++    assert schedule.blocked["G budget_exhausted_terminal"]["uncommitted_jobs"] == [stage_id("G", 1, 2700)]
++    stage(schedule, "G", 1, 2700, 0.70)
++    assert not schedule.rank_methods()["candidates"]
++    stage(schedule, "G", 0, 2700, 0.70)
++    for seed in (0, 1):
++        for method in ("A", "B", "D", "E", "F"):
++            stage(schedule, method, seed, 2700, 0.70)
++    assert [row["method"] for row in schedule.rank_methods()["candidates"]] == ["A", "B", "D", "E", "F", "G"]
++    assert make_job("G", 1, 20_000)["parent_step"] == 19_800
++    schedule.deadline_delay = 2820
++    stage(schedule, "B0", 1, 3600, 0.65)
++    schedule.free_bytes = DISK_RESERVE + DISK_PER_G_JOB
++    proposal = replication_proposal(schedule, "G", {})
++    assert proposal.action == "post_lock_pair" and [job["entry"] for job in proposal.jobs] == [METHOD_ENTRY["G"]]
++    assert proposal.evidence["required_free_bytes"] == schedule.free_bytes
++    schedule.free_bytes -= 1
++    assert replication_proposal(schedule, "G", {}).action == "post_lock_diagnostic"
++
++
++def resource_terminal_preserves_originals():
++    schedule = fixture()
++    for seed in (0, 1):
++        for step in (900, 1800, 2700):
++            stage(schedule, "B0", seed, step, 0.60)
++            if step < 2700 or seed == 1:
++                stage(schedule, "G", seed, step, 0.40)
++    for name in schedule.jobs:
++        schedule.job_state.setdefault(name, {"status": "failed"})
++    needing_g = stage_id("G", 0, 2700)
++    d = make_job("D", 0, 1800)
++    proposal = Proposal("append", "Synthetic original comparison remains eligible.", [d], method="D")
++    schedule.deadline_delay = 200000
++    schedule.free_bytes = 99 * 1024**3
++    schedule.remaining_time = 41 * schedule.job_budget
++    def uncommitted(method):
++        return {"D": [d["id"]], "G": [needing_g]}.get(method, [])
++
++    with patch.object(schedule, "uncommitted_screening", side_effect=uncommitted), \
++         patch.object(schedule, "diagnostic_d", return_value=(proposal, True)), \
++         patch.object(schedule, "padding_e", return_value=(None, False)), \
++         patch.object(schedule, "factor_f", return_value=(None, False)), \
++         patch.object(schedule, "further", return_value=None):
++        assert schedule.proposal_slots(proposal) == (42, 21)
++        assert schedule.choose() == proposal
++        assert schedule.g_budget_terminal["resource"] == "time"
++        assert schedule.g_budget_terminal["uncommitted_jobs"] == [needing_g]
++        assert schedule.proposal_slots(proposal) == (41, 0)
++        schedule.g_budget_terminal = None
++        schedule.pending = [make_job("B", 0, 2700)]
++        assert schedule.choose().action == "wait" and schedule.g_budget_terminal is None
++
++
++def waiting_is_not_a_pass():
++    schedule = fixture()
++    stage(schedule, "B0", 0, 900, 0.60)
++    with TemporaryDirectory() as folder:
++        directory = Path(folder)
++        path = directory / "diagnostics/G-preflight/receipt.json"
++        path.parent.mkdir(parents=True)
++        path.write_text(json.dumps({"status": "waiting", "synthetic_test_only": True}))
++        rejects(lambda: validate_g_preflight(directory, schedule.evidence[stage_id("B0", 0, 900)]), "passed GPU gate")
++        path.write_text(json.dumps({"status": "failed", "synthetic_test_only": True}))
++        rejects(lambda: validate_g_preflight(directory, schedule.evidence[stage_id("B0", 0, 900)]), "passed GPU gate")
++
++
++def raw_tokens_and_reports():
++    import sys
++    from types import SimpleNamespace
++    from g_evidence import GATE_NAMES, gate_inputs, replay_gpu_gate
++
++    sys.path.insert(0, str(HERE / "evaluation"))
++    from export_public_status import encoded
++    from time_to_performance import public_report, reach
++
++    with TemporaryDirectory() as folder:
++        root = Path(folder)
++        out = root / "diagnostics/G-preflight"
++        for arm in ("B0", "G", "resumed_G"):
++            directory = out / arm
++            directory.mkdir(parents=True)
++            for name in ("run.json", "summary.json", "final.ckpt", "metrics.jsonl", "rank-0.json", "rank-1.json",
++                         "step-00000.ckpt", "step-00064.ckpt", "latest.ckpt"):
++                (directory / name).write_text("1.0")
++            (directory / "process.json").write_text('{"exit_code": 0}')
++        resume = out / "resume-parent.ckpt"
++        resume.write_text("Synthetic independent parent")
++        module = root / GATE_NAMES[0]
++        module.write_text("# synthetic assessor distinguished from gate source")
++        source_sha = file_sha(module)
++
++        def measurements():
++            observed = float((out / "G/rank-0.json").read_text())
++            values = [1.0] * 17 + [observed]
++            return {"timing": {"seconds": {"G": {"main_loop_seconds": sum(values),
++                                                 "slower_rank_per_step": {"main_loop_seconds": values}}}}}
++
++        packet = out / "receipt.json"
++        packet.write_text(json.dumps({"synthetic_test_only": True, "parent": {"step": 64, "path": str(resume)},
++                                      "processes": {arm: {"exit_code": 0} for arm in ("B0", "G", "resumed_G")},
++                                      "measurements": measurements()}))
++        digest = file_sha(packet)
++        gate = SimpleNamespace(__file__=str(module), assess=lambda *args: measurements())
++        with patch("g_evidence.import_module", return_value=gate):
++            assert replay_gpu_gate(root, source_sha, gate_inputs(out), digest) == 18
++            (out / "G/rank-0.json").write_text("2.0")
++            rejects(lambda: replay_gpu_gate(root, source_sha, gate_inputs(out), digest), "does not reproduce")
++            rejects(lambda: replay_gpu_gate(root, "0" * 64, gate_inputs(out), digest), "loaded G verifier")
++        native = {"checkpoint": str(root / "runs/G/step-00900.ckpt"), "values": [0.5, "a" * 64, 144]}
++        public = public_report(native, root)
++        assert public["checkpoint"] == "runs/G/step-00900.ckpt" and public["values"] == native["values"]
++        assert encoded(public).decode().find(str(root)) == -1
++        rejects(lambda: encoded({"file": "/tmp/foo"}), "host path")
++        rejects(lambda: encoded({"file": "C:\\code\\file.json"}), "host path")
++        first = reach([{"step": 900, "validation_z": 0.2}, {"step": 2700, "validation_z": 0.6}], 0.5)
++        assert first["hit"]["step"] == 2700 and first["missing_earlier_checkpoint_steps"] == [1800]
++
++
++if __name__ == "__main__":
++    timing_and_budget()
++    checkpoint_checks()
++    scheduler_checks()
++    resource_terminal_preserves_originals()
++    waiting_is_not_a_pass()
++    raw_tokens_and_reports()
++    print("Synthetic CPU G admission, timing boundaries, before/after resource accounting, checkpoint and ranking checks passed.")
+diff --git a/e_walltime.py b/e_walltime.py
+new file mode 100644
+index 0000000..36682c1
+--- /dev/null
++++ b/e_walltime.py
+@@ -0,0 +1,160 @@
++"""Registered E equal-wall-time continuation scope and resource ledger."""
++
++from hashlib import sha256
++import json
++
++from adaptive_evidence import METHOD_ENTRY, file_sha, finite, is_sha, make_job, require, stage_id
++
++PROTOCOL = "E-time-extension-protocol.md"
++PROTOCOL_SHA = "0e91f64a3009ea4067bb88a05cef2026f188b3be5a1163b5177a275ce7374caf"
++EVENT = "e_walltime_diagnostic"
++TAG = "e_walltime_protocol_sha256"
++LIMIT = 5400
++STEPS = (3600, 4500)
++ANCHORS = (900, 1800, 2700)
++SEEDS = (0, 1)
++
++
++def protocol_pin(directory):
++    require(file_sha(directory / PROTOCOL) == PROTOCOL_SHA, "The registered E wall-time protocol changed.")
++    return PROTOCOL_SHA
++
++
++def ranking_pin(ranking):
++    return sha256(json.dumps(ranking, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
++
++
++def diagnostic_job(seed, step):
++    require(seed in SEEDS and step in STEPS, "E wall-time diagnostic stage is outside the registration.")
++    return {**make_job("E", seed, step), TAG: PROTOCOL_SHA}
++
++
++def is_diagnostic(job):
++    return TAG in job
++
++
++def history(plan):
++    """Validate the exact E extension shape without opening any score or test output."""
++    events = []
++    jobs = {job["id"]: job for job in plan["jobs"]}
++    ranking = plan.get("adaptive_ranking")
++    primary_seen = False
++    took_over = False
++    previous = None
++    used = set()
++    for row in plan.get("adaptive_admissions", []):
++        if row.get("kind") == "paired_curve" and row.get("method"):
++            primary_seen = True
++            took_over |= row["method"] == "E"
++        if row.get("kind") != EVENT:
++            continue
++        require(primary_seen and not took_over and ranking and ranking["formal_two_seed_ranking"] is True
++                and ranking["optimizer_step"] == 2700 and ranking["candidates"][0]["method"] != "E"
++                and row["method"] == "E" and row[TAG] == PROTOCOL_SHA and is_sha(row["id"])
++                and row["frozen_ranking_sha256"] == ranking_pin(ranking), "E wall-time booking or frozen ranking differs.")
++        ids = row["jobs"]
++        group = [jobs[name] for name in ids]
++        stages = [(job["target_steps"], job["seed"]) for job in group]
++        require(stages and len(group) <= 2 and stages == sorted(set(stages))
++                and all(step == stages[0][0] for step, _ in stages)
++                and not used.intersection(ids)
++                and (stages[0][0] == 3600 if previous is None else stages[0][0] == 4500),
++                "E wall-time stages are duplicated, out of order, or across rungs.")
++        for job, (step, seed) in zip(group, stages, strict=True):
++            require(type(seed) is int and type(step) is int
++                    and job == {**diagnostic_job(seed, step), "adaptive_decision_sha256": row["id"]}
++                    and (step == 3600 or stage_id("E", seed, 3600) in used),
++                    "E wall-time stage lacks its canonical seed and preceding rung.")
++        used.update(ids)
++        previous = stages[0][0]
++        events.append(row)
++    require(used == {job["id"] for job in jobs.values() if is_diagnostic(job)},
++            "An E wall-time job is missing its registered booking event.")
++    return events
++
++
++def cumulative_wall(evidence, stage):
++    """Sum the checkpoint main clocks over the measured parent chain."""
++    clocks = []
++    while stage:
++        clock = stage.stage_seconds
++        if not finite(clock) or clock <= 0:
++            return None
++        clocks.append(clock)
++        name = stage.job.get("parent")
++        if name is None:
++            return sum(reversed(clocks))
++        parent = evidence.get(name)
++        if parent is None or not parent.matched or parent.job["entry"] != stage.job["entry"] \
++                or parent.job["seed"] != stage.job["seed"] or parent.actual_step != stage.job["parent_step"]:
++            return None
++        stage = parent
++    return None
++
++
++def anchor_evidence(schedule):
++    checks = {}
++    for seed in SEEDS:
++        pairs = []
++        for step in ANCHORS:
++            pair = schedule.pair("E", seed, step)
++            if pair is None:
++                return None
++            baseline = schedule.evidence[stage_id("B0", seed, step)]
++            candidate = schedule.evidence[stage_id("E", seed, step)]
++            e_clock = cumulative_wall(schedule.evidence, candidate)
++            b0_clock = cumulative_wall(schedule.evidence, baseline)
++            if e_clock is None or b0_clock is None:
++                return None
++            pairs.append({**pair, "candidate_cumulative_wall_seconds": e_clock,
++                          "baseline_cumulative_wall_seconds": b0_clock})
++        checks[str(seed)] = pairs
++    return checks
++
++
++def stage_ledger(schedule):
++    """Classify booked stages and reserve each absent reachable stage exactly once."""
++    rows = {}
++    for step in STEPS:
++        for seed in SEEDS:
++            job = diagnostic_job(seed, step)
++            name, parent = job["id"], job["parent"]
++            current = schedule.evidence.get(name)
++            parent_stage = schedule.evidence.get(parent)
++            before = cumulative_wall(schedule.evidence, parent_stage)
++            if name in schedule.jobs:
++                cumulative = cumulative_wall(schedule.evidence, current)
++                if not schedule.done(name):
++                    status = "pending"
++                elif current is None or cumulative is None:
++                    status = "terminal_failed_or_missing_exact_checkpoint"
++                elif cumulative > LIMIT:
++                    status = "excluded_over_ceiling"
++                else:
++                    status = "validated"
++                rows[name] = {"status": status, "checkpoint_cumulative_wall_seconds": cumulative}
++            elif parent in rows and rows[parent]["status"] in {"unsubmitted", "pending"}:
++                rows[name] = {"status": "unsubmitted", "parent_ceiling_seconds": before}
++            elif parent_stage is None or before is None:
++                rows[name] = {"status": "released_failed_parent_or_clock", "parent_ceiling_seconds": before}
++            elif before >= LIMIT:
++                rows[name] = {"status": "released_parent_at_ceiling", "parent_ceiling_seconds": before}
++            else:
++                rows[name] = {"status": "unsubmitted", "parent_ceiling_seconds": before}
++    return rows
++
++
++def next_diagnostics(ledger):
++    for step in STEPS:
++        proposed = [diagnostic_job(seed, step) for seed in SEEDS
++                    if ledger[stage_id("E", seed, step)]["status"] == "unsubmitted"]
++        if any(ledger[stage_id("E", seed, step)]["status"] == "pending" for seed in SEEDS):
++            return []
++        if proposed:
++            return proposed
++    return []
++
++
++def admissible_extra_point(point):
++    clock = point["cumulative_training_wall_seconds"]
++    return finite(clock) and clock <= LIMIT
+diff --git a/evaluation/export_public_status.py b/evaluation/export_public_status.py
+index acd878d..80a1e9a 100644
+--- a/evaluation/export_public_status.py
++++ b/evaluation/export_public_status.py
+@@ -14,8 +14,10 @@ from panel_common import HERE, PANEL_SHA256, atomic_json, load_panel
+ 
+ def encoded(value):
+     data = json.dumps(value, indent=2, allow_nan=False, sort_keys=True) + "\n"
+-    if "/home/" in data:
+-        raise ValueError("The public artifact contains a local home-directory path.")
++    for literal in re.findall(r'"(?:[^"\\]|\\.)*"', data):
++        decoded = json.loads(literal)
++        if re.search(r"(?:^|\s)(?:/[^\s]+|[a-zA-Z]:[\\/]|\\\\|file://)", decoded) or "/home/" in decoded:
++            raise ValueError("The public artifact contains an absolute host path.")
+     return data.encode()
+ 
+ 
+diff --git a/evaluation/finalize_research.py b/evaluation/finalize_research.py
+index deaa6eb..59ffe23 100644
+--- a/evaluation/finalize_research.py
++++ b/evaluation/finalize_research.py
+@@ -19,6 +19,7 @@ from panel_common import (
+     HERE, OFFICIAL_ADDENDUM_SHA256, PANEL_SHA256, ROOT, WORK, atomic_json, load_json,
+     load_official_panel, load_panel, sha,
+ )
++from export_public_status import encoded
+ from report import write_temporary
+ 
+ PRETRAINING = HERE.parent
+@@ -188,7 +189,7 @@ def choose_pair(ready, stages):
+     selected_entry = ready.get("selected_entry")
+     if proposed is None or not selected_entry:
+         return None, "no_frozen_pair"
+-    require(ready.get("selected_method") in {"A", "B", "D", "E", "F"}
++    require(ready.get("selected_method") in (METHOD_ENTRY.keys() - {"B0"})
+             and METHOD_ENTRY[ready["selected_method"]] == selected_entry
+             and selected_entry in ready["eligible_entries"] and ready.get("ranking"),
+             "The handoff lacks the frozen two-training-seed method selection.")
+@@ -582,6 +583,12 @@ def publish(worker, status, render=False):
+     report["waiting_and_audit"] = {key: worker.state.get(key) for key in
+                                    ("started_at_utc", "handoff_observed_at_utc", "queue_drained_at_utc",
+                                     "exploration_audit_wall_seconds")}
++    try:
++        encoded(report)
++    except ValueError:
++        if "reason" in report:
++            report["reason"] = "details_available_in_local_closeout_state"
++        encoded(report)
+     out = worker.args.output / "report"
+     out.mkdir(exist_ok=True)
+     path = out / "closeout.json"
+diff --git a/evaluation/plot_performance.py b/evaluation/plot_performance.py
+index 18239ef..acadb57 100644
+--- a/evaluation/plot_performance.py
++++ b/evaluation/plot_performance.py
+@@ -21,6 +21,7 @@ VARIANTS = {
+     "sync_projector_bn": ("D Projection SyncBN", "#7352a4"),
+     "padding_rebatch": ("E Nine-batch length grouping", "#497524"),
+     "joint_lse_stop": ("F Joint logsumexp with stopped keys", "#9c507f"),
++    "momentum_queue": ("G Momentum teacher and queue", "#596629"),
+     "joint_encoder": ("Joint encoder", "#816323"),
+ }
+ MARKERS = ("o", "s", "D", "^", "P", "v", "X")
+@@ -83,8 +84,10 @@ def render_stage(measured, output, stage):
+             ("checkpoint_step", "Further optimizer steps", 1, 0),
+         )
+     else:
+-        title = "Orthrus mRNABench validation from scratch"
+-        stem = "performance"
++        supplemental = stage == "e_walltime_diagnostic"
++        title = ("Orthrus E supplemental validation checkpoints" if supplemental
++                 else "Orthrus mRNABench validation from scratch")
++        stem = "performance-e-walltime" if supplemental else "performance"
+         axis_specs = (
+             ("checkpoint_train_seconds", "Cumulative training-stage time (min)", 60, 0),
+             ("checkpoint_step", "Optimizer steps", 1, 0),
+@@ -123,9 +126,13 @@ def main():
+     data = json.loads(status.read_text())
+     for stage in ("from_scratch", "further_from_20k"):
+         measured = [row for row in data["experiments"]
+-                    if row["stage"] == stage and row["validation_z"] is not None]
++                    if row["stage"] == stage and row["validation_z"] is not None and not row.get("e_walltime_protocol_sha256")]
+         if measured:
+             render_stage(measured, status.parent, stage)
++    supplemental = [row for row in data["experiments"]
++                    if row.get("e_walltime_protocol_sha256") and row["validation_z"] is not None]
++    if supplemental:
++        render_stage(supplemental, status.parent, "e_walltime_diagnostic")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/evaluation/plot_training_diagnostics.py b/evaluation/plot_training_diagnostics.py
+index 0f35b17..3392e17 100644
+--- a/evaluation/plot_training_diagnostics.py
++++ b/evaluation/plot_training_diagnostics.py
+@@ -21,11 +21,11 @@ ANCHOR = 900
+ WARMUP = 2000
+ 
+ 
+-def training_records(run, arm, expected_objective):
++def training_records(run, arm, expected_objective, seed=0):
+     manifest = load_json(run / "run.json")
+     summary = load_json(run / "summary.json")
+     panel_input = load_json(run / "panel-input.json")
+-    if (manifest["initialization"]["seed"] != 0 or manifest["loss"]["type"] != expected_objective
++    if (manifest["initialization"]["seed"] != seed or manifest["loss"]["type"] != expected_objective
+             or manifest["scheduler"]["warmup_steps"] != WARMUP or panel_input["step"] != ANCHOR
+             or not panel_input["match_step_available"] or summary["status"] != "finished"):
+         raise ValueError(f"Unexpected first-round diagnostic inputs for {arm}.")
+@@ -35,7 +35,7 @@ def training_records(run, arm, expected_objective):
+         step = json.loads(line)
+         if step["status"] != "training":
+             continue
+-        point = {"arm": arm, "training_seed": 0, "objective": expected_objective, "step": step["step"],
++        point = {"arm": arm, "training_seed": seed, "objective": expected_objective, "step": step["step"],
+                  "main_loop_elapsed_seconds": step["elapsed_seconds"], "train_seconds": step["train_seconds"],
+                  "training_loss": step["loss_mean_ranks"], "encoder_gradient_l2": step["encoder_grad_l2"],
+                  "full_gradient_l2": step["full_grad_l2"], "encoder_lr": step["lr"][0], "projector_lr": step["lr"][1]}
+@@ -125,6 +125,33 @@ def screen_figure(records, source, output):
+     save_figure(fig, output, "training-diagnostics")
+ 
+ 
++def momentum_loss(runs, output):
++    curves = {}
++    for seed in (0, 1):
++        run = runs / f"momentum-queue-scratch-s{seed}-v1"
++        if (run / "panel/scores-exploration.json").is_file():
++            curves[seed], _ = training_records(run, "G", "momentum_queue_dcl", seed)
++    if not curves:
++        return
++    fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.3), sharey=True)
++    fig.suptitle("Orthrus momentum-teacher training loss", x=.09, ha="left", fontsize=15)
++    axes[0].set_ylabel("G training loss")
++    for ax, (field, divisor, label) in zip(axes, (("step", 1, "Optimizer steps"),
++                                               ("main_loop_elapsed_seconds", 60, "Main-program elapsed time (min)")),
++                                             strict=True):
++        style(ax)
++        ax.set_xlabel(label)
++        for seed, rows in curves.items():
++            color = ("#596629", "#806547")[seed]
++            ax.plot([row[field] / divisor for row in rows], [row["training_loss"] for row in rows],
++                    color=color, label=f"Training seed {seed}")
++            anchor = next(row for row in rows if row["step"] == ANCHOR)
++            ax.scatter(anchor[field] / divisor, anchor["training_loss"], color=color, zorder=3)
++    axes[0].legend(frameon=False)
++    fig.tight_layout()
++    save_figure(fig, output, "g-training-loss")
++
++
+ def historical_figure(source, output):
+     with source.open(newline="") as handle:
+         rows = list(csv.DictReader(handle))
+@@ -171,6 +198,7 @@ def main():
+     for arm, (job, _, objective) in ARMS.items():
+         records[arm], summary[arm] = training_records(args.runs / job, arm, objective)
+     screen_figure(records, summary, args.output)
++    momentum_loss(args.runs, args.output)
+     historical = historical_figure(WORK / "autoresearch/history/orthrus-training-history.csv", args.output)
+     rows = [record for points in records.values() for record in points]
+ 
+diff --git a/evaluation/report.py b/evaluation/report.py
+index 8c0adb1..44c2c29 100644
+--- a/evaluation/report.py
++++ b/evaluation/report.py
+@@ -21,7 +21,7 @@ FIELDS = (
+     "validation_units", "expected_validation_units",
+     "historical_optimizer_steps", "effective_optimizer_steps", "checkpoint_effective_optimizer_steps",
+     "historical_wall_to_checkpoint_seconds", "checkpoint_additional_wall_seconds",
+-    "checkpoint_wall_with_history_seconds",
++    "checkpoint_wall_with_history_seconds", "e_walltime_protocol_sha256",
+ )
+ 
+ TIMING_BASIS = {
+@@ -44,6 +44,7 @@ ENTRY_VARIANTS = {
+     "sync_projector_bn.py": "sync_projector_bn",
+     "padding_rebatch.py": "padding_rebatch",
+     "joint_lse_stop.py": "joint_lse_stop",
++    "momentum_queue_g.py": "momentum_queue",
+     "joint_encoder.py": "joint_encoder",
+     "further_train.py": "baseline",
+     "further_train_a.py": "differentiable_gather",
+@@ -55,6 +56,7 @@ OBJECTIVE_ENTRIES = {
+     "dcl_differentiable_gather": ("differentiable_gather.py", "further_train_a.py"),
+     "dcl_differentiable_gather_single_logsumexp": ("single_logsumexp.py", "further_train_b.py"),
+     "dcl_stop_key_single_logsumexp": ("joint_lse_stop.py", None),
++    "momentum_queue_dcl": ("momentum_queue_g.py", None),
+ }
+ 
+ 
+@@ -206,6 +208,8 @@ def experiment(run, queue, panel):
+               "checkpoint_effective_optimizer_steps": None,
+               "historical_wall_to_checkpoint_seconds": historical_seconds,
+               "checkpoint_additional_wall_seconds": None, "checkpoint_wall_with_history_seconds": None}
++    if "e_walltime_protocol_sha256" in definition:
++        result["e_walltime_protocol_sha256"] = definition["e_walltime_protocol_sha256"]
+     if heartbeat.get("step") is not None:
+         result["trained_steps"] = heartbeat["step"]
+         result["status"] = "training"
+diff --git a/evaluation/time_to_performance.py b/evaluation/time_to_performance.py
+index 668cc2d..91277b9 100644
+--- a/evaluation/time_to_performance.py
++++ b/evaluation/time_to_performance.py
+@@ -12,7 +12,9 @@ from tempfile import NamedTemporaryFile
+ HERE = Path(__file__).resolve().parent
+ sys.path.insert(0, str(HERE.parent))
+ 
+-from adaptive_evidence import METHOD_ENTRY, audit_stage, audited_score, factorial_differences, file_sha, json_receipt, require
++from adaptive_evidence import METHOD_ENTRY, audit_stage, audited_score, factorial_differences, file_sha, json_receipt, paired_difference, require, stage_id
++from export_public_status import encoded
++import e_walltime
+ 
+ ARCHIVE_SCORE_SHA = "b2a701f91d7e6ad787f0b4b71eda048a4b2ea9be498a37ef07c860347e2b94c2"
+ SEEDS = (0, 1)
+@@ -105,13 +107,19 @@ def timeline(directory, stage, matched, wall):
+         "recorded_queue_wait_seconds": observed.get("queue_wait_seconds"),
+         "recorded_failed_attempt_wall_seconds": retries if observed else None,
+         "stage_elapsed_seconds": stage.stage_seconds, "ancestry": receipts,
++        **({"e_walltime_diagnostic": True} if e_walltime.is_diagnostic(stage.job) else {}),
+     }
+ 
+ 
++def eligible_points(points):
++    return [point for point in points if not point.get("e_walltime_diagnostic")
++            or e_walltime.admissible_extra_point(point)]
++
++
+ def reach(points, threshold):
+     if threshold is None:
+         return {"status": "threshold_unavailable"}
+-    observed = sorted(points, key=lambda point: point["step"])
++    observed = sorted(eligible_points(points), key=lambda point: point["step"])
+     first = next((point for point in observed if point["validation_z"] >= threshold), None)
+     if first is None:
+         return {"status": "not_observed", "last": observed[-1] if observed else None}
+@@ -132,7 +140,7 @@ def comparable_difference(candidate, baseline):
+ def within(points, seconds):
+     if seconds is None:
+         return None
+-    allowed = [point for point in points if point["cumulative_training_wall_seconds"] is not None
++    allowed = [point for point in eligible_points(points) if point["cumulative_training_wall_seconds"] is not None
+                and point["cumulative_training_wall_seconds"] <= seconds]
+     if not allowed:
+         return None
+@@ -141,7 +149,8 @@ def within(points, seconds):
+ 
+ 
+ def paired_mean(points):
+-    by_seed = {seed: {row["step"]: row for row in points[seed] if row["on_preregistered_grid"]} for seed in SEEDS}
++    by_seed = {seed: {row["step"]: row for row in eligible_points(points[seed]) if row["on_preregistered_grid"]}
++               for seed in SEEDS}
+     together = []
+     for step in sorted(by_seed[0].keys() & by_seed[1].keys()):
+         both = [by_seed[seed][step] for seed in SEEDS]
+@@ -156,33 +165,7 @@ def paired_mean(points):
+     return together
+ 
+ 
+-def analyze(directory, plan_path):
+-    plan = json_receipt(plan_path)
+-    state = json_receipt(plan_path.with_suffix(".state.json"))
+-    panel_path = directory / "evaluation" / "panel.json"
+-    panel, panel_hash = json_receipt(panel_path)
+-    require(panel_hash == plan[0]["panel_sha256"]
+-            and file_sha(directory / "evaluation/validation_probe.py") == plan[0]["probe_source_sha256"],
+-            "A time-to-performance curve requires the locked exploration protocol.")
+-    archive_path = directory / "evaluation" / "controls" / "local-20000" / "scores-exploration.json"
+-    archive, archive_hash = json_receipt(archive_path)
+-    require(archive_hash == ARCHIVE_SCORE_SHA, "The fixed archive validation target changed.")
+-    fixed, _ = audited_score(plan[0], panel, archive, archive["checkpoint_sha256"])
+-    require(abs(fixed - 1.1647386409321967) <= 1e-10, "Archive validation target differs from its pre-registration.")
+-    matched, off_grid, rejected = stages_in(directory, plan[0], panel, state[0])
+-    wall = supervision_seconds(directory)
+-    curves = {method: {seed: [] for seed in SEEDS} for method in METHOD_ENTRY}
+-    for stage in (*matched.values(), *off_grid.values()):
+-        method = next(name for name, entry in METHOD_ENTRY.items() if entry == stage.job["entry"])
+-        curves[method][stage.job["seed"]].append(timeline(directory, stage, matched, wall))
+-    b0 = {seed: next((point for point in curves["B0"][seed] if point["step"] == 2700
+-                     and point["on_preregistered_grid"]), None) for seed in SEEDS}
+-    thresholds = {
+-        "local_20k": {"validation_z": fixed, "score_sha256": archive_hash, "checkpoint_sha256": archive["checkpoint_sha256"]},
+-        "b0_2700_by_training_seed": b0,
+-    }
+-    reference_mean = fmean(point["validation_z"] for point in b0.values()) if all(b0.values()) else None
+-    thresholds["b0_2700_paired_mean"] = reference_mean
++def summarize_curves(curves, b0, reference_mean, fixed):
+     results = {}
+     hits = {}
+     means = {}
+@@ -202,7 +185,7 @@ def analyze(directory, plan_path):
+         curve = paired_mean(by_seed)
+         means[method] = {"curve": curve, "local_20k": reach(curve, fixed), "b0_2700": reach(curve, reference_mean)}
+ 
+-    for method in METHOD_ENTRY:
++    for method in curves:
+         for seed in SEEDS:
+             for threshold, result in hits[method][seed].items():
+                 result["time_comparison"] = comparable_difference(result, hits["B0"][seed][threshold])
+@@ -223,11 +206,82 @@ def analyze(directory, plan_path):
+             "same_time_budgets_by_training_seed": budgets[method],
+             "same_time_paired_mean_delta_vs_b0": budget_differences,
+         }
++    return results
++
++
++def e_supplement(extras, curves, b0, reference_mean, fixed):
++    if not any(extras.values()):
++        return None
++    points = {}
++    excluded = {}
++    for seed in SEEDS:
++        anchors = [point for point in curves["E"][seed] if point["step"] <= 2700]
++        points[seed] = anchors + eligible_points(extras[seed])
++        excluded[seed] = [
++            {**point, "exclusion_reason": "missing_clock" if point["cumulative_training_wall_seconds"] is None
++             else "over_5400_seconds"}
++            for point in extras[seed] if not e_walltime.admissible_extra_point(point)
++        ]
++    comparisons = summarize_curves({"B0": curves["B0"], "E": points}, b0, reference_mean, fixed)["E"]
++    timing = comparisons["thresholds_by_training_seed"]
++    return {"protocol_sha256": e_walltime.PROTOCOL_SHA, "maximum_extension_wall_seconds": e_walltime.LIMIT,
++            "excluded_diagnostic_points": excluded, "comparisons": comparisons,
++            "earlier_observed_than_b0_by_training_seed": {
++                seed: value["b0_2700"]["time_comparison"]["b0_minus_method_seconds"] > 0
++                if value["b0_2700"]["time_comparison"] is not None else None for seed, value in timing.items()
++            }}
++
++
++def analyze(directory, plan_path):
++    plan = json_receipt(plan_path)
++    state = json_receipt(plan_path.with_suffix(".state.json"))
++    panel_path = directory / "evaluation" / "panel.json"
++    panel, panel_hash = json_receipt(panel_path)
++    require(panel_hash == plan[0]["panel_sha256"]
++            and file_sha(directory / "evaluation/validation_probe.py") == plan[0]["probe_source_sha256"],
++            "A time-to-performance curve requires the locked exploration protocol.")
++    archive_path = directory / "evaluation" / "controls" / "local-20000" / "scores-exploration.json"
++    archive, archive_hash = json_receipt(archive_path)
++    require(archive_hash == ARCHIVE_SCORE_SHA, "The fixed archive validation target changed.")
++    fixed, _ = audited_score(plan[0], panel, archive, archive["checkpoint_sha256"])
++    require(abs(fixed - 1.1647386409321967) <= 1e-10, "Archive validation target differs from its pre-registration.")
++    matched, off_grid, rejected = stages_in(directory, plan[0], panel, state[0])
++    wall = supervision_seconds(directory)
++    curves = {method: {seed: [] for seed in SEEDS} for method in METHOD_ENTRY}
++    extras = {seed: [] for seed in SEEDS}
++    regular_e = any(row["kind"] == "paired_curve" and row["method"] == "E" for row in plan[0].get("adaptive_admissions", []))
++    for stage in (*matched.values(), *off_grid.values()):
++        method = next(name for name, entry in METHOD_ENTRY.items() if entry == stage.job["entry"])
++        seed = stage.job["seed"]
++        point = timeline(directory, stage, matched, wall)
++        if e_walltime.is_diagnostic(stage.job):
++            extras[seed].append(point)
++            control = matched.get(stage_id("B0", seed, point["step"]))
++            if not regular_e or not stage.matched or control is None:
++                continue
++            try:
++                paired_difference(control, stage)
++            except ValueError:
++                continue
++            point = {key: value for key, value in point.items() if key != "e_walltime_diagnostic"}
++            point["regular_paired_reuse"] = True
++        curves[method][seed].append(point)
++    b0 = {seed: next((point for point in curves["B0"][seed] if point["step"] == 2700
++                     and point["on_preregistered_grid"]), None) for seed in SEEDS}
++    thresholds = {
++        "local_20k": {"validation_z": fixed, "score_sha256": archive_hash, "checkpoint_sha256": archive["checkpoint_sha256"]},
++        "b0_2700_by_training_seed": b0,
++    }
++    reference_mean = fmean(point["validation_z"] for point in b0.values()) if all(b0.values()) else None
++    thresholds["b0_2700_paired_mean"] = reference_mean
++    results = summarize_curves(curves, b0, reference_mean, fixed)
++    supplement = e_supplement(extras, curves, b0, reference_mean, fixed)
+     return {
+         "status": "measured" if matched else "waiting_for_validated_checkpoints",
+         "plan_sha256": plan[1], "state_sha256": state[1], "panel_sha256": panel_hash,
+         "methodology": "First observed qualifying checkpoint, without interpolation. Use checkpoint progress clocks along the actual parent chain.",
+         "thresholds": thresholds, "methods": results, "rejected_results": rejected,
++        **({"e_walltime_diagnostic": supplement} if supplement else {}),
+         "dcl_factorial": factorial_differences(matched),
+     }
+ 
+@@ -236,7 +290,10 @@ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--directory", type=Path, default=HERE.parent)
+     parser.add_argument("--out", type=Path, default=HERE / "report" / "time-to-performance.json")
++    parser.add_argument("--public-out", type=Path, help="Also export the report with workspace-relative checkpoint paths.")
+     args = parser.parse_args()
++    if args.public_out and args.public_out.resolve() == args.out.resolve():
++        parser.error("Use different paths for the native and public reports.")
+     directory = args.directory.resolve()
+     result = analyze(directory, directory / "trials.json")
+     args.out.parent.mkdir(parents=True, exist_ok=True)
+@@ -251,6 +308,34 @@ def main():
+             temporary.unlink(missing_ok=True)
+     print(json.dumps({"status": result["status"], "methods": list(result["methods"]),
+                       "rejected": len(result["rejected_results"]), "path": str(args.out)}))
++    if args.public_out:
++        from panel_common import atomic_json
++
++        exported = public_report(result, directory)
++        encoded(exported)
++        atomic_json(args.public_out, exported)
++
++
++def public_report(report, directory):
++    runs = (directory / "runs").resolve()
++
++    def relative(value):
++        if isinstance(value, dict):
++            result = {}
++            for key, item in value.items():
++                if key == "checkpoint":
++                    path = Path(item)
++                    require(path.is_absolute() and path.is_relative_to(runs),
++                            "A public checkpoint must belong to the pretraining workspace.")
++                    result[key] = (Path("runs") / path.relative_to(runs)).as_posix()
++                else:
++                    result[key] = relative(item)
++            return result
++        if isinstance(value, list):
++            return [relative(item) for item in value]
++        return value
++
++    return {**relative(report), "paths_relative_to": "Pretraining workspace root (containing trials.json and runs/)."}
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/g_evidence.py b/g_evidence.py
+new file mode 100644
+index 0000000..d143a49
+--- /dev/null
++++ b/g_evidence.py
+@@ -0,0 +1,415 @@
++"""Read-only verification of G training and the separately sealed GPU gate."""
++
++from datetime import datetime
++from functools import lru_cache
++from hashlib import sha256
++from importlib import import_module
++import json
++import math
++from pathlib import Path
++from struct import pack
++
++from adaptive_evidence import checkpoint_receipt, file_sha, file_token, finite, is_sha, json_receipt, require
++
++ENTRY = "momentum_queue_g.py"
++CAPACITY = 4096
++WIDTH = 128
++DIRECTION = b"orthrus-g-direction-v1\0"
++SHUFFLE = b"orthrus-g-shuffle-v1\0"
++LOSS = {"type": "momentum_queue_dcl", "temperature": 0.1, "ortho_weight": 0.8, "momentum": 0.99,
++        "queue_capacity": CAPACITY, "rank_reduction": "equal_local_means"}
++INDEX_SHA = "d2f91e33f84822f6a35ec2a4d4a2321d52919bb43c14f6873279a337fb8ed783"
++CPU_SHA = "5d78adeb1310cca99b8a7c7144d150a0f1192fded9c8a30b96ee68e947310923"
++INDEPENDENT_SHA = "215903abbf93cb3aec5cc130bd9761d94857f56705ddc6f36d2301f3c9049a88"
++GATE_AUDIT_SHA = "43c08b2d3981ac9cd3142d562c62b24f2e86b2222036b4c80963f500f8f6318b"
++BUNDLE_SHA = "7a1c4aa3520f71830ada72b30b4a4587564dcbfccd4b1a2c57301c6b78bf7355"
++GATE_DIR = "diagnostics/G-preflight"
++REVIEW_FILE = "diagnostics/G-admission-lock.json"
++ADMISSION_SOURCES = ("adaptive_planner.py", "adaptive_evidence.py", "g_evidence.py", "scheduler-plan.md",
++                     "evaluation/finalize_research.py")
++ARCHIVE = "diagnostics/G-gate-sources"
++GATE_NAMES = ("g_gpu_gate.py", "g_gpu_gate_worker.py", "check_g_gpu_gate.py")
++ARMS = ("B0", "G", "resumed_G")
++GIB = 1024**3
++TRAINER_SHA = "417b8df7caff2c3683cd29b6e4368477d354d3e143965ea15534d3f9ec3e1208"
++PROTOCOL_SHA = "28b8e73dafc10268f3c7b1063aca2c9e200aa1255639f27440b8abf453f121cf"
++BASELINE_MANIFEST_SHA = "153b2dd705a6686314e173c338238029595f285edc26bed63bac037300cd0ebb"
++
++
++def checkpoint_pairs(step):
++    return 126 * (step // 2) + 48 * (step % 2)
++
++
++def model_digest(items):
++    digest = sha256()
++    for name, value in items.items():
++        digest.update(name.encode() + b"\0")
++        digest.update(value.detach().contiguous().numpy().tobytes())
++    return digest.hexdigest()
++
++
++def tensor_digest(*tensors):
++    digest = sha256()
++    for tensor in tensors:
++        value = tensor.detach().contiguous()
++        digest.update(str((value.shape, value.dtype)).encode())
++        digest.update(value.numpy().tobytes())
++    return digest.hexdigest()
++
++
++def check_directions(directions, pairs, ortho):
++    require(len(directions) == 3 and all(len(row) == 2 for row in directions)
++            and all(type(n) is int and n >= 0 for row in directions for n in row)
++            and sum(map(sum, directions)) == pairs and sum(directions[2]) == ortho,
++            "G direction counters disagree with pair or ortholog counters.")
++
++
++def g_checkpoint(payload, encoder_sha):
++    import torch
++
++    step, meta, progress = payload["global_step"], payload["metadata"], payload["progress"]
++    require(type(step) is int and 0 <= step <= meta["target_steps"]
++            and progress["step"] == payload["scheduler"]["last_epoch"] == step
++            and payload["data_cursor"] == {"algorithm": "pair-stream-v1", "next_step": step,
++                                           "seed": meta["initialization"]["seed"]},
++            "G checkpoint step, scheduler or input cursor differs.")
++    require(meta["loss"] == LOSS and meta["index_manifest_sha256"] == INDEX_SHA
++            and meta["g"] == {"loss_and_queue_dtype": "float32", "direction_domain": DIRECTION.hex(),
++                              "shuffle_domain": SHUFFLE.hex()},
++            "G checkpoint differs from the registered objective, input or algorithm.")
++    online, teacher = payload["state_dict"], payload["teacher"]
++    require(list(online) == list(teacher) and len(online) == 85
++            and all(value.dtype == teacher[key].dtype and value.shape == teacher[key].shape
++                    and bool(torch.isfinite(value).all()) and bool(torch.isfinite(teacher[key]).all())
++                    for key, value in online.items()), "G model or teacher tensors differ or are nonfinite.")
++    for model in (online, teacher):
++        bn = [value.item() for name, value in model.items() if name.endswith("num_batches_tracked")]
++        require(bn == [step, step], "G online or teacher BatchNorm counters differ from the saved step.")
++    opt, scheduler = payload["optimizer"], payload["scheduler"]
++    groups = opt["param_groups"]
++    parameters = [param for group in groups for param in group["params"]]
++    require(len(parameters) == len(set(parameters)) == 79
++            and (set(opt["state"]) == set(parameters) if step else not opt["state"])
++            and all(state["step"].item() == step for state in opt["state"].values()),
++            "G online AdamW parameter register or update counters differ.")
++    scale = 0.1 + 0.9 * step / 2000 if step <= 2000 else (1 + math.cos(math.pi * (step - 2000) / 18000)) / 2
++    lr = [group["lr"] for group in groups]
++    require(len(lr) == 2 and lr == scheduler["_last_lr"]
++            and all(finite(x) and math.isclose(x, 0.001 * scale, abs_tol=1e-12) for x in lr),
++            "G saved learning rates differ from the registered schedule.")
++    queue = payload["queue"]
++    total = checkpoint_pairs(step)
++    length, pointer = min(total, CAPACITY), total % CAPACITY
++    gids, keys = queue["gids"], queue["keys"]
++    require((queue["length"], queue["pointer"], queue["total"]) == (length, pointer, total)
++            and progress["pairs"] == total
++            and tuple(keys.shape) == (CAPACITY, WIDTH) and keys.dtype == torch.float32
++            and tuple(gids.shape) == (CAPACITY,) and gids.dtype == torch.int64
++            and bool(torch.isfinite(keys).all()) and bool((gids[:length] >= 0).all())
++            and bool((gids[length:] == -1).all()) and not bool(keys[length:].any()),
++            "G saved FIFO shape, values, group IDs or cursor differ.")
++    require(not length or bool(torch.allclose(keys[:length].norm(dim=1), torch.ones(length), atol=1e-5, rtol=1e-5)),
++            "G FIFO contains keys outside the normalized-key tolerance.")
++    check_directions(progress["directions"], total, progress["ortho"])
++    rng = payload["rng"]
++    require(len(rng) == 2 and all(
++        row.keys() == {"python", "numpy", "torch", "cuda"}
++        and isinstance(row["python"], tuple) and isinstance(row["numpy"], tuple)
++        and all(isinstance(row[key], torch.Tensor) and row[key].dtype == torch.uint8
++                and row[key].ndim == 1 and row[key].numel() > 0 for key in ("torch", "cuda"))
++        for row in rng), "G checkpoint lacks the two CPU and CUDA RNG states.")
++    require(payload["encoder"] is None or payload["encoder"]["sha256"] == encoder_sha,
++            "G saved online encoder digest differs.")
++    return {
++        "replica": {"encoder": encoder_sha, "online": model_digest(online), "teacher": model_digest(teacher),
++                    "queue": tensor_digest(keys, gids, torch.tensor([length, pointer, total]))},
++        "queue": [length, pointer, total], "lr": lr, "has_encoder_receipt": payload["encoder"] is not None,
++    }
++
++
++def cpu_evidence(directory):
++    source, cpu_sha = json_receipt(directory / "diagnostics/G-cpu.json")
++    independent, audit_sha = json_receipt(directory / "diagnostics/G-independent-audit.json")
++    manifest = directory / "baseline-sources.sha256"
++    require(cpu_sha == CPU_SHA and audit_sha == INDEPENDENT_SHA and file_sha(manifest) == BASELINE_MANIFEST_SHA
++            and source["status"] == "passed" and independent["status"] == "verified_cpu_only"
++            and source["index_manifest_sha256"] == INDEX_SHA
++            and len(source["ranks"]) == 2 and all(row["restore"]["bitwise_equal_cpu"] for row in source["ranks"]),
++            "G CPU evidence or frozen baseline manifest changed.")
++    work = directory.parents[1]
++    pins = {}
++    for line in manifest.read_text().splitlines():
++        expected, name = line.split()
++        require(file_sha(work / name) == expected, f"Frozen G dependency changed: {name}")
++        pins[name] = expected
++    require(len(pins) == 13 and file_sha(directory / ENTRY) == TRAINER_SHA
++            and file_sha(directory / "G-protocol.md") == PROTOCOL_SHA, "G baseline registry or entry changed.")
++    pins.update({ENTRY: TRAINER_SHA, "G-protocol.md": PROTOCOL_SHA, "baseline-sources.sha256": BASELINE_MANIFEST_SHA})
++    checker = "check_momentum_queue_g.py"
++    require(source["sources"] == {**pins, checker: file_sha(directory / checker)},
++            "G CPU evidence does not bind all 17 source files.")
++    return source, independent, pins
++
++
++@lru_cache(maxsize=256)
++def direction_at(seed, step, rank, pairs):
++    import torch
++
++    bits = [bool(sha256(DIRECTION + pack("<QQQQ", seed, step - 1, rank, offset)).digest()[-1] & 1)
++            for offset in range(pairs)]
++    return tensor_digest(torch.tensor(bits)), sum(bits)
++
++
++def audit_g_stage(directory, run, job, manifest, summary, selected, parent):
++    _, independent, source_pins = cpu_evidence(directory)
++    seed = job["seed"]
++    published = independent["independent_architecture_check"]["seeds"].get(str(seed), {})
++    require(selected["metadata"]["method"] == manifest["method"] == "G"
++            and manifest["sources"] == source_pins and is_sha(manifest["initial_encoder_sha256"])
++            and manifest["initial_encoder_sha256"] == published.get("B0_initial_encoder_sha256",
++                                                                   manifest["initial_encoder_sha256"]),
++            "G stage sources, checkpoint schema or initial encoder differ.")
++    final = checkpoint_receipt(run / "final.ckpt")
++    end = final["g"]
++    require(final["step"] == summary["step"] and end["has_encoder_receipt"]
++            and all(manifest[key] == value for key, value in final["metadata"].items())
++            and all(summary[key] == final["progress"][key] for key in ("pairs", "nt", "ortho", "directions"))
++            and end["queue"] == [summary[key] for key in ("queue_length", "queue_pointer", "queue_total")]
++            and summary["replicas"] == [end["replica"]] * 2
++            and summary["encoder"]["sha256"] == end["replica"]["encoder"] != summary["initial_encoder_sha256"]
++            and finite(summary["last_logged_encoder_grad_l2"]) and summary["last_logged_encoder_grad_l2"] > 0,
++            "G final checkpoint disagrees with the two-rank terminal evidence.")
++    metrics_path = run / "metrics.jsonl"
++    token = file_token(metrics_path)
++    metrics = [json.loads(line) for line in metrics_path.read_text().splitlines()]
++    start_step = job.get("parent_step", 0)
++    require((parent is not None) == (start_step > 0), "G stage lacks its verified parent.")
++    starts = [row for row in metrics if row["status"] == "starting" and row["step"] == start_step]
++    require(starts, "G original two-rank startup receipt is unavailable.")
++    for row in starts:
++        ranks = row["replicas"]
++        require(len(ranks) == 2 and ranks[0] == ranks[1] and ranks[0]["encoder"] == row["loaded_encoder_sha256"]
++                and ranks[0].keys() == {"encoder", "online", "teacher", "queue"} and all(map(is_sha, ranks[0].values()))
++                and row["initial_encoder_sha256"] == manifest["initial_encoder_sha256"],
++                "G startup rank hashes do not agree.")
++        if parent:
++            before = checkpoint_receipt(parent.checkpoint)
++            require(ranks == [before["g"]["replica"]] * 2
++                    and before["progress"] == manifest["continuation"]["parent_progress"],
++                    "G two-rank startup differs from the exact saved parent state.")
++        else:
++            import torch
++
++            empty = tensor_digest(torch.zeros((CAPACITY, WIDTH)), torch.full((CAPACITY,), -1), torch.tensor([0, 0, 0]))
++            require(ranks[0]["online"] == ranks[0]["teacher"]
++                    and ranks[0]["encoder"] == manifest["initial_encoder_sha256"] and ranks[0]["queue"] == empty,
++                    "G fresh start did not bind the registered encoder, teacher or empty queue.")
++    rows = {row["step"]: row for row in metrics if row["status"] == "training"}
++    require(set(rows) == set(range(start_step + 1, final["step"] + 1)), "G step metrics have missing updates.")
++    before_directions = before["progress"]["directions"] if parent else [[0, 0] for _ in range(3)]
++    for step in range(start_step + 1, final["step"] + 1):
++        row = rows[step]
++        check_directions(row["directions"], checkpoint_pairs(step), row["ortho"])
++        reverse_count = 0
++        for rank, size in enumerate((9 if step % 2 else 39, 39)):
++            rank_row = row["rank_steps"][rank]
++            expected, reverse = direction_at(seed, step, rank, size)
++            require(rank_row["trace"]["direction_sha256"] == expected and is_sha(rank_row["trace"]["gid_sha256"])
++                    and len(rank_row["negative_counts"]) == size,
++                    "G training direction or group-ID trace differs.")
++            reverse_count += reverse
++        increments = [value - previous for group, old in zip(row["directions"], before_directions, strict=True)
++                      for value, previous in zip(group, old, strict=True)]
++        require(min(increments) >= 0 and sum(increments[1::2]) == reverse_count,
++                "G logged direction count regressed or differs from the registered direction stream.")
++        before_directions = row["directions"]
++    for proof in (selected, final):
++        row = rows[proof["step"]]
++        require(all(row[key] == proof["progress"][key] for key in ("pairs", "nt", "ortho", "directions"))
++                and row["lr"] == proof["g"]["lr"]
++                and [row[key] for key in ("queue_length", "queue_pointer", "queue_total")] == proof["g"]["queue"],
++                "G checkpoint step counters differ from logged training.")
++    if parent:
++        observed = summary["continuation"]
++        require(selected["encoder_sha256"] != parent.encoder_sha
++                and observed["encoder_delta_from_parent"]["sha256"] == end["replica"]["encoder"]
++                and observed["encoder_delta_from_parent"]["changed_elements"] > 0
++                and all(observed[name] == summary[name] - manifest["continuation"]["parent_progress"][name]
++                        for name in ("pairs", "nt", "ortho")), "G supervisor continuation proof disagrees with its parent.")
++    require(file_token(metrics_path) == token, "G training log changed while being audited.")
++
++
++def source_bundle_sha(provenance):
++    return sha256(json.dumps(provenance, sort_keys=True).encode()).hexdigest()
++
++
++def budget_receipt(budget, gate_seconds):
++    uncommitted = budget["uncommitted_original_jobs"]
++    pending = budget["pending_jobs"]
++    uncommitted_ids = [name for names in uncommitted.values() for name in names]
++    count = len(uncommitted_ids)
++    require(uncommitted.keys() == {"D", "E", "F"}
++            and len(set(pending)) == len(pending) and len(set(uncommitted_ids)) == count
++            and not set(uncommitted_ids).intersection(pending), "G archived budget double-counts work.")
++    ordinary = len(pending) + count + 20
++    space = 8 * GIB + ordinary * (GIB // 2) + 26 * (5 * GIB // 8)
++    diagnostic = 5 * GIB // 2 - budget["diagnostic_bytes_already_used"]
++    required = 2820 * (count + 46) + gate_seconds
++    pending_cost = budget["pending_cost_seconds"]
++    left = datetime.fromisoformat("2026-12-16T00:50:07+00:00") - datetime.fromisoformat(budget["time_utc"])
++    remaining = left.total_seconds() - 21600 - pending_cost
++    require(budget["required_seconds"] == required and budget["research_required_bytes"] == space
++            and budget["required_bytes"] == space + diagnostic and budget["ordinary_disk_slots"] == ordinary
++            and budget["g_disk_slots"] == 26 and budget["remaining_after_reserve_and_pending_seconds"] == remaining
++            and len(pending) * 1020 <= pending_cost <= len(pending) * 2820
++            and (pending_cost - len(pending) * 1020) % 1800 == 0
++            and is_sha(budget["plan_sha256"]) and budget["original_comparison_jobs_pending"]
++            and set(budget["original_comparison_jobs_pending"]) <= set(pending)
++            and not budget["broken_control_stages"] and not budget["blockers"] and budget["terminal"] is False
++            and remaining >= required and budget["available_bytes"] >= space + diagnostic
++            and 0 <= diagnostic <= 5 * GIB // 2, "G archived budget cannot cover the complete reservation.")
++
++
++def measured_gate_seconds(timing):
++    values = timing["seconds"]["G"]["slower_rank_per_step"]["main_loop_seconds"]
++    require(len(values) == 18 and all(finite(value) and value > 0 for value in values),
++            "G GPU gate lacks the complete measured block.")
++    total = sum(values)
++    require(total == timing["seconds"]["G"]["main_loop_seconds"] and total <= 33.6,
++            "G GPU gate exceeded the 33.6 second limit.")
++    return total
++
++
++def gate_inputs(out):
++    files = [out / "receipt.json", out / "resume-parent.ckpt"]
++    for arm in ARMS:
++        folder = out / arm
++        files.extend(folder / name for name in ("process.json", "run.json", "summary.json", "final.ckpt",
++                                               "metrics.jsonl", "rank-0.json", "rank-1.json"))
++    files.extend(out / name for name in ("B0/step-00000.ckpt", "G/step-00000.ckpt", "G/step-00064.ckpt",
++                                         "resumed_G/latest.ckpt"))
++    require(all(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(out) for path in files),
++            "G gate raw artifact is missing or redirected.")
++    return tuple((path, file_token(path)) for path in files)
++
++
++@lru_cache(maxsize=2)
++def replay_gpu_gate(directory, source_sha, tokens, receipt_sha):
++    out = directory / GATE_DIR
++    receipt, digest = json_receipt(out / "receipt.json")
++    require(digest == receipt_sha, "G gate receipt changed while being audited.")
++    gate = import_module("g_gpu_gate")
++    source = directory / GATE_NAMES[0]
++    require(Path(gate.__file__).resolve() == source.resolve() and file_sha(source) == source_sha,
++            "The loaded G verifier differs from the independently pinned gate.")
++    parent = receipt["parent"]
++    require(parent["step"] == 64 and Path(parent["path"]).resolve() == out / "resume-parent.ckpt",
++            "G gate did not bind the independent step-64 copy.")
++    processes = {arm: json_receipt(out / arm / "process.json")[0] for arm in ARMS}
++    require(receipt["processes"] == processes and all(type(row["exit_code"]) is int and row["exit_code"] == 0
++                                                       for row in processes.values()),
++            "G gate did not bind three successful raw process receipts.")
++    # The sealed assessor reads the raw ranks and checkpoints without starting
++    # workers or trying to rehash the currently installed policy.
++    measured = gate.assess(out, receipt, parent)
++    require(receipt["measurements"] == json.loads(json.dumps(measured, allow_nan=False)),
++            "G gate receipt does not reproduce from raw ranks, checkpoints and logs.")
++    total = measured_gate_seconds(measured["timing"])
++    require(gate_inputs(out) == tokens, "G raw gate inputs changed during verification.")
++    return total
++
++
++def validate_g_preflight(directory, baseline):
++    directory = directory.resolve()
++    out = directory / GATE_DIR
++    receipt, digest = json_receipt(out / "receipt.json")
++    require(receipt["status"] == "passed", "G requires a passed GPU gate receipt.")
++    lock, lock_sha = json_receipt(directory / REVIEW_FILE)
++    require(lock.keys() == {"schema_version", "receipt_sha256", "source_bundle_sha256", "admission_sources"}
++            and lock["schema_version"] == 1 and is_sha(lock["receipt_sha256"])
++            and lock["source_bundle_sha256"] == BUNDLE_SHA and lock["admission_sources"].keys() == set(ADMISSION_SOURCES)
++            and all(file_sha(directory / name) == lock["admission_sources"][name] for name in ADMISSION_SOURCES),
++            "G requires a separate post-exit seal over the actual receipt and the reviewed input bundle.")
++    cpu, _, _ = cpu_evidence(directory)
++    audit, audit_sha = json_receipt(directory / "diagnostics/G-gpu-gate-independent-audit.json")
++    reviewed = audit["reviewed_inputs"]
++    archive = reviewed["historical_policy_archive"]
++    require(audit_sha == GATE_AUDIT_SHA and source_bundle_sha(reviewed) == audit["reviewed_sha256"] == BUNDLE_SHA
++            and archive["manifest"] == f"{ARCHIVE}/sources.sha256"
++            and file_sha(directory / archive["manifest"]) == archive["manifest_sha256"],
++            "G independent reviewed bundle or archived policy manifest changed.")
++    sources = reviewed["sources"]
++    for name, expected in sources.items():
++        path = Path(ARCHIVE) / name if name in archive["sources"] else Path(name)
++        require(file_sha(directory / path) == expected, f"G historical or current source changed: {name}")
++    require(all(sources[name] == expected for name, expected in archive["sources"].items()),
++            "G archived policy differs from the gate's historical source pins.")
++    initial = cpu["online_export"]["loader_info"]["encoder_sha256"]
++    require(out.resolve() == out and digest == lock["receipt_sha256"] and receipt["status"] == "passed"
++            and all(receipt[key] == value for key, value in reviewed.items())
++            and receipt["index_manifest_sha256"] == baseline.manifest["index_manifest_sha256"] == INDEX_SHA
++            and receipt["initial_encoder_sha256"] == baseline.manifest["initial_encoder_sha256"] == initial
++            and file_sha(Path(baseline.manifest["index"]).with_suffix(".json")) == INDEX_SHA
++            and baseline.job["seed"] == 0 and type(receipt["pid"]) is int and receipt["pid"] > 0,
++            "G passed gate does not bind the observed B0 source, index and initial encoder.")
++    try:
++        command = Path(f"/proc/{receipt['pid']}/cmdline").read_bytes().split(b"\0")
++    except (FileNotFoundError, ProcessLookupError):
++        command = []
++    require(not any(Path(arg.decode(errors="replace")).name == GATE_NAMES[0] for arg in command),
++            "G GPU gate process still holds its reservation.")
++    budget_receipt(receipt["budget_at_reservation"], 825)
++    require(receipt["admission_budget_recheck_ok"] is True, "G gate ended without its complete research allowance.")
++    budget_receipt(receipt["budget_after_measurement"], 0)
++    window = receipt["window"]
++    require(len(set(window["device_uuids"])) == 2 and all(uuid.startswith("GPU-") for uuid in window["device_uuids"])
++            and window["job"] in receipt["budget_at_reservation"]["pending_jobs"]
++            and 0 <= window["progress"] < 108
++            and window["evaluation_pid"] != window["probe_pid"] and window["evaluation_identity"] and window["probe_identity"]
++            and 0 < receipt["reserved_wall_seconds"] <= 825
++            and 0 < receipt["allocated_diagnostic_bytes"] <= 5 * GIB // 2,
++            "G GPU gate lacks its two-device, bounded CPU probe window.")
++    total = replay_gpu_gate(directory, sources[GATE_NAMES[0]], gate_inputs(out), digest)
++    require(file_sha(directory / REVIEW_FILE) == lock_sha and file_sha(out / "receipt.json") == digest
++            and all(file_sha(out / arm / f"rank-{rank}.json")
++                    == receipt["measurements"]["arms"][arm]["rank_evidence_sha256"][rank]
++                    for arm in ARMS for rank in range(2)), "G evidence changed before it was bound.")
++    return {"gate_receipt_sha256": digest, "review_lock_sha256": lock_sha, "source_bundle_sha256": BUNDLE_SHA,
++            "admission_sources": lock["admission_sources"],
++            "cpu_receipt_sha256": CPU_SHA, "historical_sources": archive["sources"],
++            "gate_sources": {name: sources[name] for name in GATE_NAMES},
++            "parent_checkpoint_sha256": receipt["parent"]["source_sha256"], "parent_checkpoint_step": 64,
++            "timed_steps": [67, 84], "main_loop_seconds": total,
++            "initial_encoder_sha256": initial, "index_manifest_sha256": INDEX_SHA,
++            "budget_at_reservation": receipt["budget_at_reservation"]}
++
++
++def verify_g_admission(directory, plan, baseline):
++    from adaptive_evidence import make_job
++    from adaptive_planner import decision_id, g_original_prefix
++
++    g_original_prefix(plan)
++    first = [make_job("G", seed, 900) for seed in (0, 1)]
++    identifiers = [job["id"] for job in first]
++    groups = [row for row in plan["adaptive_admissions"] if set(row["jobs"]).intersection(identifiers)]
++    require(len(groups) == 1 and groups[0]["kind"] == "append" and groups[0]["method"] == "G"
++            and groups[0]["jobs"] == identifiers, "G lacks its single two-seed admission decision.")
++    event = groups[0]["id"]
++    matching = []
++    for line in (directory / "adaptive-decisions.jsonl").read_text().splitlines():
++        try:
++            row = json.loads(line)
++        except json.JSONDecodeError:
++            continue
++        if row.get("event_id") == event and row.get("status") in {"committed", "committed_recovered"}:
++            matching.append(row)
++    require(matching, "G lacks a committed or recovered admission journal record.")
++    proof = validate_g_preflight(directory, baseline)
++    for row in matching:
++        budget = row["evidence"]["g_admission_budget"]
++        require(decision_id(row) == event and row["jobs"] == first
++                and row["evidence"]["g_preflight"] == proof
++                and budget["G_reserved_jobs"] == [make_job("G", seed, step) for seed in (0, 1)
++                                                   for step in (900, 1800, 2700)]
++                and budget["primary_seed0_reserved_jobs"] == 40 and budget["G_disk_slots"] == 26,
++                "G admission journal no longer binds its proof and six reserved stages.")
+diff --git a/scheduler-plan.md b/scheduler-plan.md
+index 1593784..ebeac39 100644
+--- a/scheduler-plan.md
++++ b/scheduler-plan.md
+@@ -14,12 +14,18 @@
+ 2. 历史 20k 重启保持独立。核对归档 `d191b0c1…` 全 SHA、初始编码器和投影头含 BN 缓冲、两进程 Gloo 的两批数据与空 AdamW、100+900 调度测试收据和源码 SHA。齐备后以 20261213 固定种子依次排 `further_train.py`、`further_train_a.py`、`further_train_b.py`，统计三臂各自的 900 步结果。此组不进入从头训练的排名。D 和重启作业不能阻塞长期曲线。
+ 3. 候选 E 按 [E 协议](E-protocol.md) 单独准入。现有 25 个序号与定义保持原样。核实 CPU 同源输入证明、GPU 两卡比较、独立恢复、有限非零梯度、显存、主机内存和实测完整块吞吐后，只有 E 的有效位置每秒高于 B0 才追加。在启动前为两个种子各 900、1,800、2,700 步预留六个阶段预算。阶段间须有确切父档及同档 B0 证据。900 步负差不截断预注册曲线。失败仅阻断该种子依赖链，保留证据。
+ 4. F 按 [F 协议](F-protocol.md) 准入。核对协议与运行源码 SHA、双进程 Gloo 的两种批形和独立 FP64 四格参考、种子 0、1 的实际 B0 编码器初态及非零更新。扣除在途及末 6 小时后，按每作业 2,820 秒和磁盘门槛，为 F 尚未承诺的六段、仍可达到的 D/E 尚未承诺的阶段、主种子从 2,700 至 20,000 步的 20 对共 40 个作业保留预算。D/E 只计未入队且未因证据失败而阻断的阶段，已入队作业只计一次。准入及拒绝记录条件阶段、主曲线余量和 CPU 回执 SHA。F 每种子在 900、1,800、2,700 步按确切父档和同档 B0 证据推进，分数方向不影响晋级。
+-5. 等 A、B 及获准延长的 D、E、F 在 2,700 步终结，或记录对应依赖失败。对每个合格方法算 Δₛ = z(方法,s) − z(B0,s)，s 为训练种子 0、1。只排有两对完整结果者。依次按两项均 >0、平均 Δ 较大、较差种子的 Δ 较大、固定顺序 A/B/D/E/F 排序，数值差 ≤1e−10 视为平手。冻结排名与首选。若均无双正，仍延长平均 Δ 最大者，标明探索性对照；全部为负时即最接近 B0 者。两种子不足以宣称显著胜出。按种子和共同步分别记录 F−B0、B−A、A−B0、B−F 及交互 (B−A)−(F−B0)，标明探索分来源 SHA。双种子两个同项齐备才汇总均值及范围，缺失不补值。归因不用于切换排名。按[达标时间协议](time-to-performance.md)单列效率，不用速度改变分数排名。
+-6. 从 2,700 开始，B0 与首选以相同训练种子逐档前进，每档 +900 至 19,800，末档 +200 至 20,000。每次只承诺下一对，先 B0 后候选；已验证同档 B0 可复用。一个种子断链就继续另一种子，两个都断链则按冻结次序换下一合格对照并记录原因。不得因中途分数高低换方法或挑最佳步。无合格两种子结果时，保留有效 B0 长曲线，按 A/B/D/E/F 固定顺序补充同档可用的单种子探索曲线，明确无正式选型。两种子提前全部到顶且仍有预算，追加训练种子 2 的 B0 和首选独立配对，从 900 步起复验，不重排。其他新候选须有单独预注册、入口和诊断收据，不自动搜索超参。
++5. G 按 [G 协议](G-protocol.md) 在 D、历史 20k 重启、E、F 之后审查。仅在原比较仍有在途阶段、六档 B0 已定义且父链有效、没有已冻结排名或交接时受理。校验原 29 项计划及原决策前缀，核对独立审核的旧规则存档与已退出 GPU 门禁的真实回执和逐卡证据。首次追加同时提交训练种子 0、1 的 900 步任务，并承诺两种子各 900、1,800、2,700 步共六档额度。后续按确切父档和同档 B0 证据推进所有可达阶段，保留早期正负结果，记录失败或缺锚点的终态。门禁缺失、失败、晚到或预算不足时，继续原比较。已准入的未决可达阶段优先于排名与长期曲线，预算暂缺时保持该阶段未决，最终保留区开始时记载仍不可执行的档位。
++6. 等 A、B 及获准延长的 D、E、F、G 在 2,700 步终结，或记录对应依赖失败。对每个合格方法算 Δₛ = z(方法,s) − z(B0,s)，s 为训练种子 0、1。只排有两对完整结果者。依次按两项均 >0、平均 Δ 较大、较差种子的 Δ 较大、固定顺序 A/B/D/E/F/G 排序，数值差 ≤1e−10 视为平手。冻结排名与首选。若均无双正，仍延长平均 Δ 最大者，标明探索性对照；全部为负时即最接近 B0 者。两种子不足以宣称显著胜出。按种子和共同步分别记录 F−B0、B−A、A−B0、B−F 及交互 (B−A)−(F−B0)，标明探索分来源 SHA。G 的双种子配对另列。双种子两个同项齐备才汇总均值及范围，缺失不补值。归因不用于切换排名。按[达标时间协议](time-to-performance.md)单列效率，不用速度改变分数排名。
++7. 从 2,700 开始，B0 与首选以相同训练种子逐档前进，每档 +900 至 19,800，末档 +200 至 20,000。每次只承诺下一对，先 B0 后候选；已验证同档 B0 可复用。一个种子断链就继续另一种子，两个都断链则按冻结次序换下一合格对照并记录原因。不得因中途分数高低换方法或挑最佳步。无合格两种子结果时，保留有效 B0 长曲线，按 A/B/D/E/F 固定顺序补充同档可用的单种子探索曲线，明确无正式选型。G 须具备双种子 2,700 步结果才能继续长期曲线。两种子提前全部到顶且仍有预算，追加训练种子 2 的 B0 和首选独立配对，从 900 步起复验，不重排。锁定后复验沿用独立释放约定。其他新候选须有单独预注册、入口和诊断收据，不自动搜索超参。
++
++8. [E 等训练时间补充比较](E-time-extension-protocol.md)仅在正式双训练种子排名冻结、E 处于主线之外、B0/E 两种子各三个共同档皆经验证后考虑。沿原 E 父链接续，先排可达的 3,600 步，再排 4,500 步。每个种子的实际累计训练墙时达到 5,400 秒、父档失败或缺少计时即释放其未排档。分数及达标情况不改变作业安排。独立追加和记账，标签与冻结排名摘要随决策保留，主线回退接管 E 时释放未排补测，已有同档只按原配对条件复用。超时补档的评分收据照常保留，补充达标、双种子均值和预算内选择均使用未超时的附加点。
+ 
+ ## 预算与收尾
+ 
+ - 预留末 6 小时，最迟 12-15 18:50:07 UTC 停止追加选型训练。设可用秒数 R = 距截止秒数 − 21,600 − 已入队未完成作业的保守剩余时间。每个新作业按 1,800 训练 + 900 评估 + 120 交接，即 2,820 秒做准入检查。一对至少需 5,640 秒，已复用的作业扣除。额外重试据实扣时。磁盘按每个新增 run 0.5 GiB 估算，另留 8 GiB 做全评与恢复，不自动删除存档。
++- G 准入前按每档 2,820 秒保护尚未入队且可达的 D、E、F、主种子 20 对和 G 六档。门禁预留额外 825 秒和 2.5 GiB，结束后在追加锁内按实际剩余时间与空间再核。普通作业磁盘至少 0.5 GiB，G 至少 0.625 GiB，实测更大时提高估计。保留 8 GiB。G 准入按主种子曲线的 20 项 G 和 20 项 B0 计费。等步数单臂已验证时只计缺臂。种子 1 优先之前为种子 0 尚缺的共同阶段保留时间和空间。
++- E 首次补测在已扣在途、原已承诺的可达缺档、主线种子 0 至 20,000 步的剩余完整对照与末六小时后，一次预留四作业 11,280 秒和至少 2 GiB。按 2,820 秒和逐作业实盘成本计费，普通至少 0.5 GiB、G 至少 0.625 GiB，保留 8 GiB。已进入队列的作业转入在途记账。可行的补测先于尚未承诺的主线种子 1 更深配对和种子 2 复验。连续性或额度不足时保持主线推进，记录已预约补测的终态和释放阶段。所有补测追加均在锁内重读最新计划、父档、冻结排名、时限和空间。
++- 已准入 G 在仍有作业执行时保留尚缺阶段。无在途作业时，若剩余时间已无法覆盖完整后续承诺，或按既有规则回收可再生缓存后仍无足够实际空间，按首次 G 准入决策记录 `budget_exhausted_terminal`、尚缺档位、所需和实有额度，保留已入队历史和验证结果。缺少两组 2,700 步配对的 G 退出选型。移除未排 G 的预留后，先按原预算复核并推进可达的 D、E、F，再冻结排名与推进主种子曲线。
+ - 磁盘触及门槛且无在途任务时，仅可按需回收本轮 `runs/*/panel/features` 内可再生成的旧 `.npy` 普通文件。须已验证 144 项、保存同档实际权重与完整 JSON 回执，核对特征及来源 SHA，保护每个入口、种子的最深档。记录文件、哈希及字节数。严禁触碰原始数据、历史档案、任何权重、分数、回执与锁定评测目录。若收尾需要恢复，重提结果必须与原 SHA 一致。回收后仍不足则提前收尾。
+ - 正常单作业预测 C 取最近八次非归档训练加评估墙时的第 75 百分位加 60 秒，最低 2,100 秒，少于两次取 2,400 秒。令 n₀ 为种子 0 距 20k 尚缺的配对档数。优先推进较浅种子，平手先 0；若排种子 1 后 R 将小于 2n₀C，优先给种子 0 留出完整曲线。F 准入后保护主种子时以每作业 2,820 秒替代 C，仍由同档分数决定正式排序。种子 0 到顶后继续种子 1。无可容纳的完整配对且无在途作业时提前收尾，避免空等。预算估计不保证完成。
+ 
