@@ -31,6 +31,7 @@
 | A · 第二训练种子 | 同初值、同数据，seed 1 | 可微汇集，保留原损失 | **990** | **29:55.3** | **3.46% 相对 L2 变化，两卡一致** | **900 步 · 0.52409 z · 144/144** |
 | B · 负项联合归一化 | 同初值、同数据，seed 0 | 可微汇集与单项 LSE | **1,000** | **29:43.2** | **3.44% 相对 L2 变化，两卡一致** | **900 步 · 0.67228 z · 144/144** |
 | B · 第二训练种子 | 同初值、同数据，seed 1 | 可微汇集与单项 LSE | **970** | **29:54.2** | **完整编码器更新，两卡一致** | **900 步 · 0.53996 z · 144/144** |
+| B0 · 接续种子 0 | 已评分的 900 步权重 | 原始 Orthrus DCL | **+900，总计 1,800** | **27:49.7** | **全部层更新，两卡一致** | **1,800 步 · 0.71282 z · 144/144** |
 | D · 投影头 SyncBN | 同初值、同数据，seeds 0/1 | 原损失与跨卡 BN 统计 | 已入队 | 上限约 30 分钟/轮 | 双卡数值检查通过 | 待测 |
 | E · 长度窗口 | 同初值、同数据，seeds 0/1 | 原 DCL 与九批长度分组 | 已入队 | 待完整训练实测 | 双卡三臂预检通过 | 待测 |
 | F · 联合负项消融 | 同初值、同数据，seeds 0/1 | 上游收集与单项 LSE | 已入队 | 上限约 30 分钟/轮 | 双进程梯度参考通过 | 待测 |
@@ -71,13 +72,22 @@ B 第二种子因预设限时在 970 步正常结束，主程序 29:54.2；公�
 
 [成熟对照与逐数据集差值](experiments/pretraining/mature-controls.csv) · [对照协议与哈希](experiments/pretraining/mature-controls.json)
 
-SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查，两个训练种子的对照已入队。历史 20k 的完整官方结果见上。B0、A、B 的两个训练种子均已完成 900 步验证，主队列已自动从 900 步接续训练至 1,800 步，E 与 F 的两个种子也已入队。新的从头训练对照会继续到共同的更深步数，最后锁定同档候选和 B0，双方各做 336 项保留验证与 790 项官方测试。已知的官网原版 0.8506 与上面的本地验证 z 属于不同口径。
+SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查，两个训练种子的对照已入队。历史 20k 的完整官方结果见上。B0、A、B 的两个训练种子均已完成 900 步验证。B0 种子 0 已完成 1,800 步验证，A 种子 0 正在同档续训；E 与 F 的两个种子也已入队。新的从头训练对照会继续到共同的更深步数，最后锁定同档候选和 B0，双方各做 336 项保留验证与 790 项官方测试。已知的官网原版 0.8506 与上面的本地验证 z 属于不同口径。
 
 基线和候选使用同一数据协议、初始化种子、学习率日程及验证划分。验证集负责选择方案，测试成绩在方案锁定后确认。数据准备和基准评测耗时另外记录。
 
 [预先固定的研究计划](experiments/pretraining/research-plan.md) · [72 小时续训和全榜收尾规则](experiments/pretraining/scheduler-plan.md) · [十数据集验证面板](experiments/pretraining/validation-panel.json) · [编码器与梯度复核](experiments/pretraining/review-notes.md) · [后续 SyncBN 对照协议](experiments/pretraining/SyncBN-protocol.md)
 
 ### 30 分钟基线与学习曲线
+
+首条真实续训曲线已完成，固定为 B0 训练种子 0、同一十数据集验证面板。
+
+| 基线权重 | 评分权重的累计训练主时钟 | validation z ↑ | 相对 900 步 |
+|---|---:|---:|---:|
+| 900 步 | 26:40.3 | 0.637248 | — |
+| **1,800 步** | **54:29.6** | **0.712817** | **+0.075568** |
+
+两个验证划分提高、一个下降，九个来源中七个提高，miRNA 与 UTR 变体来源下降。主要增益集中于划分 413。两点仍在 2,000 步预热内，继续等待其他方法的同档结果和 2,700 步比较。累计时间沿真实 900 步父权重计算，不含首次训练中 900 步之后未沿用的 100 步；全部作业开销另有保留。[续训与时间明细](experiments/pretraining/baseline-scratch-s0-v1-to-1800-training.json) · [独立审计](experiments/pretraining/B0-s0-1800-independent-audit.json)
 
 首个训练种子的三臂约 30 分钟均到达 1,000 步；第二个种子的 A、B 因限时分别到达 990、970 步，比较均取 900 步。各臂仍处在原定 2,000 步学习率预热中。历史 20k 的预热终点实测为 59:03。30 分钟检查点用于同预算早期筛选；继续使用预热后的 1,800、2,700 步及长期曲线判断稳定性。B0 和 A 的 DCL 损失同轴展示，B 的新目标单独展示。梯度记录发生在裁剪前。
 
@@ -109,7 +119,7 @@ E 的短测吞吐为 **1.596 倍**，计时块用时减少 **37.34%**。两卡�
 
 F 已在训练前登记，补齐“原收集方式＋联合负项”的消融格，与 B0、A、B 一起分解负项归一化和跨卡梯度的影响。[四格消融协议](experiments/pretraining/F-protocol.md) · [DCL 公式与实现核对](experiments/pretraining/DCL-paper-code.md)
 
-G 的动量教师与跨步负样本队列方案也已条件预注册，完整在线编码器参与训练。独立入口的 CPU 检查已完成，实际双卡速度、显存、数值与恢复仍待预检。该方案尚未加入正式候选；保留既定对照、长期配对曲线和收尾评测预算后再决定准入。[G 条件协议](experiments/pretraining/G-protocol.md) · [独立 CPU 核验](experiments/pretraining/G-independent-audit.json) · [G 训练入口](experiments/pretraining/momentum_queue_g.py)
+G 的动量教师与跨步负样本队列方案也已条件预注册，完整在线编码器参与训练。独立入口的 CPU 检查已完成，实际双卡速度、显存、数值与恢复仍待预检。该方案尚未加入正式候选；保留既定对照、长期配对曲线和收尾评测预算后再决定准入。 G 接入代码已通过隔离 CPU 审计，真实门禁通过后才切换线上规则。[候选补丁](experiments/pretraining/G-admission.patch) · [隔离审计](experiments/pretraining/G-admission-independent-audit.json)[G 条件协议](experiments/pretraining/G-protocol.md) · [独立 CPU 核验](experiments/pretraining/G-independent-audit.json) · [G 训练入口](experiments/pretraining/momentum_queue_g.py)
 
 [达标时间实测记录](experiments/pretraining/time-to-performance.json)按实际已评分检查点计算，尚无 2,700 步参照时明确留空。完整训练、特征提取与探针耗时分别保留。
 
