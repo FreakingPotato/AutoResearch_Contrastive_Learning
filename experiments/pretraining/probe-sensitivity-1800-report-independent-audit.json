@@ -1,0 +1,61 @@
+{
+  "status": "report_code_verified_against_900_step_fixture",
+  "verified_utc": "2026-12-13T07:34:07.209646+00:00",
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "scope": "Code review and read-only reuse of complete 900-step validation receipts to verify the report calculations. No 1800-step sensitivity scores, completion or new fit is asserted here. No model execution.",
+  "source_sha256": {
+    "evaluation/report_probe_sensitivity_1800.py": "9cd7f64b06b2d759ec3fb611cfe6b9eb7776b83c923d9d869225516c6a8c4da1",
+    "evaluation/probe_sensitivity_1800.py": "936553f69139531cd24e907be2c462e9ad1c7a7b99ff16a92442ec23bdbfa35e",
+    "evaluation/probe-sensitivity-1800.md": "3d56baef960be5b2e0fcc2897bcadfce008066010bf6e25d48a801953a615016",
+    "evaluation/probe-sensitivity-1800-evidence.json": "b09442b3e4c6c337b5d975df6a4b36f2c8a1f930a2310232e768197396816908",
+    "evaluation/report_probe_sensitivity.py": "8982738ebba357d223f22369aee71f26dd7a1a024ba9ed5258ddcebd2c1a1beb",
+    "evaluation/probe_sensitivity.py": "ea45839cf0df11f871a5617412424d77b02bab7c7c261a284f0fbc1b4693b074"
+  },
+  "environment": {
+    "interpreter": "evaluation/.plot-env/bin/python",
+    "python": "3.12.16",
+    "matplotlib": "3.10.8",
+    "cuda_visible": false
+  },
+  "fixture": {
+    "directory": "evaluation/probe-sensitivity",
+    "step": 900,
+    "training_seed": 0,
+    "sources_sha256": {
+      "summary.json": "abfc5440d2dacccc1adfb95e7bd8a3b7f4695f17c70a81f4b573a5d505ee9de3",
+      "input-lock.json": "b773319dcf41abce22d15bb851c3e554647a1706492e9359e9316ec24021d627",
+      "comparisons.csv": "547f7f8f6eb625c75a4625aa730830250d8b46d0f1da3db111fbd2fd0e33ce22",
+      "B0-validation-144.json": "2a352e67d2555b265219fa654618d1e0b3e34ab2b917840feda406030aa6524f",
+      "A-validation-144.json": "84b773ec53c8d17cd5862c284fcb87f6dff566dd465df4a0073079de3963d3f7",
+      "B-validation-144.json": "d3bef5df1c268835d9fbb413d107cf9a0a8bf1b88e2bf1e20092ce4f5d01e60e"
+    },
+    "arms": [
+      "B0",
+      "A",
+      "B"
+    ],
+    "per_arm_validation_units": 144,
+    "classification_or_multilabel_refits_per_arm": 132,
+    "label_level_receipts_per_arm": 156,
+    "reused_regressions_per_arm": 12,
+    "checks": "Applied audit_arm to all three 900-step arms and their raw fixed-C receipts. Matched aggregate values for fixed C and training-only five-fold C selection by dataset, source, validation split and overall. Verified the complete comparison set, signed shifts and reversal flags.",
+    "comparison_rows": 531,
+    "absolute_tolerance": 1e-12,
+    "aggregation": "Within each validation seed, equal weight over targets within dataset, datasets within source and sources within seed. Equal weight over the three validation seeds. Dataset raw metrics are listed separately.",
+    "rejections": [
+      "missing row",
+      "duplicate row",
+      "wrong fixed-C difference",
+      "wrong change in difference",
+      "wrong sign reversal flag"
+    ],
+    "copied_csv_byte_equal": true,
+    "csv_crlf_line_terminators_including_header": 532,
+    "git_blob_checked_with_git_hash_object": true,
+    "private_render_formats_checked": [
+      "svg",
+      "png"
+    ]
+  },
+  "real_report_gate": "After the 1800-step fits finish, the report requires validated input and completion digests, all 396 classification and 36 reused regression units, 468 label-level fits, 531 paired comparisons, the UTR5 contribution divided by nine, and release of temporary feature links."
+}
