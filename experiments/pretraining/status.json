@@ -13,8 +13,12 @@
       "objective": "upstream_dcl",
       "training_seed": 0,
       "initialization": "from_scratch",
+      "main_loop_elapsed_seconds": 1778.931537786033,
+      "supervisor_observed_training_job_seconds": 1795.8121156692505,
+      "train_seconds": 1769.1627574122977,
       "checkpoint_step": 900,
       "checkpoint_train_seconds": 1593.0148557682987,
+      "checkpoint_main_loop_elapsed_seconds": 1600.3076044470072,
       "checkpoint_segment_train_seconds": 1593.0148557682987,
       "segment_train_seconds": 1769.1627574122977,
       "matching_step_available": true,
@@ -1509,8 +1513,12 @@
       "objective": "dcl_differentiable_gather",
       "training_seed": 0,
       "initialization": "from_scratch",
+      "main_loop_elapsed_seconds": 1791.0139723119792,
+      "supervisor_observed_training_job_seconds": 1813.0402009487152,
+      "train_seconds": 1777.3152817767113,
       "checkpoint_step": 900,
       "checkpoint_train_seconds": 1600.463329445105,
+      "checkpoint_main_loop_elapsed_seconds": 1608.3620057119988,
       "checkpoint_segment_train_seconds": 1600.463329445105,
       "segment_train_seconds": 1777.3152817767113,
       "matching_step_available": true,
@@ -2994,6 +3002,35 @@
           "z": -0.6230915503801631
         }
       ]
+    },
+    {
+      "experiment": "joint-lse-scratch-s0-v1",
+      "status": "training",
+      "trained_steps": 540,
+      "stage": "from_scratch",
+      "entry": "single_logsumexp.py",
+      "variant": "single_logsumexp",
+      "objective": "dcl_differentiable_gather_single_logsumexp",
+      "training_seed": 0,
+      "initialization": "from_scratch",
+      "main_loop_elapsed_seconds": 969.1308534669224,
+      "supervisor_observed_training_job_seconds": null,
+      "train_seconds": 961.0673009534366,
+      "checkpoint_step": null,
+      "checkpoint_train_seconds": null,
+      "checkpoint_main_loop_elapsed_seconds": null,
+      "checkpoint_segment_train_seconds": null,
+      "segment_train_seconds": null,
+      "matching_step_available": null,
+      "validation_z": null,
+      "validation_units": null,
+      "expected_validation_units": 144,
+      "historical_optimizer_steps": null,
+      "effective_optimizer_steps": null,
+      "checkpoint_effective_optimizer_steps": null,
+      "historical_wall_to_checkpoint_seconds": null,
+      "checkpoint_additional_wall_seconds": null,
+      "checkpoint_wall_with_history_seconds": null
     }
   ],
   "mature_controls": [
@@ -5943,5 +5980,14 @@
         "utr-vep": 0.24194247252967652
       }
     }
-  ]
+  ],
+  "timing_basis": {
+    "main_loop_elapsed_seconds": "Training main entry to the recorded summary or heartbeat, within this stage.",
+    "supervisor_observed_training_job_seconds": "Observed launcher lifetime summed over training attempts that have exited. Includes launcher startup, process teardown, and exit observation on the normal 10-second polling cadence.",
+    "train_seconds": "Wall time summed over timed training iterations, including data waits and optimization.",
+    "checkpoint_main_loop_elapsed_seconds": "The training main clock recorded at the scored step in this stage.",
+    "checkpoint_train_seconds": "From-scratch training-stage time accumulated through the scored checkpoint and its ancestors.",
+    "checkpoint_additional_wall_seconds": "The main clock at the scored step after the historical 20k checkpoint.",
+    "checkpoint_wall_with_history_seconds": "Recorded historical wall time to 20k plus the scored step's later main clock."
+  }
 }
