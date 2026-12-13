@@ -1,0 +1,78 @@
+{
+  "status": "verified",
+  "scope": "Historical local 20,000-step fixed control only. Read-only evidence review. No fitting, GPU work, new candidate test reads or selection changes.",
+  "report": {
+    "path": "evaluation/report/official-20k-resource-accounting.json",
+    "sha256": "b2aa4620aa3342c4f4639b192e7e6bdf18f982cf45b8ffbaaadffc8d236b6c0d",
+    "git_blob_sha1": "410599b55747a1f80c373d722d64101fe0d9af35"
+  },
+  "verified_source_sha256": {
+    "official-baseline/baseline-lock.json": "782a0ab4fb55efcadba754e526643b3efba229d65b3dae74212a3a3542d1a755",
+    "official-baseline/run/verification.json": "fa7bf83f10cd8547d93d5c9c887244b3ab31ada9ac3f46fa870defd5a55c7157",
+    "official-baseline/run/official-test-summary.json": "01c89d828913fa4cb24fcbafe70ee466b49832e20b56f6f9447e614124cb9124",
+    "official-baseline/run/feature-status.json": "cad6ae4f76296dd9cd2200b3137375ed2f4aa46b0b5e65b3e4bea3ffa355cc6e",
+    "official-baseline/run/cpu-probes.log": "b7ba524b96aa283baa24f105c0577c71b5e382474be14f7bf24472b4acce57ec",
+    "official-baseline/run/progress.json": "cab2d1f38a9080f21a4f516199386d7d07bfa3070f71e2db4f02b10ff49a006f",
+    "official-baseline/run/embedding-gpu0.log": "a626eafc76e516362d78e33815399e72a4702b665f7e707da4eeed148c96d43a",
+    "official-baseline/run/embedding-gpu1.log": "f2f77314f6715b6935f7b37f48e05e4aee4793ba37f98cf0d50040c652009587",
+    "official-baseline/finish_control.sh": "59d7edf2da9dd829f0b585f2e1fa6e7086842527eeef645c9177d9f140f014fd",
+    "official-baseline/fixed_control.py": "527c297aa83fcdb2f2ca36e9e3e8c5423fa7900eb59e326f8076dda9a9a60c11",
+    "official-baseline/gpu_features.py": "27e2146fd602e6f2251b195a64e7ed1e54067c8a6796f6495bcd021994e95a1e",
+    "evaluation/official_test.py": "c45152fc7e1acfcb08e16d2c3cb9100f9c37ba3b92dad94c47f5cf55edb921c7"
+  },
+  "receipt_checks": {
+    "root": "official-baseline/run/probe-progress/official-test",
+    "unique_dataset_target_seed": 790,
+    "datasets": 19,
+    "manifest_schema": "Sorted relative receipt paths followed by a space, file SHA-256 and newline, hashed with SHA-256.",
+    "receipt_manifest_sha256": "fd367bad5b0ae1649f66ace2220980755f03d9ad9b6ef01c56a013cbe5b62315",
+    "checkpoint_sha256": "d191b0c1b05c0d860da83a6a1c9b631188d08196a45c72180ffaf7b58fa9f5e3",
+    "all_data_feature_checkpoint_and_probe_identities_matched": true,
+    "all_unit_durations_positive_and_finite": true,
+    "log_new_fits": 790,
+    "log_reused": 0
+  },
+  "timing": {
+    "first_mtime_utc": "2026-12-13T01:42:18.911+00:00",
+    "last_mtime_utc": "2026-12-13T03:45:52.222+00:00",
+    "mtime_span_seconds": 7413.310921430588,
+    "first_saved_unit_seconds": 98.60654862201773,
+    "conservative_lower_bound_seconds": 7511.9174700526055,
+    "assumptions": "Stable host clock and original file completion timestamps. Saving a completed unit follows its timed work. Exact command wall and startup are unknown.",
+    "sum_overlapping_unit_wall_seconds": 112598.01599443099,
+    "sum_is_elapsed_wall": false
+  },
+  "features": {
+    "prior_datasets": 13,
+    "prior_receipt_files": 9,
+    "new_receipt_hashes_checked": 6,
+    "new_datasets_per_device": [
+      3,
+      3
+    ],
+    "new_controller_seconds": 988.1956100368407,
+    "estimated_start_utc": "2026-12-13T02:54:30.926+00:00",
+    "status_mtime_utc": "2026-12-13T03:10:59.121+00:00",
+    "receipts_in_window": 114,
+    "previous_dataset": "mrl-sugimoto",
+    "previous_dataset_last_receipt_utc": "2026-12-13T02:55:39.247+00:00",
+    "k562_units_after_previous_dataset_and_in_window": 64,
+    "durations_additive": false
+  },
+  "journal": {
+    "service": "orthrus-20k-official-baseline.service",
+    "timestamps_verified": true,
+    "fixed_control_replay": {
+      "new": 0,
+      "reused": 790,
+      "datasets": 19
+    },
+    "official_replay_and_export": {
+      "new": 0,
+      "reused": 790,
+      "datasets": 19,
+      "summary_seconds": 83.68926319503225
+    }
+  },
+  "limits": "The final summary timer covers receipt reuse and scoring/export. The evidence does not establish wall time for extracting all 19 datasets from scratch or for a 19-dataset, three-split fixed-C=1 validation run. It cannot support a sub-20-minute full fresh official evaluation."
+}
