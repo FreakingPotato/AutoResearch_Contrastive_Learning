@@ -46,9 +46,22 @@
 
 基线已完成首次完整轮次。900 步检查点用时 26:40.3，本地验证 z 分为 **0.637248**，三个划分分别为 0.633980、0.732387、0.545377，144/144 项有效。验证脚本用时 8:31.4。[查看训练实测记录](experiments/pretraining/baseline-s0-training.json)
 
+![双训练种子配对均值和同种子基线差值](experiments/pretraining/paired-training-performance.svg)
+
+主图只纳入方法及同档 B0 的两个训练种子均已完成的检查点。左图为两次独立训练的平均累计主时钟与平均验证 z，右图为先按同种子减 B0、再跨种子平均的差值。误差棒是两个训练种子的实测最小至最大值，**n=2，并非置信区间**。JSON 另列两次训练的总时钟、各自得分、父链和来源哈希；未齐全的 B@1,800 保持空缺。
+
+[配对数据与来源](experiments/pretraining/paired-training-performance.json) · [逐点 CSV](experiments/pretraining/paired-training-performance.csv) · [独立核验](experiments/pretraining/paired-training-performance-independent-audit.json) · [发布校验清单](experiments/pretraining/paired-training-performance-manifest.json)
+
+<details>
+<summary>展开各训练种子及三个验证划分的原始曲线</summary>
+
 ![编码器预训练时间与步数对应的本地验证成绩](experiments/pretraining/performance.svg)
 
-图中误差线为三个验证划分的实测范围。横轴使用所评权重对应的训练阶段墙钟，包含批次取数与更新。表中主程序耗时含初始化及保存。监督器另记录启动器到观测退出的时长，B0 为 29:55.8，A 为 30:13.0，B 为 30:02.9，含启动、清理及至多约 10 秒的退出观测延迟。
+此图误差线为三个验证划分的实测范围。横轴使用所评权重对应的训练阶段墙钟，包含批次取数与更新。
+
+</details>
+
+表中主程序耗时含初始化及保存。监督器另记录启动器到观测退出的时长，B0 为 29:55.8，A 为 30:13.0，B 为 30:02.9，含启动、清理及至多约 10 秒的退出观测延迟。
 
 [完整实验表](experiments/pretraining/experiments.csv) · [验证汇总与索引](experiments/pretraining/status.json) · [逐任务成绩文件](experiments/pretraining/public-results/)
 
