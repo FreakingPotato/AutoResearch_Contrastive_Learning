@@ -182,6 +182,8 @@ A 在 1,800 步尚未达标，在 2,700 步首次观测达到该均分门槛，�
 
 另在 E 首个正式验证分出现前登记 [B+E 的 2×2 交互假设](experiments/pretraining/B-E-composition-hypothesis.md)，检查 B 的损失改动与 E 的长度组批是否能同时保留效果和速度。原文保持原字节，[新增的前瞻条件修订](experiments/pretraining/B-E-prospective-amendment.md)仅保留锁定前的潜在准入机会：须先有完整证据和实有余量，原有承诺全部受保护，且不等待 B+E 或延迟原排名。当前未满足正式准入条件。[后续 CPU 准备修订](experiments/pretraining/B-E-CPU-preparation-amendment.md)在 E 与 BE 正式分数出现前明确允许隔离的 CPU 参考实现及核验；它不授权 GPU 预检或训练作业，运行中的源码、排序和正式测试流程不变。
 
+B+E 的隔离 CPU 核验现已完成。两个训练种子各检查首个 900 步的 56,700 个配对、200 个窗口，并从游标 889 精确重放余下 22 个秩内批次。双进程梯度与集中参考的最大绝对差为 **9.99×10⁻¹⁶**；完整架构加载及 79 项 AdamW 状态的 CPU 恢复夹具也已通过，夹具使用合成投影输入和编码器梯度。独立复核确认代码与来源哈希，GPU 编码器前后向、实际吞吐和验证表现仍待正式实验。正式 BE 未准入，当前性能曲线继续只记录已实测检查点。[参考实现](experiments/pretraining/BE-CPU/be_composition.py) · [复跑命令与核验范围](experiments/pretraining/BE-CPU/README.md) · [原始 CPU 收据](experiments/pretraining/BE-CPU/cpu-receipt.json) · [独立复核](experiments/pretraining/BE-CPU/independent-audit.json)
+
 固定 C 探针对特征尺度可能敏感。独立的训练集内五折验证诊断已完成，三臂均为训练种子 0 的 900 步权重，每臂 132 项重新拟合、12 项回归原样复用，零迭代触顶，CPU 实测 46:01.4。
 
 | 验证 z 配对差 | 固定 C=1 | 五折选 C |
@@ -448,4 +450,5 @@ A7 用指数滑动平均的教师网络监督同一向量的另一个扰动视�
 | 多标签 | 1.8948 | 1.5389 | +0.3559 | 10 / 10 |
 
 两套权重各 660 条历史测试指标，按相同数据集、目标、划分和种子配对。预训练语料不同。完整 [mRNABench 总榜](https://taykhoomdalal.github.io/mRNABench/leaderboard/) 还需回归分项，这里不推算总榜成绩。
+
 

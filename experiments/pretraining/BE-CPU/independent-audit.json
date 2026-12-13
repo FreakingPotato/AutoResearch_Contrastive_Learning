@@ -1,0 +1,128 @@
+{
+  "status": "verified_cpu_reference_only",
+  "as_of_utc": "2026-12-13T10:10:40.549487+00:00",
+  "paths_relative_to": "workspace root",
+  "artifact_sha256": {
+    "staged-BE-composition/be_composition.py": "fd203e07d9a6cadea15ea56c24d085db52e617b58fc6688ddc12b5bb063f516d",
+    "staged-BE-composition/check_be_composition.py": "9e9a2bef469d6ff23092af94a7a8f4d081a3b489449f711a361fd1452e36b85d",
+    "staged-BE-composition/source-pins.sha256": "c50bfee4402b16a2a69276e9704ac8fbfd3d63b1aa975d154c8dab62a688d3f9",
+    "staged-BE-composition/cpu-receipt.json": "88a11f4eed99c2e58bae2cfeddf11962eadae0a0a24dea3915713ad51a8adc1c",
+    "staged-BE-composition/README.md": "0ef427693061bac0da0ac6d4e013f9b30c03a294e26e91f18e92aff525e20b3f"
+  },
+  "pinned_dependencies_verified": 32,
+  "frozen_baseline_files_verified": 13,
+  "independent_checks": {
+    "seeds": [
+      0,
+      1
+    ],
+    "initial_model_and_head_tensors_exact_vs_E": 85,
+    "all_trainable_parameter_tensors_in_AdamW": 79,
+    "initial_architecture_optimizer_scheduler_loss_and_data_match_B": true,
+    "uses_original_E_loader_and_recovery_functions": true,
+    "objective": "Recomputed symmetric losses in float64 from the checker seed, independently summing exponentials before taking logs. Checked all four objectives on both rank receipts for the three synthetic batch layouts, including rank-equal weighting for 9/39. Checked the joint negative component separately.",
+    "max_abs_recomputed_loss_or_joint_negative_error": 3.552713678800501e-15,
+    "verified_against_original_training_counters": [
+      {
+        "seed": 0,
+        "source": {
+          "windows": 200,
+          "pairs": 56700,
+          "effective_nt": 231141978,
+          "ortho": 20293,
+          "sha256": "0d35c1d07969692b41b2408a9817c582dce879a2b03c17dcaafcf75176685888"
+        },
+        "rank_batch_chain_sha256": [
+          "75c7fe5ca4e200cfea61ea9ae1416f91e392411a82407a1111c26bc6fa9a0d78",
+          "92ba2565c5148c4a467ce9ec051a01319727cb216bf53ba56f3881a7261ec6fa"
+        ],
+        "matching_900_counters": {
+          "B0": {
+            "run_manifest_sha256": "3b9087d396faf691385c1af25128d0b7892a7248dddb3b003d0708509bea2604",
+            "metrics_sha256": "910156b850dc740a090378a8300bd596f21d5ccea57d9f6711e86839c818249d",
+            "initial_encoder_sha256": "d0275862ba2b2beb4b5258bec724147192f534e2ad28ea16bea8520a40bcb6be"
+          },
+          "B": {
+            "run_manifest_sha256": "cffd193d721da3440fdfe4dce3e8555b765be7d03c0dce0c9e78bb1686adfd3e",
+            "metrics_sha256": "c333f9a76f1149f556fa352c0db590390d0a73165f1c79c6d029b89d6856966c",
+            "initial_encoder_sha256": "d0275862ba2b2beb4b5258bec724147192f534e2ad28ea16bea8520a40bcb6be"
+          }
+        },
+        "resumed_rank_batches": 22
+      },
+      {
+        "seed": 1,
+        "source": {
+          "windows": 200,
+          "pairs": 56700,
+          "effective_nt": 230512568,
+          "ortho": 20415,
+          "sha256": "a1175033b40f99816063f64c802c2ba46926ab4bf9045feb77ea3dd4031d1b56"
+        },
+        "rank_batch_chain_sha256": [
+          "fad20558ae82e0945d4bde7ec4f141116f1625a698eb352c75d451d456b39ef6",
+          "13d22c0ab65b66b781110b54048b7d6d04c14b08e36682c195bc1d4825134923"
+        ],
+        "matching_900_counters": {
+          "B0": {
+            "run_manifest_sha256": "97fe89afc0a6d81287691082c731f22394973e306706cc8eb5c312a061fa2f49",
+            "metrics_sha256": "e8be1c04013321bbfafe52aef8377384693ba73091b0674f41f0685f2569e1ba",
+            "initial_encoder_sha256": "131f9203562a9d62276bc30e4bf5641eb0271bc51129c4bc9705142198c7894b"
+          },
+          "B": {
+            "run_manifest_sha256": "59b52f994c088c33cb035c1a38e4b8015f8b0807cc6b15cbeda4e41fbe46d7bb",
+            "metrics_sha256": "352d21f7550742fc31e7cefccddc766c8d13ae41b6542941f409464fad6d90a0",
+            "initial_encoder_sha256": "131f9203562a9d62276bc30e4bf5641eb0271bc51129c4bc9705142198c7894b"
+          }
+        },
+        "resumed_rank_batches": 22
+      }
+    ]
+  },
+  "receipt_and_source_review": {
+    "gloo_rank_batch_sizes": [
+      [
+        9,
+        39
+      ],
+      [
+        39,
+        39
+      ],
+      [
+        9,
+        39
+      ]
+    ],
+    "reported_max_DDP_parameter_gradient_error": 9.992007221626409e-16,
+    "reported_max_local_view_gradient_error": 2.220446049250313e-16,
+    "checkpoint_fixture": {
+      "parent_fixture_step": 18,
+      "identical_next_fixture_step": 19,
+      "optimizer_entries": 79,
+      "local_batchnorm_layers": 2,
+      "restored_rng_streams_per_rank": [
+        "python",
+        "numpy",
+        "torch_cpu"
+      ],
+      "rng_rank_entries": 2,
+      "architecture_loader": {
+        "encoder_sha256": "c3071385a885b192e0e5d68163a601d1909887144ef2c6478ebb54740a223d7f",
+        "step": 18,
+        "checkpoint_sha256": "e23e192f7c9a2ff510292b8e74d779050c1a9dcafb65f102be394380e039e496",
+        "parameters": 10179072
+      },
+      "encoder_checkpoint_sha256_matches_lineage": true,
+      "wrong_e_metadata_and_seed_rejected": true
+    }
+  },
+  "limits": "Reviewed the Gloo gradients, masked-pair hashes, resume and fixture checks from the recorded CPU test and its pinned source. The independent pass verified initialization and numerical loss values directly and compared counts with original logs. It did not rerun the entire distributed checker. The CPU checkpoint uses synthetic projection inputs and supplied encoder gradients to exercise AdamW state. It does not test a real Mamba forward/backward pass, GPU recovery, speed, memory use or validation performance.",
+  "gpu_or_training_admission": false,
+  "ranking_or_policy_change": false,
+  "documentation_update": {
+    "utc": "2026-12-13T10:12:20.726662+00:00",
+    "previous_readme_sha256": "87bad4a8a61b8fec36ea363968e4111c4d6f1b902076d1ab5bc74a6a3d6ba99e",
+    "verified": "Only the two protocol link prefixes changed for the published directory. Restoring the original prefixes in memory recovers the previous README SHA-256. The code, source pins and CPU receipt are unchanged. No CPU test was rerun."
+  }
+}
