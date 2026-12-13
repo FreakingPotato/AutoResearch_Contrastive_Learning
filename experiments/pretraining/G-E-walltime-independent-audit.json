@@ -1,0 +1,66 @@
+{
+  "status": "staged_cpu_review_passed",
+  "as_of_utc": "2026-12-13T06:22:54.916892+00:00",
+  "scope": "Read-only review of the isolated G and E equal-time candidate. No deployment, real G gate assessment, training, new probe or GPU work.",
+  "patch_sha256": "ec3a349d7908433fba58e009f8818e25cdc0c1565f4cf8872ef4cd101339cde2",
+  "manifest_sha256": "b2c6a0ef9850ba0a9b85a9d77bdfdf2a514049a5b6d888115ad1fc5020cb1ecf",
+  "rule_sha256": "7a16e41cbe90cf0d5179dbb2b0ac29a641f804d54b45d5b7dde3a54c3e5e75fc",
+  "e_extension_protocol_sha256": "0e91f64a3009ea4067bb88a05cef2026f188b3be5a1163b5177a275ce7374caf",
+  "prior_g_artifacts_unchanged": {
+    "G-admission.patch": "eb1cc2a2ab80cce0666e692f8f58e0f58c0e9b5dae48cb89289a267a432eb0d2",
+    "G-admission-manifest.json": "8f0242a6efd01b425c9a91f5bdcad0f887e3baf7c2ba77bc9d32f64b8f86f216"
+  },
+  "integrity": {
+    "isolated_apply": "Live source bytes copied to a private review tree. GNU patch dry run and actual apply with zero fuzz. Every resulting file matches the candidate SHA.",
+    "changed_files": 14,
+    "frozen_inputs": 24,
+    "unchanged_old_policy_archive_verified_against_live_and_staged": true,
+    "archive_manifest_sha256": "4c416877945e8ada32e390859cf1d9259707dc703086d0899aff14757d81d2b4",
+    "e_extension_source_sha256": "6ff305a500f31e34af1e47a8eff8d01b032a49ebb00fc8947813e58c92aeea07"
+  },
+  "isolated_snapshot": {
+    "plan_sha256": "55fe60d9e351107c3e43783326437e0a422ed9fcd93e4c2163dc19f2cc1c3d64",
+    "state_sha256": "ed5ffc505341031e53fc744901b0347a8fa0cda8394ed89bd550b3f5401bf715",
+    "log_sha256": "a220addc1abace40b914842b1797076b91cb8d9fde2160ac221eb58f3b4ad7b6",
+    "jobs": 29,
+    "pending": 20,
+    "verified_stages": 7,
+    "planner_action": "wait",
+    "admission_sources": {
+      "adaptive_planner.py": "77051483a80f5c38e6e98dd70d82e8f2c245fabda3f0c7125eff1cee1f7ed6e0",
+      "adaptive_evidence.py": "0eaa3cf9486f58654baf3e18d5a5863bfd883d64d43a3583ae48afb0b3333b5c",
+      "g_evidence.py": "fbe78bf3ebb8df24c7ede4e78e68d6259a32f84fe3a9dc940aa6b17c0864ac01",
+      "scheduler-plan.md": "7a16e41cbe90cf0d5179dbb2b0ac29a641f804d54b45d5b7dde3a54c3e5e75fc",
+      "evaluation/finalize_research.py": "3ec977592f975c337e3d8557e9d52cfdaac30bb797bf0af03c7868fef35e4239"
+    }
+  },
+  "legacy_g_and_combined_timing": {
+    "same_plan_state_and_supervisor_log": true,
+    "native_byte_equal": true,
+    "public_byte_equal": true,
+    "native_sha256": "cf72bd5b367a3d73eabb7c5e2f4f6bd20d26de591c24a91e14b0f958fbbd7f8a",
+    "public_sha256": "7817295a22576e661588220d9373ea8071bc4b04d0f20a0ba311b61711a54c59",
+    "rejected_stages": 0
+  },
+  "isolated_cpu_suite_stdout": {
+    "check_adaptive_planner.py": "Planner ranking, budget, immutable append, recovery, score validation, GPU release, replication and F/G admission paths passed.",
+    "check_g_admission.py": "Synthetic CPU G admission, timing boundaries, before/after resource accounting, checkpoint and ranking checks passed.",
+    "check_e_walltime.py": "Synthetic E CPU checks passed for exact resource bounds, CAS, restart, takeover, source isolation and all timing filters."
+  },
+  "checks": [
+    "First E booking reserves four stages plus all missing primary seed-0 stages, respecting the remaining pending allowance, original comparisons, G-specific disk cost, 8 GiB floor and final six hours. Exact time and disk boundaries, one second short and one byte short tested.",
+    "Append and crash recovery, immutable 29-job prefix, completed or pending parent accounting, failed-parent release, budget termination and matched takeover checked in isolated fixtures.",
+    "Additional independent cases exercised two E bookings in a temporary plan, both orders of extreme high and low early scores, a tampered parent, 5400 seconds reached exactly on one seed and 5399.999999 on the other. Only the latter could continue. A remained the frozen choice with unchanged selected pair.",
+    "The E time supplement excludes missing clocks and 5400.000001 seconds and retains 5399.999999 and 5400 seconds before first hit, paired means and equal-time comparisons. The ceiling does not censor ordinary method trajectories. Reuse requires normal E takeover and a matching same-step B0 pair.",
+    "Finalizer and suffix verifier preserve the original plan prefix and locks. The synthetic tests exercised both locked replication seeds, release evidence, ordinary and diagnostic arm reuse and insufficient budgets.",
+    "The actual waiting G receipt and an isolated failed receipt reject G. A synthetic passed-status-only receipt fails without the required admission lock. The E-only budget path accepts a failed G gate without admitting G."
+  ],
+  "deployment": {
+    "live_g_gate_status": "waiting",
+    "may_replace_live_pins_now": false,
+    "requires_terminal_g_gate": true,
+    "if_passed": "Review the real physical receipt and seal the actual receipt digest, reviewed bundle and five listed admission source hashes before G admission. Verify the complete candidate manifest at deployment.",
+    "if_failed": "Leave G unadmitted and unlocked. E retains its own conditional eligibility.",
+    "limits": "No actual E extension, live G admission, post-lock execution or extra benchmark result is claimed."
+  }
+}
