@@ -1,0 +1,196 @@
+{
+  "name": "neurips2026-validation-v1",
+  "exploration_seeds": [
+    2541,
+    2547,
+    413
+  ],
+  "confirmation_seeds": [
+    412,
+    411,
+    321,
+    311,
+    421,
+    2515,
+    2516
+  ],
+  "leaderboard_sha256": "dbc008522491ae4d4c7368a597ba9c154b08e0cfdc7266149a9be737e2bd56ee",
+  "homology_archive_sha256": "7f88f7ccea03ca144237caa00e0514da6ebc5ea1a7349373b894d8d6d745e521",
+  "probe": {
+    "classification_C": 1.0,
+    "classification_max_iter": 5000,
+    "regression_alphas": [
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "feature_standardize": false
+  },
+  "datasets": {
+    "eclip-binding-hepg2": {
+      "task": "classification",
+      "split": "homology",
+      "group": "eclip",
+      "targets": [
+        "target_AKAP1",
+        "target_DDX3X",
+        "target_DDX55",
+        "target_EIF3H",
+        "target_FXR2",
+        "target_G3BP1",
+        "target_HLTF",
+        "target_IGF2BP1",
+        "target_IGF2BP3",
+        "target_LARP4",
+        "target_LIN28B",
+        "target_LSM11",
+        "target_NCBP2",
+        "target_PABPN1",
+        "target_PCBP2",
+        "target_PPIG",
+        "target_PRPF4",
+        "target_SND1",
+        "target_SRSF1",
+        "target_UCHL5"
+      ],
+      "data": "work/mrnabench-eval/assets/eclip-binding-hepg2/eclip-hepg2.parquet",
+      "data_sha256": "b7d251cd88e6e4404a9f61f25a791dc0f84926e9bcb415ffcb9b01ba52ba2ace",
+      "archived_features": "annotation-check",
+      "species": "human"
+    },
+    "mirna-target": {
+      "task": "classification",
+      "split": "homology",
+      "group": "mirna-target",
+      "targets": [
+        "target_hsa-let-7b-5p",
+        "target_hsa-miR-103a-3p",
+        "target_hsa-miR-122-5p",
+        "target_hsa-miR-16-5p",
+        "target_hsa-miR-17-5p",
+        "target_hsa-miR-186-5p",
+        "target_hsa-miR-193b-3p",
+        "target_hsa-miR-194-5p",
+        "target_hsa-miR-19a-3p",
+        "target_hsa-miR-19b-3p",
+        "target_hsa-miR-20a-5p",
+        "target_hsa-miR-21-5p",
+        "target_hsa-miR-26a-5p",
+        "target_hsa-miR-30c-5p",
+        "target_hsa-miR-320a-3p",
+        "target_hsa-miR-484",
+        "target_hsa-miR-615-3p",
+        "target_hsa-miR-8485",
+        "target_hsa-miR-92a-3p",
+        "target_hsa-miR-93-5p"
+      ],
+      "data": "work/mrnabench-eval/assets/mirna-target/mirna-target.parquet",
+      "data_sha256": "56622b8a6b033e55d52b49e3f2b417ae41b3804949e092bfcfb87cf1594a050d",
+      "archived_features": "annotation-check",
+      "species": "human"
+    },
+    "vep-traitgym-mendelian": {
+      "task": "classification",
+      "split": "default",
+      "group": "traitgym-vep",
+      "targets": [
+        "target"
+      ],
+      "data": "work/mrnabench-eval/assets/vep-traitgym-mendelian/vep-traitgym-mendelian.parquet",
+      "data_sha256": "ff39c6b209b52ff175e4992682d4c0d49baeac0897b102f1cb02f2a4989511d2",
+      "archived_features": "embeddings",
+      "variant_delta": true
+    },
+    "utr-variants-bohn-utr5": {
+      "task": "classification",
+      "split": "default",
+      "group": "utr-vep",
+      "targets": [
+        "target"
+      ],
+      "data": "work/mrnabench-eval/assets/utr-variants-bohn-utr5/utr-variants-bohn-utr5.parquet",
+      "data_sha256": "79b4844d5a4a150fc405263badc1b1f175124a374a2650afd809c48a65e696b0",
+      "archived_features": "embeddings",
+      "variant_delta": true
+    },
+    "rna-lifecycle-ietswaart": {
+      "task": "multilabel",
+      "split": "homology",
+      "group": "rna-lifecycle-ietswaart",
+      "targets": [
+        "target"
+      ],
+      "data": "work/mrnabench-eval/assets/rna-lifecycle-ietswaart/ietswaart_processed.parquet",
+      "data_sha256": "ceb32d160ba32a040dc4bd6d189fd9b8a57174eb6d60c12fba6a1956a87365ad",
+      "archived_features": "annotation-check",
+      "species": "human"
+    },
+    "rna-loc-fazal": {
+      "task": "multilabel",
+      "split": "homology",
+      "group": "rna-loc-fazal",
+      "targets": [
+        "target"
+      ],
+      "data": "work/mrnabench-eval/assets/rna-loc-fazal/rna-loc-fazal.parquet",
+      "data_sha256": "34f1af8ab0f1d0d6fb8e99ab9d85bd60159a7804ef7996dfb6311dc0191743c3",
+      "archived_features": "embeddings",
+      "species": "human"
+    },
+    "rnahl-human": {
+      "task": "regression",
+      "split": "homology",
+      "group": "rnahl",
+      "targets": [
+        "target"
+      ],
+      "data": "work/autoresearch/pretraining/evaluation/data/rnahl-human.parquet",
+      "data_sha256": "0801a85464e57574cbd179e7ef1a84a7c09798bd8a673507f49713ba8856a0ed",
+      "data_url": "https://huggingface.co/datasets/morrislab/rnahl-saluki-human/resolve/b2ed8742f21349b293759db554534bf170759251/rnahl-saluki-human.parquet",
+      "species": "human"
+    },
+    "rnahl-mouse": {
+      "task": "regression",
+      "split": "homology",
+      "group": "rnahl",
+      "targets": [
+        "target"
+      ],
+      "data": "work/autoresearch/pretraining/evaluation/data/rnahl-mouse.parquet",
+      "data_sha256": "0b91c1d94eb1636c42884f3e893cff657e22ed836ba79a5e423a09746660c100",
+      "data_url": "https://huggingface.co/datasets/morrislab/rnahl-saluki-mouse/resolve/032d07a948794118bdacf282a1d9e075c530f40f/rnahl-saluki-mouse.parquet",
+      "species": "mouse"
+    },
+    "translation-efficiency-human": {
+      "task": "regression",
+      "split": "homology",
+      "group": "te",
+      "targets": [
+        "target"
+      ],
+      "data": "work/autoresearch/pretraining/evaluation/data/translation-efficiency-human.parquet",
+      "data_sha256": "8e4a91e2a44db4d2c0a4a8dfe66fc135b551413c68e0e6a3812efaacdcb26f03",
+      "data_url": "https://huggingface.co/datasets/morrislab/translation-efficiency-human/resolve/55a142a823b140393506b8d50e33b4cc02f2b23c/te_human.parquet",
+      "species": "human"
+    },
+    "mrl-sugimoto": {
+      "task": "regression",
+      "split": "homology",
+      "group": "mrl-sugimoto",
+      "targets": [
+        "target"
+      ],
+      "data": "work/autoresearch/pretraining/evaluation/data/mrl-sugimoto.parquet",
+      "data_sha256": "20cbcdb5104bd950e84973a69f003e28a1bf67dc43f36687621d7263b533e1ec",
+      "data_url": "https://huggingface.co/datasets/morrislab/mrl-sugimoto/resolve/4d7404895e8ca1143d769e7f445972bf7ef4b51d/mrl-sugimoto.parquet",
+      "species": "human"
+    }
+  }
+}
