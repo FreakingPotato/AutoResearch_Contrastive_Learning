@@ -100,7 +100,24 @@ F 已在训练前登记，补齐“原收集方式＋联合负项”的消融格
 
 [达标时间实测记录](experiments/pretraining/time-to-performance.json)按实际已评分检查点计算，尚无 2,700 步参照时明确留空。完整训练、特征提取与探针耗时分别保留。
 
-固定 C 探针对特征尺度可能敏感。独立的五折验证诊断安排在历史 20k 正式重算完成后，仅使用训练与验证划分，保留原始快速面板排名。[诊断协议](experiments/pretraining/probe-sensitivity.md)
+固定 C 探针对特征尺度可能敏感。独立的训练集内五折验证诊断已完成，三臂均为训练种子 0 的 900 步权重，每臂 132 项重新拟合、12 项回归原样复用，零迭代触顶，CPU 实测 46:01.4。
+
+| 验证 z 配对差 | 固定 C=1 | 五折选 C |
+|---|---:|---:|
+| B − B0 | +0.035030 | +0.021410 |
+| A − B0 | −0.087701 | −0.057873 |
+| B − A | +0.122732 | +0.079283 |
+
+总体方向一致，差值幅度缩小约 34–39%，个别来源和划分发生反转。此为事后敏感性诊断，不足以判断后续排名或解释全部因果。主分析继续使用既定的同档快速探针与两训练种子 2,700 步规则。
+
+<details>
+<summary>展开五折探针诊断图与明细</summary>
+
+![训练集内五折选择C的验证敏感性](experiments/pretraining/probe-sensitivity-comparison.svg)
+
+[诊断协议](experiments/pretraining/probe-sensitivity.md) · [全部 531 项比较](experiments/pretraining/probe-sensitivity-comparisons-531.csv) · [来源、划分和 C 分布](experiments/pretraining/probe-sensitivity-note.md) · [诊断摘要与哈希](experiments/pretraining/probe-sensitivity-summary.json)
+
+</details>
 
 ## 历史辅助分析
 
