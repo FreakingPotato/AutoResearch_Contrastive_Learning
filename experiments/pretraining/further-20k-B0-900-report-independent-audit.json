@@ -1,0 +1,66 @@
+{
+  "status": "verified",
+  "as_of_utc": "2026-12-13T14:16:25.648581+00:00",
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "scope": "Fixed 20,000-step restart controls at +900. No scratch selection, test or held-out scores.",
+  "sha256": {
+    "evaluation/report.py": "480ae16543075558f8af89925451c5123444a9d9ae8694385a7e5f8adcb2ae0f",
+    "evaluation/plot_performance.py": "18ee13d9ef98d8a8aa6e5194baf888087952c914442adc5feef267c359117acc",
+    "evaluation/plot_current_training_curves.py": "55d7a034504082eeae4274189b940815139a45ec3e3e52c09aaeec32a69b3f46",
+    "evaluation/plot_paired_training_performance.py": "a0690504f147ad078039ece774f77a4cc9574a603350b9500cdeca2a36cf1492",
+    "evaluation/time_to_performance.py": "ee90d4e75c36e57f63941105f81d81ccf94ab9d87980aea027334d0764b3e34a",
+    "adaptive_evidence.py": "ca532fcb821fd7a4d3b1d3b532457d1ab95e521d83f6885fa84ef2c439c6d5db",
+    "evaluation/report/performance-further-training.svg": "f3ef78675506d100e78cef0cf7ffd014cbc890257c8a0cf8477284c609b2c633",
+    "evaluation/report/performance-further-training.png": "abf8d1b4831a2dafc61faefe529d3bec99d1bc1bf720d2ac37e5d6666b38cc87",
+    "evaluation/report/public-status.json": "cc0f21678d3f522084cb9a7ad7cc21a27c58f26eca7844d17d0f061eda220986",
+    "evaluation/report/performance.svg": "b2777a3260139d48b970eb5db0ec155af86864ab2fe75dc0d66e08cdf739542f",
+    "evaluation/report/performance.png": "757acb74d2d5e90c171a0078358f03caef803f96a3e3ced0588120fb3da54966",
+    "evaluation/report/public-current-training-curves.json": "573533c0ffb1f3358e214d20f19fdf9a741eed2eaff4020589869b6fb7bdabf2",
+    "evaluation/report/current-training-curves.csv": "3857a7379a1b67c7206eacc9086b770388cfd1e78eb960d136084157abb720f0",
+    "evaluation/report/public-time-to-performance.json": "c059f77759a9579fd2a1297df63ea950bc98a41b19684d92c0e5c57c0e23c60b",
+    "evaluation/report/paired-training-performance.json": "9cbce23dfdc7f3537e2d63ad6c6e714e7df38eba3ace3178a725678e210e930d",
+    "evaluation/report/paired-training-performance-manifest.json": "e0e2278cdca7536d2f14c066a0cd64c18efa8f16a0a19dd43b67c68a592107b3"
+  },
+  "scratch_comparison_payload_sha256": {
+    "current-training-curves": {
+      "curves": "469aefeacebca24252701c5f407ea684d186b0d8240ca32067965d96f8122911"
+    },
+    "paired-training-performance": {
+      "points": "ac27616758fca19bd5c8559638bed5a906d8bcd498bbc492335e9e6f58c898f0"
+    },
+    "time-to-performance": {
+      "thresholds": "34cfbdb5e4dc5c8feffadcc43273449977ee19ef1b5bcab83999e86af2765b2f",
+      "methods": "44a7451aabb39fc7d89264b22eca6b3ca2aa1ac61c4b3f654c950a69ebf70b60"
+    }
+  },
+  "scratch_evidence": {
+    "recorded_training_points": 926,
+    "unchanged_shards": 8,
+    "stages": 20,
+    "paired_points": 10,
+    "checks": "Compared the complete scratch data, native current CSV, shard checksums, paired points, timing methods and threshold records to the pre-restart snapshot. Refreshed report metadata is excluded from numerical comparisons."
+  },
+  "public_validation_evidence": {
+    "shards": 23,
+    "units_per_shard": 144,
+    "total_rows": 3312,
+    "all_manifest_hashes_equal": true
+  },
+  "restarts": {
+    "b0": {
+      "score_sha256": "18c5f063982006ab85069ac5e67b10cf93b5d58db054b455f6ff8096314ded1f",
+      "training_audit_sha256": "9d6066ebbbf47ec8fca8d86df0e8a301ddba888f50dcf950ef31730017d9156c",
+      "raw_sha256": "cbd0ab61283a53b1a9aaf9bd1a296b7592d16ad6598a30963b71d238ac1b0a73",
+      "z": 1.1794641451282686,
+      "additional_checkpoint_wall_seconds": 1595.9995872979052,
+      "additional_report_wall_seconds": 1595.9964988708962,
+      "reported_minus_checkpoint_wall_seconds": -0.003088427009060979,
+      "historical_heartbeat_plus_checkpoint_seconds": 37736.999587297905,
+      "historical_heartbeat_plus_report_seconds": 37736.996498870896,
+      "new_training_loop_seconds": 1589.0263414410874,
+      "effective_optimizer_steps_at_score": 20900
+    }
+  },
+  "figure_audit": "Three axes in the restart SVG show additional logged wall time, historical wall time plus logged wall time and optimizer steps since the restart. Verified separated training-stage labels, method colors, all plotted validation z values and underlying raw rows. The error bars describe three validation splits within a single training seed. Exact restart clocks come from scored checkpoints. The historical component is the original heartbeat.",
+  "step": "Scored at +900. Additional steps beyond this anchor excluded."
+}

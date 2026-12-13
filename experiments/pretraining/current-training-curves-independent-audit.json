@@ -1,48 +1,39 @@
 {
   "status": "verified",
-  "verified_utc": "2026-12-13T13:38:38.593347+00:00",
+  "verified_utc": "2026-12-13T14:19:00.928060+00:00",
   "paths_relative_to": "work/autoresearch/pretraining",
-  "scope": "Incremental D-s1 update from 877 to 926 points. No training or probe refitting.",
+  "scope": "Published snapshot after further-20k-B0 at +900. Scratch values unchanged. Matched 20 stages, no archive or restart mixed in. No training or probe refitting.",
   "base_audits_sha256": {
-    "diagnostics/D-s1-900-independent-audit.json": "4efca6e0d23b4c4e2ddf8aeae693760e87b1511a2fcc402ac580866416a09cf4",
-    "diagnostics/current-training-curves-D-s0-900-independent-audit.json": "11d857dab57ad2f2c271370334c35a508285291cdb5fb9cf02c719b7ba08f946"
+    "diagnostics/further-20k-B0-900-report-independent-audit.json": "28e99227e7ca51dfd3447fbc7b3aa6a68b0a8c535df3a1cf7eb957b2790f516b",
+    "diagnostics/current-training-curves-D-s1-900-independent-audit.json": "c95926b7bbc4afc9f7f389000c600c14185cfbd696035b1088d7486cab4880dc"
   },
   "sources_sha256": {
     "evaluation/plot_current_training_curves.py": "55d7a034504082eeae4274189b940815139a45ec3e3e52c09aaeec32a69b3f46",
     "evaluation/export_public_training_curves.py": "dc8068dec5be2dfcd7b2e563e4fc29c598a9b00e7f441b0e2265a24e11cba64b"
   },
   "artifacts_sha256": {
-    "evaluation/report/current-training-curves.json": "3c7e562a8993e84d54aed0b5d4d07697fb33a410ffe87c91319687c87857fbe1",
+    "evaluation/report/current-training-curves.json": "ea21a0ea62f66c9b99ce1ec13568a2d4899d98778a962460a665d099b98a3e6f",
     "evaluation/report/current-training-curves.csv": "3857a7379a1b67c7206eacc9086b770388cfd1e78eb960d136084157abb720f0",
     "evaluation/report/current-training-curves.svg": "a5361ed1e891d15e9136bbe22615f2cf6cd76a96cfdebb19b265b8eaeb8f9d7b",
     "evaluation/report/current-training-curves.png": "d9ae0bef730c79a0f74bbe5220dc34ad6be6d2bd64f07c0901cd586c5bca64e1",
-    "evaluation/report/public-current-training-curves.json": "bf841eaa2ac29781704a2c85c83202bd007f2df63f2ea1f4839b665b56df7039"
+    "evaluation/report/public-current-training-curves.json": "573533c0ffb1f3358e214d20f19fdf9a741eed2eaff4020589869b6fb7bdabf2"
   },
   "increment": {
-    "added_run": "syncbn-scratch-s1-v1",
-    "new_logged_steps": "1, 2, 3, 101 and every 20th through 900 inclusive",
-    "rows": 49,
+    "new_scratch_rows": 0,
+    "rows_compared": 926,
     "columns": 20,
-    "values_checked": 980,
-    "previous_curves_unchanged": true,
-    "cumulative_main_seconds": 1588.4987040839624,
-    "cumulative_training_loop_seconds": 1581.4015624611638,
-    "clock_basis": "Scored checkpoint progress at 900 for the additional D segment.",
-    "new_shard_relative_to_public_summary": {
-      "file": "public-current-training-curves/D-s1-d9cdb8324399.csv",
-      "sha256": "d9cdb832439912670dfafb2bb272647cd5d9f59f1b96d2e45f19b8a3f343fc70",
-      "rows": 49,
-      "bytes": 13399
+    "unchanged_shard_byte_digests": {
+      "B0-s0": "f5e3886a0d13876f213609b15d64f7a844c0784edf03f05539cade356e034426",
+      "A-s0": "1d09d58bea5e8b9b565317689b936c8b1257c9a97c5686dd574a433835b3d1ec",
+      "B-s0": "ed1c3d92d85cc149a99827ff1cd78f91a4f65d012eedf6ded30fccbfa939cc61",
+      "B0-s1": "d569b4229f3f89aa9edc086bdb4465efa3b986e7863d2e74e8f88fc13f6ebd68",
+      "A-s1": "9bd2ccb852f419dad2fe40b6cf7eed44e9f05f42c5f244b08e1ea815cdd6976e",
+      "B-s1": "1409107ddcea5b33bcecf7f795c82ddb94bcb4c7456ab557a148ad3015daf2c0",
+      "D-s0": "d7fda3e0b1c97ff13527d1adf28ad10a1b012d9d14514601733f0c108a0dc796",
+      "D-s1": "d9cdb832439912670dfafb2bb272647cd5d9f59f1b96d2e45f19b8a3f343fc70"
     },
-    "unchanged_shards": [
-      "A-s0",
-      "A-s1",
-      "B-s0",
-      "B-s1",
-      "B0-s0",
-      "B0-s1",
-      "D-s0"
-    ]
+    "unchanged_native_curve_payload": true,
+    "unchanged_native_csv_svg_png": true
   },
   "public_checks": {
     "shards": 8,
@@ -54,8 +45,9 @@
   "validation": {
     "plotted_stages": 20,
     "unplotted_controls": 2,
+    "unplotted_matched_restarts": 1,
     "units_per_receipt": 144,
-    "raw_probe_receipts_equal_to_summary_rows": 3168,
+    "raw_probe_receipts_equal_to_summary_rows": 3312,
     "validation_receipts_sha256_by_job": {
       "baseline-scratch-s0-v1": "dc7f3b60bd043a550a6239f7a022b1a047ff87702f3d87ee98d794261a8f691f",
       "control-local-20000": "b2a701f91d7e6ad787f0b4b71eda048a4b2ea9be498a37ef07c860347e2b94c2",
@@ -78,7 +70,8 @@
       "gather-scratch-s1-v1-to-2700": "7912052437dfc8a147bdb7c201ef6eafd821f45b1c6b61a376ec3dd3bb3dbd14",
       "joint-lse-scratch-s1-v1-to-2700": "9c7e312155d5a5160f625f26c99db17691c66bf16ebda4fabaf6f9ddbcebe6d6",
       "syncbn-scratch-s0-v1": "b66f2854d1b344a3a55d267a346aa61f8f84d6d72d757d91e6b014d7b2d6533d",
-      "syncbn-scratch-s1-v1": "379ab7b26fd3ae8fa1b7bf92a7b99c3eaf4c48e664a003177404009eb7aadf67"
+      "syncbn-scratch-s1-v1": "379ab7b26fd3ae8fa1b7bf92a7b99c3eaf4c48e664a003177404009eb7aadf67",
+      "further-20k-b0-s20261213-v1": "18c5f063982006ab85069ac5e67b10cf93b5d58db054b455f6ff8096314ded1f"
     }
   }
 }
