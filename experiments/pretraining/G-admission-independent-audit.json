@@ -1,0 +1,49 @@
+{
+  "status": "staged_cpu_review_passed_no_deployment",
+  "observed_at_utc": "2026-12-13T05:43:14.520922+00:00",
+  "scope": "Independent review of the isolated G admission patch. No GPU execution, admission, service restart, live source changes, or queue writes.",
+  "patch_sha256": "eb1cc2a2ab80cce0666e692f8f58e0f58c0e9b5dae48cb89289a267a432eb0d2",
+  "manifest_sha256": "8f0242a6efd01b425c9a91f5bdcad0f887e3baf7c2ba77bc9d32f64b8f86f216",
+  "staging_notes_sha256": "3031d8a4d3e19bc8142c003f97b4bf512575238fd36a308e6c773da74b993a16",
+  "new_rule_sha256": "157bee0e006bce781eea1a7a83f045e118d04615cc2b67572b9924d38e9ad36b",
+  "live_rule_sha256": "7874f6b3e24ee4cf1d2e68052edaa3fdafed52eea52cbeff220cb33cc45eb45a",
+  "reviewed_candidate_sha256": {
+    "adaptive_planner.py": "3eae97bb241bf8fae194553115a5ddb56ffd8c89164432e559e93d96eb7997b1",
+    "adaptive_evidence.py": "aff0c340df5989abff799d0ef805a8ace1cc0b69bf41b1c336627dc92265a98c",
+    "g_evidence.py": "fbe78bf3ebb8df24c7ede4e78e68d6259a32f84fe3a9dc940aa6b17c0864ac01",
+    "scheduler-plan.md": "157bee0e006bce781eea1a7a83f045e118d04615cc2b67572b9924d38e9ad36b",
+    "evaluation/finalize_research.py": "3ec977592f975c337e3d8557e9d52cfdaac30bb797bf0af03c7868fef35e4239"
+  },
+  "original_jobs": 29,
+  "original_plan_sha256": "55fe60d9e351107c3e43783326437e0a422ed9fcd93e4c2163dc19f2cc1c3d64",
+  "frozen_inputs_checked": 21,
+  "patched_files_checked": 12,
+  "patch_validation": [
+    "Checked original live and staged file hashes. Ran git apply --check and applied the patch to an isolated temporary copy of the original tree. Compared every patched file byte for byte with the proposed candidate.",
+    "Verified all 21 frozen inputs in the original, candidate, applied and current live trees. The 29-job plan remained byte-identical.",
+    "Ran check_g_admission.py, check_adaptive_planner.py and the proposed planner and finalizer in dry-run mode. The finalizer was waiting for a handoff.",
+    "Rendered native and public time-to-performance JSON to isolated temporary files. No rejected stages and no observed G scores. Verified G is represented separately and public output contains no local home or temporary paths."
+  ],
+  "selection_checks": [
+    "Only complete validation comparisons may be ranked. G needs both training seeds at 2700. A/B/D/E/F/G is the tie order. Negative early scores do not prune a registered G branch. The original DCL factorial retains B0/A/B/F.",
+    "Reviewed the 900-step intermediate online-only digest path with a missing encoder receipt, verified parent and startup checks, teacher and FIFO state validation, final replica hashes, and release suffix checks. Mid-stage snapshots do not supply independent per-rank hashes.",
+    "Two-seed confirmation eligibility, the deepest seed-0 pair, reciprocal locks, confirmation receipts and release of both 19-dataset feature bundles remain required for the existing closeout flow. No held-out or official score was used to select a method."
+  ],
+  "resource_and_recovery_checks": [
+    "Verified 41 remaining job allowances can preserve a single outstanding original comparison plus 40 primary stages after G reaches its time terminal. Pending work prevents premature exhaustion.",
+    "Additional isolated fixture checked reclaim before disk exhaustion, persisted the G disk terminal decision, restored it from a temporary journal and confirmed the original arm remained eligible with 41 allowances.",
+    "Additional isolated fixture checked pre-lock G and B0 seed 2 after two complete 20k pairs. The additional 1.125 GiB pair allowance above the 8 GiB reserve was accepted. One byte less was rejected. Existing CPU fixtures cover release bindings, partial arm reuse and the 200-step final increment."
+  ],
+  "gate": {
+    "observed_status": "waiting",
+    "rejected_by_staged_validator": true,
+    "message": "G requires a passed GPU gate receipt.",
+    "real_gpu_receipt_replay_observed": false,
+    "review_lock_created": false,
+    "source_bundle_sha256": "7a1c4aa3520f71830ada72b30b4a4587564dcbfccd4b1a2c57301c6b78bf7355"
+  },
+  "limitations": [
+    "This is a CPU code review and synthetic scheduling test. No real B0/G/resume GPU gate, formal G training, confirmation or official evaluation was performed for this review.",
+    "Keep the historical policy in place while the gate process is active. Any later admission requires the exited, successful gate and original raw evidence, independent review, an exact receipt and five-file source seal, an open comparison window, and renewed budget and disk checks. No waiting for G after the original comparisons settle."
+  ]
+}
