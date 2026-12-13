@@ -1,0 +1,4603 @@
+{
+  "status": "verified",
+  "as_of_utc": "2026-12-13T16:10:37.919421+00:00",
+  "scope": "F-s0 at step 900 is within the 2000-step warmup. Only complete matched training seeds and steps enter the comparisons. No held-out or test score, choice of method, or significance test. Four-cell contrasts describe complete observed cells only.",
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "training": {
+    "method": "F",
+    "training_seed": 0,
+    "source_sha256": {
+      "autoresearch/pretraining/joint_lse_stop.py": "224d4829636e683c40bd3c9a138d7a0a0a096a547222f6f052436c25661c5e8f",
+      "autoresearch/pretraining/single_logsumexp.py": "4d35fc8ddee2eb02386b68ae919d0d41d566a984e3fea8da12ac819420c42463",
+      "autoresearch/pretraining/differentiable_gather.py": "b8effc8bb0c203319060944fc4c3836d5b826037fd4d15e6797551609d5f7336",
+      "autoresearch/pretraining/train.py": "148e7950d5518fcd78dfe4a16c04ccaab912d26266c088e6ffa9e5bae9d7fb40",
+      "autoresearch/pretraining/check_gather.py": "87783c22791329abe9ff906799bfeb405c93df15640480d9a9acc3e8befb97bd",
+      "autoresearch/pretraining/check_joint_lse_stop.py": "42946a7c04acfa523ed4563c13c9f462a948bcbdb4ea3c7a5a4bae811d4daeb9",
+      "Orthrus/orthrus/losses.py": "ad83e75913b27ba8cd9fbce361842241a9dd3525d919d47afb32ea2aa14b794b",
+      "autoresearch/pretraining/sync_projector_bn.py": "3f14f2382cea577144651e06d939aace5dda357761b5e08792bc4e4460b8c5da"
+    },
+    "source_paths_relative_to": "work",
+    "cpu_gate_sha256": "cfc88456ddaecd47c2482526a06f60705a95709642ba1a5d5f51c5ed68f24e9e",
+    "protocol_sha256": "4ebabb44c3937a3efc2f50938fecc01df96ce71bc2b36b688fdbc8efae6c1b64",
+    "initial": {
+      "verified_using": "Direct live step-0 rank-0 checkpoint with two rank RNG states. All 85 model tensors match CPU B0 and F under the same seed. Startup checks encoder equality across the two ranks.",
+      "tensor_count": 85,
+      "parameters": 79,
+      "optimizer_entries": 0,
+      "lr": 0.0001,
+      "hashes": {
+        "encoder": "d0275862ba2b2beb4b5258bec724147192f534e2ad28ea16bea8520a40bcb6be",
+        "head_parameters": "49876cf45593c660c59bd5683585a8c2f23329af1e85ffb1f225020d167f1fa0",
+        "head_state": "ea41b5f337817eae1e0f14ed96fe77ee4513c64c15834ce732436127302d4fa5"
+      },
+      "initial_capture_checkpoint_sha256": "09e2a8fe774131fcda5fae1b41dcddb2173e7dbe95dc9a37f956258cbd3a1a26",
+      "rank_rng_sha256": [
+        {
+          "python": "58ae6fb433941c12f62693dbc475e5d07ed8e961a2ee47986acad525f9defd02",
+          "numpy": "b7a5b53832e32aa9cbe9972fc70a83c749083c89e8a876d0d0bd88a06adb3a52",
+          "torch": "ddfbfabe13ef00ef7c1f4704ab234c8c6374307cde22bad8c4f82a2228f6bdff",
+          "cuda": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "python": "58ae6fb433941c12f62693dbc475e5d07ed8e961a2ee47986acad525f9defd02",
+          "numpy": "b7a5b53832e32aa9cbe9972fc70a83c749083c89e8a876d0d0bd88a06adb3a52",
+          "torch": "ddfbfabe13ef00ef7c1f4704ab234c8c6374307cde22bad8c4f82a2228f6bdff",
+          "cuda": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        }
+      ]
+    },
+    "run_manifest_sha256": "f920573197c8171d021c219126387efd84b7749ee1fdd1ed85a676535d4b45f8",
+    "B0_manifest_sha256": "3b9087d396faf691385c1af25128d0b7892a7248dddb3b003d0708509bea2604",
+    "early_step_100": {
+      "checkpoint_sha256": "12d6fdb53b5120f65dafe11615949b50d5518b947160a389e55b64f53a9b170c",
+      "progress": {
+        "step": 100,
+        "elapsed_seconds": 189.02900178311393,
+        "train_seconds": 185.42721443949267,
+        "startup_seconds": 3.4757136220578104,
+        "checkpoint_seconds": 0.10154560999944806,
+        "data_seconds": 6.5212238563690335,
+        "pairs": 6300,
+        "nt": 25559216,
+        "ortho": 2217
+      },
+      "state_hashes": {
+        "encoder": "ff7827294ad964b22e75f3974719a1374b432be38d790b1d776b0fdd9d3df308",
+        "head_parameters": "9c22abba1a321581fd878c94d82850824843ba53842844253a00f765297d680b",
+        "head_state": "c487eb5ad96a9418540a0dbbcf956a4c35f52277d712c88154a144099b6f3f44"
+      },
+      "encoder_delta_from_initial": {
+        "changed_elements": 10179063,
+        "parameters": 10179072,
+        "delta_l2": 4.592071774505048,
+        "relative_delta_l2": 0.006037113558059751
+      },
+      "head_delta_from_initial": {
+        "changed_elements": 592895,
+        "parameters": 592896,
+        "delta_l2": 1.1183262033416532,
+        "relative_delta_l2": 0.029793698971539335
+      },
+      "step": 100,
+      "encoder_sha256": "ff7827294ad964b22e75f3974719a1374b432be38d790b1d776b0fdd9d3df308",
+      "post_step_learning_rates": [
+        0.00014500000000000003,
+        0.00014500000000000003
+      ],
+      "BN_counters": [
+        200,
+        200
+      ],
+      "full_state_tensors": 85,
+      "AdamW_steps_all_equal": 100,
+      "AdamW_entries": 79,
+      "finite": true,
+      "rank_rng_sha256": [
+        {
+          "python": "58ae6fb433941c12f62693dbc475e5d07ed8e961a2ee47986acad525f9defd02",
+          "numpy": "b7a5b53832e32aa9cbe9972fc70a83c749083c89e8a876d0d0bd88a06adb3a52",
+          "torch": "ddfbfabe13ef00ef7c1f4704ab234c8c6374307cde22bad8c4f82a2228f6bdff",
+          "cuda": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "python": "58ae6fb433941c12f62693dbc475e5d07ed8e961a2ee47986acad525f9defd02",
+          "numpy": "b7a5b53832e32aa9cbe9972fc70a83c749083c89e8a876d0d0bd88a06adb3a52",
+          "torch": "ddfbfabe13ef00ef7c1f4704ab234c8c6374307cde22bad8c4f82a2228f6bdff",
+          "cuda": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        }
+      ]
+    },
+    "matched_900_logged_streams": {
+      "fields": [
+        "pairs",
+        "nt",
+        "ortho",
+        "lr"
+      ],
+      "logged_steps": 48,
+      "metrics_sha256": {
+        "B0": "910156b850dc740a090378a8300bd596f21d5ccea57d9f6711e86839c818249d",
+        "A": "54a5e85e0e883e2c792a53a58eb20cce29322fd1867ab21334aacf6629418227",
+        "B": "c333f9a76f1149f556fa352c0db590390d0a73165f1c79c6d029b89d6856966c"
+      }
+    },
+    "data_replay": {
+      "seed": 0,
+      "origin_audit": "diagnostics/B0-s0-1800-independent-audit.json",
+      "origin_sha256": "2de11e933612e7dfd7b834590bb18dcf17d2e4b7bee1178bb00df7475e4c199d",
+      "start_step": 0,
+      "start_counts": {
+        "pairs": 0,
+        "nt": 0,
+        "ortho": 0
+      },
+      "index_manifest_sha256": "d2f91e33f84822f6a35ec2a4d4a2321d52919bb43c14f6873279a337fb8ed783",
+      "end_step": 1000,
+      "rank_added_counts": [
+        {
+          "pairs": 24000,
+          "nt": 115978359,
+          "ortho": 8721
+        },
+        {
+          "pairs": 39000,
+          "nt": 141157006,
+          "ortho": 13765
+        }
+      ],
+      "counter_checkpoints": {
+        "1": {
+          "pairs": 48,
+          "nt": 235502,
+          "ortho": 22
+        },
+        "2": {
+          "pairs": 126,
+          "nt": 498593,
+          "ortho": 53
+        },
+        "3": {
+          "pairs": 174,
+          "nt": 737404,
+          "ortho": 65
+        },
+        "20": {
+          "pairs": 1260,
+          "nt": 5114970,
+          "ortho": 468
+        },
+        "40": {
+          "pairs": 2520,
+          "nt": 10249504,
+          "ortho": 890
+        },
+        "60": {
+          "pairs": 3780,
+          "nt": 15293460,
+          "ortho": 1318
+        },
+        "80": {
+          "pairs": 5040,
+          "nt": 20462961,
+          "ortho": 1772
+        },
+        "100": {
+          "pairs": 6300,
+          "nt": 25559216,
+          "ortho": 2217
+        },
+        "101": {
+          "pairs": 6348,
+          "nt": 25829526,
+          "ortho": 2231
+        },
+        "120": {
+          "pairs": 7560,
+          "nt": 30686644,
+          "ortho": 2691
+        },
+        "140": {
+          "pairs": 8820,
+          "nt": 35853882,
+          "ortho": 3158
+        },
+        "160": {
+          "pairs": 10080,
+          "nt": 40927146,
+          "ortho": 3629
+        },
+        "180": {
+          "pairs": 11340,
+          "nt": 46132800,
+          "ortho": 4072
+        },
+        "200": {
+          "pairs": 12600,
+          "nt": 51200959,
+          "ortho": 4507
+        },
+        "220": {
+          "pairs": 13860,
+          "nt": 56291259,
+          "ortho": 4960
+        },
+        "240": {
+          "pairs": 15120,
+          "nt": 61448793,
+          "ortho": 5429
+        },
+        "260": {
+          "pairs": 16380,
+          "nt": 66599176,
+          "ortho": 5893
+        },
+        "280": {
+          "pairs": 17640,
+          "nt": 71843010,
+          "ortho": 6339
+        },
+        "300": {
+          "pairs": 18900,
+          "nt": 76930763,
+          "ortho": 6828
+        },
+        "320": {
+          "pairs": 20160,
+          "nt": 82008998,
+          "ortho": 7267
+        },
+        "340": {
+          "pairs": 21420,
+          "nt": 87053948,
+          "ortho": 7683
+        },
+        "360": {
+          "pairs": 22680,
+          "nt": 92210673,
+          "ortho": 8143
+        },
+        "380": {
+          "pairs": 23940,
+          "nt": 97288979,
+          "ortho": 8592
+        },
+        "400": {
+          "pairs": 25200,
+          "nt": 102425832,
+          "ortho": 9036
+        },
+        "420": {
+          "pairs": 26460,
+          "nt": 107504287,
+          "ortho": 9513
+        },
+        "440": {
+          "pairs": 27720,
+          "nt": 112524748,
+          "ortho": 9979
+        },
+        "460": {
+          "pairs": 28980,
+          "nt": 117576190,
+          "ortho": 10436
+        },
+        "480": {
+          "pairs": 30240,
+          "nt": 122725130,
+          "ortho": 10910
+        },
+        "500": {
+          "pairs": 31500,
+          "nt": 128008666,
+          "ortho": 11342
+        },
+        "520": {
+          "pairs": 32760,
+          "nt": 133115255,
+          "ortho": 11787
+        },
+        "540": {
+          "pairs": 34020,
+          "nt": 138251309,
+          "ortho": 12242
+        },
+        "560": {
+          "pairs": 35280,
+          "nt": 143388720,
+          "ortho": 12689
+        },
+        "580": {
+          "pairs": 36540,
+          "nt": 148572226,
+          "ortho": 13135
+        },
+        "600": {
+          "pairs": 37800,
+          "nt": 153655383,
+          "ortho": 13569
+        },
+        "620": {
+          "pairs": 39060,
+          "nt": 158840863,
+          "ortho": 14001
+        },
+        "640": {
+          "pairs": 40320,
+          "nt": 164097898,
+          "ortho": 14439
+        },
+        "660": {
+          "pairs": 41580,
+          "nt": 169194331,
+          "ortho": 14881
+        },
+        "680": {
+          "pairs": 42840,
+          "nt": 174323589,
+          "ortho": 15326
+        },
+        "700": {
+          "pairs": 44100,
+          "nt": 179508857,
+          "ortho": 15786
+        },
+        "720": {
+          "pairs": 45360,
+          "nt": 184626120,
+          "ortho": 16241
+        },
+        "740": {
+          "pairs": 46620,
+          "nt": 189814774,
+          "ortho": 16691
+        },
+        "760": {
+          "pairs": 47880,
+          "nt": 195058567,
+          "ortho": 17153
+        },
+        "780": {
+          "pairs": 49140,
+          "nt": 200217925,
+          "ortho": 17605
+        },
+        "800": {
+          "pairs": 50400,
+          "nt": 205335764,
+          "ortho": 18075
+        },
+        "820": {
+          "pairs": 51660,
+          "nt": 210539394,
+          "ortho": 18512
+        },
+        "840": {
+          "pairs": 52920,
+          "nt": 215603161,
+          "ortho": 18962
+        },
+        "860": {
+          "pairs": 54180,
+          "nt": 220757034,
+          "ortho": 19402
+        },
+        "880": {
+          "pairs": 55440,
+          "nt": 225981134,
+          "ortho": 19844
+        },
+        "900": {
+          "pairs": 56700,
+          "nt": 231141978,
+          "ortho": 20293
+        },
+        "920": {
+          "pairs": 57960,
+          "nt": 236407035,
+          "ortho": 20724
+        },
+        "940": {
+          "pairs": 59220,
+          "nt": 241695172,
+          "ortho": 21146
+        },
+        "960": {
+          "pairs": 60480,
+          "nt": 246765108,
+          "ortho": 21625
+        },
+        "980": {
+          "pairs": 61740,
+          "nt": 251997125,
+          "ortho": 22064
+        },
+        "1000": {
+          "pairs": 63000,
+          "nt": 257135365,
+          "ortho": 22486
+        }
+      },
+      "cpu_features_lengths_types_sha256": "6c34882d61df0a75bbb8b2accebba2cc53c7071d53a0a151ccdb9ae6b5443a60",
+      "reconstruction": "CPU recreation of ordered V1 batches using the pinned stream with separate train seeds. SHA-256 over ordered binary digests of feature, length and pair type tensors including shape and dtype. Recreated 10 cursors per rank with fresh streams. Live trainer records cumulative counts, not full batch digests.",
+      "replayed_batches": 2000
+    },
+    "real_900": {
+      "checkpoint_sha256": "c4bac1cd666679b8c105cc3a1fe07fc10d82911180325a759b411a8f7b7daecf",
+      "progress": {
+        "step": 900,
+        "elapsed_seconds": 1615.6912173111923,
+        "train_seconds": 1607.5942078842781,
+        "startup_seconds": 3.4757136220578104,
+        "checkpoint_seconds": 4.388340074336156,
+        "data_seconds": 6.660348306177184,
+        "pairs": 56700,
+        "nt": 231141978,
+        "ortho": 20293
+      },
+      "state_hashes": {
+        "encoder": "e8c5345256917fe0673b7b8b14ce275524a472a00c3d117ca4f0ba497f50c40a",
+        "head_parameters": "1be682ea8302855d16df8e2722833c6193ed51b29fccb33fdbe3e6af817a5921",
+        "head_state": "94cf58433413eed9ab5777f60b768e731c8fce102774282d5d97d3ec711d1e01"
+      },
+      "encoder_delta_from_initial": {
+        "changed_elements": 10179069,
+        "parameters": 10179072,
+        "delta_l2": 22.379835861435936,
+        "relative_delta_l2": 0.029422364706132968
+      },
+      "head_delta_from_initial": {
+        "changed_elements": 592896,
+        "parameters": 592896,
+        "delta_l2": 6.791266301514789,
+        "relative_delta_l2": 0.18092837601255435
+      },
+      "step": 900,
+      "encoder_sha256": "e8c5345256917fe0673b7b8b14ce275524a472a00c3d117ca4f0ba497f50c40a",
+      "post_step_learning_rates": [
+        0.0005050000000000009,
+        0.0005050000000000009
+      ],
+      "BN_counters": [
+        1800,
+        1800
+      ],
+      "full_state_tensors": 85,
+      "AdamW_steps_all_equal": 900,
+      "AdamW_entries": 79,
+      "finite": true,
+      "rank_rng_sha256": [
+        {
+          "python": "58ae6fb433941c12f62693dbc475e5d07ed8e961a2ee47986acad525f9defd02",
+          "numpy": "b7a5b53832e32aa9cbe9972fc70a83c749083c89e8a876d0d0bd88a06adb3a52",
+          "torch": "ddfbfabe13ef00ef7c1f4704ab234c8c6374307cde22bad8c4f82a2228f6bdff",
+          "cuda": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "python": "58ae6fb433941c12f62693dbc475e5d07ed8e961a2ee47986acad525f9defd02",
+          "numpy": "b7a5b53832e32aa9cbe9972fc70a83c749083c89e8a876d0d0bd88a06adb3a52",
+          "torch": "ddfbfabe13ef00ef7c1f4704ab234c8c6374307cde22bad8c4f82a2228f6bdff",
+          "cuda": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        }
+      ]
+    },
+    "real_training_end": {
+      "checkpoint_sha256": "8a500d32aa28e02df3a551230b323d52af60cb2dc4c2756e6c1f80e3fb643434",
+      "progress": {
+        "step": 1000,
+        "elapsed_seconds": 1797.481096969219,
+        "train_seconds": 1784.2143096553627,
+        "startup_seconds": 3.4757136220578104,
+        "checkpoint_seconds": 5.26173961837776,
+        "data_seconds": 6.675453558797017,
+        "pairs": 63000,
+        "nt": 257135365,
+        "ortho": 22486
+      },
+      "state_hashes": {
+        "encoder": "c990d64f95b8746f76913539bc91d3eddb07b430c2c921bee200071a8777e390",
+        "head_parameters": "078b62fdd48e10dfe77de7d02943d2533090add9ebb93286a1c71c32b7563aad",
+        "head_state": "36eb9f10194c175b909c2606919d5fba1fb26a2464f83545e9f4193d7d803394"
+      },
+      "encoder_delta_from_initial": {
+        "changed_elements": 10179071,
+        "parameters": 10179072,
+        "delta_l2": 24.520300199451277,
+        "relative_delta_l2": 0.032236394388186144
+      },
+      "head_delta_from_initial": {
+        "changed_elements": 592896,
+        "parameters": 592896,
+        "delta_l2": 7.537363606132574,
+        "relative_delta_l2": 0.20080540154485166
+      },
+      "step": 1000,
+      "encoder_sha256": "c990d64f95b8746f76913539bc91d3eddb07b430c2c921bee200071a8777e390",
+      "post_step_learning_rates": [
+        0.0005500000000000012,
+        0.0005500000000000012
+      ],
+      "BN_counters": [
+        2000,
+        2000
+      ],
+      "full_state_tensors": 85,
+      "AdamW_steps_all_equal": 1000,
+      "AdamW_entries": 79,
+      "finite": true,
+      "rank_rng_sha256": [
+        {
+          "python": "58ae6fb433941c12f62693dbc475e5d07ed8e961a2ee47986acad525f9defd02",
+          "numpy": "b7a5b53832e32aa9cbe9972fc70a83c749083c89e8a876d0d0bd88a06adb3a52",
+          "torch": "ddfbfabe13ef00ef7c1f4704ab234c8c6374307cde22bad8c4f82a2228f6bdff",
+          "cuda": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "python": "58ae6fb433941c12f62693dbc475e5d07ed8e961a2ee47986acad525f9defd02",
+          "numpy": "b7a5b53832e32aa9cbe9972fc70a83c749083c89e8a876d0d0bd88a06adb3a52",
+          "torch": "ddfbfabe13ef00ef7c1f4704ab234c8c6374307cde22bad8c4f82a2228f6bdff",
+          "cuda": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        }
+      ]
+    },
+    "shared_checkpoint_fields_B0": [
+      "optimizer parameter groups",
+      "scheduler",
+      "pairs",
+      "nt",
+      "ortho"
+    ],
+    "verified_training_log_points_to_900": 48,
+    "common_log_points_to_900": 48,
+    "training_log_scope": "Global counts and LR from original logs, plus independent PairStream replay of ordered V1 features, lengths and pair types on CPU. No live payload digests are asserted.",
+    "final": {
+      "panel_checkpoint": "runs/joint-lse-stop-scratch-s0-v1/step-00900.ckpt",
+      "panel_checkpoint_sha256": "c4bac1cd666679b8c105cc3a1fe07fc10d82911180325a759b411a8f7b7daecf",
+      "progress_at_panel_checkpoint": {
+        "step": 900,
+        "elapsed_seconds": 1615.6912173111923,
+        "train_seconds": 1607.5942078842781,
+        "startup_seconds": 3.4757136220578104,
+        "checkpoint_seconds": 4.388340074336156,
+        "data_seconds": 6.660348306177184,
+        "pairs": 56700,
+        "nt": 231141978,
+        "ortho": 20293
+      },
+      "cumulative_checkpoint_elapsed_seconds": 1615.6912173111923,
+      "cumulative_checkpoint_train_seconds": 1607.5942078842781,
+      "encoder_sha256": "e8c5345256917fe0673b7b8b14ce275524a472a00c3d117ca4f0ba497f50c40a",
+      "panel_input_sha256": "61975551b052214cdb7a38b8a1f3e81ff71e9b3b40499de70f26a3ffc8a5a69e",
+      "metrics_sha256": "b5d8673f2a37bdf986c097f4097975d58273318c2e7b870a6c5b589ef2782022",
+      "summary_sha256": "d5bc4bd990737496afe05da7f20e3d304646061668f30f458f5cc8e43ea1d8b2",
+      "stop_reason": "time_budget",
+      "steps_at_stop": 1000,
+      "stop_wall_seconds": 1797.9434709090274,
+      "steps_excluded_from_primary_score": 100,
+      "per_rank_final_encoder_sha256": [
+        "c990d64f95b8746f76913539bc91d3eddb07b430c2c921bee200071a8777e390",
+        "c990d64f95b8746f76913539bc91d3eddb07b430c2c921bee200071a8777e390"
+      ],
+      "per_rank_readout_scope": "Per-rank encoder digests at training end. Scored 900 and projection state come from rank-0 saves. The standard training entry does not serialize rank-wise BN buffers or intermediate model digests."
+    }
+  },
+  "validation": {
+    "panel_sha256": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
+    "probe_source_sha256": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
+    "published_reference_sha256": "dbc008522491ae4d4c7368a597ba9c154b08e0cfdc7266149a9be737e2bd56ee",
+    "homology_map_archive_sha256": "7f88f7ccea03ca144237caa00e0514da6ebc5ea1a7349373b894d8d6d745e521",
+    "cut": "validation",
+    "probe": "fast_fixed_c_ridgecv",
+    "training_seed": 0,
+    "normalization": "Canonical non-held-out public validation mean-view reference. Standardized AUPRC and Fisher-transformed Pearson r against individual target and split population means and SDs. Equal weighting over targets, datasets, sources, and the three exploration split seeds.",
+    "raw_evidence": "Recomputed split identities and historical validation normalization from the registered data, homology archive and public validation table. Verified 144 raw probe receipts per scored model, paired row coverage, feature metadata and available matrix SHA values. No probe refitting.",
+    "reference_audits": {},
+    "unique_units_per_observation": 144,
+    "reference_model_count_histogram": {
+      "76": 144
+    },
+    "validation_z": 0.656966682738248,
+    "observations": {
+      "B0-s0-900": {
+        "score_path": "runs/baseline-scratch-s0-v1/panel/scores-exploration.json",
+        "score_sha256": "dc7f3b60bd043a550a6239f7a022b1a047ff87702f3d87ee98d794261a8f691f",
+        "panel_input_sha256": "6002c6438ada1d7d7efae39f29a71f8fa8622ff383d123140137c3adc5454d22",
+        "model_step": 900,
+        "checkpoint_sha256": "6a92f116839cd42ff43d4264b1863be7777e2bd95727120de67849a90d9a988b",
+        "encoder_sha256": "629f915bf5cd7038bf0d754e8cee376a49c536e6bd415d683b3a131661cde6ac",
+        "features": {
+          "eclip-binding-hepg2": "bd1dc8e1dba75464e9788820537722b997581f440acbc2910f859afbeba30539",
+          "mirna-target": "10072e7ecedaf1bb137e50a3e4179b6a58e5d20914830d8b6a568f763ee7ec3d",
+          "vep-traitgym-mendelian": "f10e56724c9d4abf70a607ef186606798212ef8295dc66ea5a7816705e2a50ca",
+          "utr-variants-bohn-utr5": "74e15d4ee1e5c868130fa573202d04b97af1ecd345eeeace3f0b193280009e0e",
+          "rna-lifecycle-ietswaart": "5665c68c443793927a4168b5cbdcf9e0b044447f6c74b01e971e6c0a7e624c96",
+          "rna-loc-fazal": "806bff55d2c815477465f6ddf2ce7b623ca7a8aeefd8a75d48375a0c0912f2d6",
+          "rnahl-human": "a6c272eb0d2c830fb9c463c3b16168d74e4db7ed70da020791ef1b61438c5ac1",
+          "rnahl-mouse": "69bd71b4f08ebb483df103171f52fe3a1ef0ef9cf3ab4368413f139ae550e2f9",
+          "translation-efficiency-human": "6f524fb610deb9ef7710ab7810913ca34ccd5a0d483a0e811d60d777f136851f",
+          "mrl-sugimoto": "14cd3a92b6ce24214c5b7c5283bfb4b3dd801d4ef6e81f793119d907a0e680d5"
+        },
+        "feature_matrices_rehashed": 10,
+        "probe_receipts_manifest_sha256": "6b112fdf84759d91dc9bf0cf60d9061979f366b5c5f7e642f33391d750e45d02",
+        "counts": {
+          "AUPRC": 132,
+          "Pearson_r": 12
+        },
+        "iteration_limit_count": 0,
+        "validation_z": 0.6372482138832818,
+        "by_source": {
+          "eclip": 0.8900882669513425,
+          "mirna-target": 1.2715502983506346,
+          "mrl-sugimoto": 0.8750104041071424,
+          "rna-lifecycle-ietswaart": 1.0563273401751825,
+          "rna-loc-fazal": 0.38862208968268347,
+          "rnahl": 1.2083765446569876,
+          "te": 1.0072392790612767,
+          "utr-vep": -0.08887926203909906,
+          "traitgym-vep": -0.8731010359966146
+        },
+        "by_split": {
+          "413": 0.5453774144626659,
+          "2541": 0.6339799692547214,
+          "2547": 0.7323872579324581
+        },
+        "by_dataset": {
+          "eclip-binding-hepg2": 0.8900882669513425,
+          "mirna-target": 1.2715502983506346,
+          "mrl-sugimoto": 0.8750104041071424,
+          "rna-lifecycle-ietswaart": 1.0563273401751825,
+          "rna-loc-fazal": 0.38862208968268347,
+          "rnahl-human": 1.3713705096761923,
+          "rnahl-mouse": 1.0453825796377834,
+          "translation-efficiency-human": 1.0072392790612767,
+          "utr-variants-bohn-utr5": -0.08887926203909906,
+          "vep-traitgym-mendelian": -0.8731010359966146
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.3700054511029949,
+          "mirna-target": 0.22866886083237933,
+          "mrl-sugimoto": 0.35437114818016485,
+          "rna-lifecycle-ietswaart": 0.6025562229253958,
+          "rna-loc-fazal": 0.6080681079672506,
+          "rnahl-human": 0.6382154238315422,
+          "rnahl-mouse": 0.5903111767954546,
+          "translation-efficiency-human": 0.7162026587075959,
+          "utr-variants-bohn-utr5": 0.8124863940773032,
+          "vep-traitgym-mendelian": 0.13712331388244556
+        }
+      },
+      "A-s0-900": {
+        "score_path": "runs/gather-scratch-s0-v1/panel/scores-exploration.json",
+        "score_sha256": "8272a931852e2135dc6eb486cea80c065bd8f8fc521b98039c2580d0e6c5e334",
+        "panel_input_sha256": "0dfa6ded54d4198ed71d0a2235478d0675425cd2328bf99c9810229674038265",
+        "model_step": 900,
+        "checkpoint_sha256": "348d950290a082e459a63f0f6562876f0edbb8323f30f603d8686c911e557c8e",
+        "encoder_sha256": "c455acef27b3af55185b57205e5a274e576c8e364371974c5aadf39d9dfb46da",
+        "features": {
+          "eclip-binding-hepg2": "c1c3c5be1696dee441f3dc17977e359ed32cf7b4f4f3e41070afcd5848125ff7",
+          "mirna-target": "f8c6e55ca3308484d5ad15fd09bcf34f1130a954777e2ad62eb0b324127cf719",
+          "vep-traitgym-mendelian": "c0f0c49b2897b52563d7fe9b26ce0f26f443276b4c7478689cf2ae9023789052",
+          "utr-variants-bohn-utr5": "8ec6eec60c84c859c10e1497b2fdfd4111db2727f72ffdebf9040cad34f4ed1a",
+          "rna-lifecycle-ietswaart": "0bda0a39d3b359901630bc3054f1bb3f4d0053db596439397eeb9bbe3e9ce14e",
+          "rna-loc-fazal": "e4caff346c9f6cb04a14745817790ff90dc9ef873bc2fc7f27517529925cc891",
+          "rnahl-human": "819815eaf22d5a43b6cb6b28dd52f45f995017ceb86f82a0997182e7a07b3b7a",
+          "rnahl-mouse": "0fc224d0088d043d51eab69ea99e1ac9cffbb043c8bc779abb76f539371d7e7c",
+          "translation-efficiency-human": "717e106b2222b8f8ce0312766b86669414a9fde86436950590ad32b792ababf6",
+          "mrl-sugimoto": "c3aede99eb7d4ef301db2945776717b087306c43343d6e6d07a03c407d78b29c"
+        },
+        "feature_matrices_rehashed": 10,
+        "probe_receipts_manifest_sha256": "6aa41e95e224f6c20fcbeabb0e4d4235433fe31842451b64be06c8609f7a54e9",
+        "counts": {
+          "AUPRC": 132,
+          "Pearson_r": 12
+        },
+        "iteration_limit_count": 0,
+        "validation_z": 0.5495469424588668,
+        "by_source": {
+          "eclip": 0.8786936833334562,
+          "mirna-target": 1.3751076285025856,
+          "mrl-sugimoto": 0.6742595164836259,
+          "rna-lifecycle-ietswaart": 1.1238924452351364,
+          "rna-loc-fazal": 0.22415917021919438,
+          "rnahl": 1.19801868284281,
+          "te": 1.057651264436087,
+          "utr-vep": -0.906149218515147,
+          "traitgym-vep": -0.6797106904079472
+        },
+        "by_split": {
+          "413": 0.48937766622437834,
+          "2541": 0.530356640214737,
+          "2547": 0.6289065209374851
+        },
+        "by_dataset": {
+          "eclip-binding-hepg2": 0.8786936833334562,
+          "mirna-target": 1.3751076285025856,
+          "mrl-sugimoto": 0.6742595164836259,
+          "rna-lifecycle-ietswaart": 1.1238924452351364,
+          "rna-loc-fazal": 0.22415917021919438,
+          "rnahl-human": 1.3307873688199994,
+          "rnahl-mouse": 1.0652499968656206,
+          "translation-efficiency-human": 1.057651264436087,
+          "utr-variants-bohn-utr5": -0.906149218515147,
+          "vep-traitgym-mendelian": -0.6797106904079472
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.370407529742316,
+          "mirna-target": 0.2314163357504952,
+          "mrl-sugimoto": 0.34124270411937,
+          "rna-lifecycle-ietswaart": 0.6054102573242267,
+          "rna-loc-fazal": 0.5986635458660492,
+          "rnahl-human": 0.6352079071149133,
+          "rnahl-mouse": 0.5917416168870345,
+          "translation-efficiency-human": 0.7188502155840228,
+          "utr-variants-bohn-utr5": 0.7475979491888584,
+          "vep-traitgym-mendelian": 0.16148148591724862
+        }
+      },
+      "B-s0-900": {
+        "score_path": "runs/joint-lse-scratch-s0-v1/panel/scores-exploration.json",
+        "score_sha256": "061a5d69833fa08958358190840cb0c00b21c6d82cacae783fa37061c5dd5c7a",
+        "panel_input_sha256": "79a4df7833ef04f9e51b56edbbed931c3dc35c176e190ef9cc4aeb30f1ab2a5b",
+        "model_step": 900,
+        "checkpoint_sha256": "79fdeb65342a6876f326771b6b99e450d3f3a22ae710095ea646834e6236df87",
+        "encoder_sha256": "312875de5754ce4fb9adbcbdfdea549b733a686690ae00c0e3bcc52c14dca75f",
+        "features": {
+          "eclip-binding-hepg2": "8783848e73a9599c918728451cec5ceadb82189d0d4c031301239eb96c9c2017",
+          "mirna-target": "a93690e7f3fb4eae3e8839481a5dff38227350a9f9fcd34c9b197066cc4ffdf5",
+          "vep-traitgym-mendelian": "57ed42f5ad365ad1c8ae7f03fa36033b963944baf775279b6ef918cd858b4a63",
+          "utr-variants-bohn-utr5": "1fe9b5c689486ae97e4eef9d99b0fa883bf7557a81b36906c507f4e591fd349f",
+          "rna-lifecycle-ietswaart": "748a65c374fb18071439ce4a16e8c118d465c94e34a4287df5c10548663b04cd",
+          "rna-loc-fazal": "6e0b25e01d604ef2786bbe511892103a5dc2233a905e9c3b5071009f3093cd79",
+          "rnahl-human": "59b30152bbd955b4e12438f938fb1c8db0e5cd1dd22740283fcfeff2767f053c",
+          "rnahl-mouse": "7626e2db74545eaf58ff241c6ed4e6d870ec1bd8ca02e298f76cb0d734843f8d",
+          "translation-efficiency-human": "048b800bab43468ad3b5f87e4f2a064f88f262d79019a66a47167eaf42aaac64",
+          "mrl-sugimoto": "55cc484a8fb2219d760379dcc404a940f6eaf1eb2849591fb0132365f315694f"
+        },
+        "feature_matrices_rehashed": 10,
+        "probe_receipts_manifest_sha256": "430cf6c4f1a0e98e51ca246d1aa68d872d63e50fad3c7b58d94e05aded7bb40c",
+        "counts": {
+          "AUPRC": 132,
+          "Pearson_r": 12
+        },
+        "iteration_limit_count": 0,
+        "validation_z": 0.672278496466102,
+        "by_source": {
+          "eclip": 0.8404566700416808,
+          "mirna-target": 1.2604415965514295,
+          "mrl-sugimoto": 0.9700665206259164,
+          "rna-lifecycle-ietswaart": 1.1734228383577636,
+          "rna-loc-fazal": 0.40320442589011424,
+          "rnahl": 1.138958383677722,
+          "te": 1.1893153222477693,
+          "utr-vep": -0.1208448556693922,
+          "traitgym-vep": -0.8045144335280847
+        },
+        "by_split": {
+          "413": 0.5683620789781662,
+          "2541": 0.756424423359709,
+          "2547": 0.692048987060431
+        },
+        "by_dataset": {
+          "eclip-binding-hepg2": 0.8404566700416808,
+          "mirna-target": 1.2604415965514295,
+          "mrl-sugimoto": 0.9700665206259164,
+          "rna-lifecycle-ietswaart": 1.1734228383577636,
+          "rna-loc-fazal": 0.40320442589011424,
+          "rnahl-human": 1.2721342892041803,
+          "rnahl-mouse": 1.0057824781512636,
+          "translation-efficiency-human": 1.1893153222477693,
+          "utr-variants-bohn-utr5": -0.1208448556693922,
+          "vep-traitgym-mendelian": -0.8045144335280847
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.36857351375316144,
+          "mirna-target": 0.2294686448847844,
+          "mrl-sugimoto": 0.3610346501505041,
+          "rna-lifecycle-ietswaart": 0.60745491184514,
+          "rna-loc-fazal": 0.6088930155636528,
+          "rnahl-human": 0.6308961015699626,
+          "rnahl-mouse": 0.587703071810907,
+          "translation-efficiency-human": 0.725647354922517,
+          "utr-variants-bohn-utr5": 0.8132067679794952,
+          "vep-traitgym-mendelian": 0.14704831130319637
+        }
+      },
+      "F-s0-900": {
+        "score_path": "runs/joint-lse-stop-scratch-s0-v1/panel/scores-exploration.json",
+        "score_sha256": "b5cb1247996c2dbb775d156738c94b53ef065e67e4a4e4b00ae0e251b46e29c7",
+        "panel_input_sha256": "61975551b052214cdb7a38b8a1f3e81ff71e9b3b40499de70f26a3ffc8a5a69e",
+        "model_step": 900,
+        "checkpoint_sha256": "c4bac1cd666679b8c105cc3a1fe07fc10d82911180325a759b411a8f7b7daecf",
+        "encoder_sha256": "e8c5345256917fe0673b7b8b14ce275524a472a00c3d117ca4f0ba497f50c40a",
+        "features": {
+          "eclip-binding-hepg2": "50c8ae3ceb663c032a6615be435f7e1a1cee2c0471c1f16a2b6134f13dbc62e6",
+          "mirna-target": "907c3a82335b42ea5f950585d9f8c9fc661c4b04c6638cd8c01804e33dbc3e38",
+          "vep-traitgym-mendelian": "4238c7ddf87c43dc4344b8fc590ef28a06291976c031249bea126567f9ff1772",
+          "utr-variants-bohn-utr5": "e025df19130ccad31a4e5a0a70c9f94fa747b27e2ee3e28895fe358476363e89",
+          "rna-lifecycle-ietswaart": "68b84ecf2f3bf20e4f0a3c9b30f001444df822d4d220244d20eaf678b4b81283",
+          "rna-loc-fazal": "5ef14635229724dc65a8d7c00cab87a6cf5d77389ddc89003084fa2fc94809c3",
+          "rnahl-human": "1b01bcf8dbba3f5c4b69fe4c13144dffab0cd503753dc39a2042ab338fbc4560",
+          "rnahl-mouse": "6ca3d7c8fc122dd32adf6d82d1a76c4dae8363de7ee5979d37668a06d34e06fb",
+          "translation-efficiency-human": "4ce8a7ee6f64f39e8b2bc41a310a5b5a3ad8a06e399381a15fc0d1d02044711e",
+          "mrl-sugimoto": "307fa95106505a96cfc139ccf87eadf699cabfb53646ce04c95237270faf19ef"
+        },
+        "feature_matrices_rehashed": 10,
+        "probe_receipts_manifest_sha256": "2255d5e91eaa46f502b513a631e6d7de6d5de40c2741364f81f06df4b2ce360a",
+        "counts": {
+          "AUPRC": 132,
+          "Pearson_r": 12
+        },
+        "iteration_limit_count": 0,
+        "validation_z": 0.656966682738248,
+        "by_source": {
+          "eclip": 1.003015326024256,
+          "mirna-target": 1.2874543755836305,
+          "mrl-sugimoto": 0.5977486967644059,
+          "rna-lifecycle-ietswaart": 1.2152044952938892,
+          "rna-loc-fazal": 0.5484039693898027,
+          "rnahl": 1.3267265451351515,
+          "te": 1.2387762973689254,
+          "utr-vep": -0.3235534288440132,
+          "traitgym-vep": -0.9810761320718164
+        },
+        "by_split": {
+          "413": 0.6883547283229117,
+          "2541": 0.6986299641587711,
+          "2547": 0.5839153557330613
+        },
+        "by_dataset": {
+          "eclip-binding-hepg2": 1.003015326024256,
+          "mirna-target": 1.2874543755836305,
+          "mrl-sugimoto": 0.5977486967644059,
+          "rna-lifecycle-ietswaart": 1.2152044952938892,
+          "rna-loc-fazal": 0.5484039693898027,
+          "rnahl-human": 1.4687835912697365,
+          "rnahl-mouse": 1.1846694990005668,
+          "translation-efficiency-human": 1.2387762973689254,
+          "utr-variants-bohn-utr5": -0.3235534288440132,
+          "vep-traitgym-mendelian": -0.9810761320718164
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": 0.3744514103205381,
+          "mirna-target": 0.2300437720878435,
+          "mrl-sugimoto": 0.33631676231068924,
+          "rna-lifecycle-ietswaart": 0.6093772750325325,
+          "rna-loc-fazal": 0.6170829465316469,
+          "rnahl-human": 0.6454242178673499,
+          "rnahl-mouse": 0.6000858799874537,
+          "translation-efficiency-human": 0.7281235443767139,
+          "utr-variants-bohn-utr5": 0.8073168414077504,
+          "vep-traitgym-mendelian": 0.12905601814089804
+        }
+      }
+    },
+    "clocks_and_counts": {
+      "B0-s0-900": {
+        "wall_seconds": 1600.3108785678633,
+        "loop_seconds": 1593.0148557682987,
+        "pairs": 56700,
+        "nt": 231141978,
+        "ortho": 20293
+      },
+      "A-s0-900": {
+        "wall_seconds": 1608.3661254299805,
+        "loop_seconds": 1600.463329445105,
+        "pairs": 56700,
+        "nt": 231141978,
+        "ortho": 20293
+      },
+      "B-s0-900": {
+        "wall_seconds": 1603.255649798084,
+        "loop_seconds": 1593.4864487170707,
+        "pairs": 56700,
+        "nt": 231141978,
+        "ortho": 20293
+      },
+      "F-s0-900": {
+        "wall_seconds": 1615.6912173111923,
+        "loop_seconds": 1607.5942078842781,
+        "pairs": 56700,
+        "nt": 231141978,
+        "ortho": 20293
+      }
+    },
+    "matched_differences_900": {
+      "F-B0": {
+        "0": {
+          "validation_z_delta": 0.019718468854966198,
+          "by_split": {
+            "413": 0.1429773138602458,
+            "2541": 0.06464999490404966,
+            "2547": -0.14847190219939677
+          },
+          "by_source": {
+            "eclip": 0.11292705907291356,
+            "mirna-target": 0.015904077232995917,
+            "mrl-sugimoto": -0.2772617073427365,
+            "rna-lifecycle-ietswaart": 0.1588771551187067,
+            "rna-loc-fazal": 0.15978187970711927,
+            "rnahl": 0.11835000047816391,
+            "te": 0.2315370183076486,
+            "utr-vep": -0.23467416680491415,
+            "traitgym-vep": -0.10797509607520184
+          },
+          "by_dataset": {
+            "eclip-binding-hepg2": 0.11292705907291356,
+            "mirna-target": 0.015904077232995917,
+            "mrl-sugimoto": -0.2772617073427365,
+            "rna-lifecycle-ietswaart": 0.1588771551187067,
+            "rna-loc-fazal": 0.15978187970711927,
+            "rnahl-human": 0.09741308159354412,
+            "rnahl-mouse": 0.13928691936278348,
+            "translation-efficiency-human": 0.2315370183076486,
+            "utr-variants-bohn-utr5": -0.23467416680491415,
+            "vep-traitgym-mendelian": -0.10797509607520184
+          },
+          "raw_metric_by_dataset": {
+            "eclip-binding-hepg2": 0.004445959217543205,
+            "mirna-target": 0.0013749112554641563,
+            "mrl-sugimoto": -0.01805438586947561,
+            "rna-lifecycle-ietswaart": 0.0068210521071366825,
+            "rna-loc-fazal": 0.009014838564396221,
+            "rnahl-human": 0.007208794035807764,
+            "rnahl-mouse": 0.009774703191999023,
+            "translation-efficiency-human": 0.011920885669117975,
+            "utr-variants-bohn-utr5": -0.005169552669552768,
+            "vep-traitgym-mendelian": -0.00806729574154752
+          },
+          "positive_validation_seed_count": 2,
+          "positive_source_count": 6,
+          "positive_dataset_count": 7
+        }
+      },
+      "B-A": {
+        "0": {
+          "validation_z_delta": 0.12273155400723523,
+          "by_split": {
+            "413": 0.07898441275378781,
+            "2541": 0.226067783144972,
+            "2547": 0.06314246612294594
+          },
+          "by_source": {
+            "eclip": -0.038237013291775424,
+            "mirna-target": -0.1146660319511561,
+            "mrl-sugimoto": 0.29580700414229044,
+            "rna-lifecycle-ietswaart": 0.04953039312262719,
+            "rna-loc-fazal": 0.17904525567091986,
+            "rnahl": -0.05906029916508815,
+            "te": 0.13166405781168233,
+            "utr-vep": 0.7853043628457548,
+            "traitgym-vep": -0.12480374312013753
+          },
+          "by_dataset": {
+            "eclip-binding-hepg2": -0.038237013291775424,
+            "mirna-target": -0.1146660319511561,
+            "mrl-sugimoto": 0.29580700414229044,
+            "rna-lifecycle-ietswaart": 0.04953039312262719,
+            "rna-loc-fazal": 0.17904525567091986,
+            "rnahl-human": -0.058653079615819115,
+            "rnahl-mouse": -0.05946751871435696,
+            "translation-efficiency-human": 0.13166405781168233,
+            "utr-variants-bohn-utr5": 0.7853043628457548,
+            "vep-traitgym-mendelian": -0.12480374312013753
+          },
+          "raw_metric_by_dataset": {
+            "eclip-binding-hepg2": -0.0018340159891545582,
+            "mirna-target": -0.0019476908657107828,
+            "mrl-sugimoto": 0.0197919460311341,
+            "rna-lifecycle-ietswaart": 0.0020446545209132916,
+            "rna-loc-fazal": 0.010229469697603633,
+            "rnahl-human": -0.0043118055449506976,
+            "rnahl-mouse": -0.004038545076127553,
+            "translation-efficiency-human": 0.006797139338494129,
+            "utr-variants-bohn-utr5": 0.06560881879063685,
+            "vep-traitgym-mendelian": -0.014433174614052247
+          },
+          "positive_validation_seed_count": 3,
+          "positive_source_count": 5,
+          "positive_dataset_count": 5
+        }
+      },
+      "A-B0": {
+        "0": {
+          "validation_z_delta": -0.08770127142441497,
+          "by_split": {
+            "413": -0.05599974823828752,
+            "2541": -0.10362332903998439,
+            "2547": -0.10348073699497295
+          },
+          "by_source": {
+            "eclip": -0.011394583617886256,
+            "mirna-target": 0.10355733015195101,
+            "mrl-sugimoto": -0.20075088762351645,
+            "rna-lifecycle-ietswaart": 0.06756510505995394,
+            "rna-loc-fazal": -0.1644629194634891,
+            "rnahl": -0.010357861814177527,
+            "te": 0.050411985374810175,
+            "utr-vep": -0.8172699564760479,
+            "traitgym-vep": 0.1933903455886674
+          },
+          "by_dataset": {
+            "eclip-binding-hepg2": -0.011394583617886256,
+            "mirna-target": 0.10355733015195101,
+            "mrl-sugimoto": -0.20075088762351645,
+            "rna-lifecycle-ietswaart": 0.06756510505995394,
+            "rna-loc-fazal": -0.1644629194634891,
+            "rnahl-human": -0.04058314085619297,
+            "rnahl-mouse": 0.019867417227837247,
+            "translation-efficiency-human": 0.050411985374810175,
+            "utr-variants-bohn-utr5": -0.8172699564760479,
+            "vep-traitgym-mendelian": 0.1933903455886674
+          },
+          "raw_metric_by_dataset": {
+            "eclip-binding-hepg2": 0.000402078639321124,
+            "mirna-target": 0.002747474918115861,
+            "mrl-sugimoto": -0.01312844406079483,
+            "rna-lifecycle-ietswaart": 0.002854034398830918,
+            "rna-loc-fazal": -0.009404562101201441,
+            "rnahl-human": -0.0030075167166289107,
+            "rnahl-mouse": 0.0014304400915798876,
+            "translation-efficiency-human": 0.0026475568764269264,
+            "utr-variants-bohn-utr5": -0.06488844488844481,
+            "vep-traitgym-mendelian": 0.02435817203480306
+          },
+          "positive_validation_seed_count": 0,
+          "positive_source_count": 4,
+          "positive_dataset_count": 5
+        }
+      },
+      "B-F": {
+        "0": {
+          "validation_z_delta": 0.015311813727854062,
+          "by_split": {
+            "413": -0.11999264934474552,
+            "2541": 0.05779445920093795,
+            "2547": 0.10813363132736975
+          },
+          "by_source": {
+            "eclip": -0.16255865598257524,
+            "mirna-target": -0.027012779032201006,
+            "mrl-sugimoto": 0.37231782386151047,
+            "rna-lifecycle-ietswaart": -0.041781656936125566,
+            "rna-loc-fazal": -0.1451995434996885,
+            "rnahl": -0.18776816145742958,
+            "te": -0.0494609751211561,
+            "utr-vep": 0.20270857317462104,
+            "traitgym-vep": 0.17656169854373172
+          },
+          "by_dataset": {
+            "eclip-binding-hepg2": -0.16255865598257524,
+            "mirna-target": -0.027012779032201006,
+            "mrl-sugimoto": 0.37231782386151047,
+            "rna-lifecycle-ietswaart": -0.041781656936125566,
+            "rna-loc-fazal": -0.1451995434996885,
+            "rnahl-human": -0.1966493020655562,
+            "rnahl-mouse": -0.1788870208493032,
+            "translation-efficiency-human": -0.0494609751211561,
+            "utr-variants-bohn-utr5": 0.20270857317462104,
+            "vep-traitgym-mendelian": 0.17656169854373172
+          },
+          "raw_metric_by_dataset": {
+            "eclip-binding-hepg2": -0.005877896567376639,
+            "mirna-target": -0.0005751272030590782,
+            "mrl-sugimoto": 0.024717887839814878,
+            "rna-lifecycle-ietswaart": -0.001922363187392473,
+            "rna-loc-fazal": -0.00818993096799403,
+            "rnahl-human": -0.014528116297387372,
+            "rnahl-mouse": -0.012382808176546689,
+            "translation-efficiency-human": -0.00247618945419692,
+            "utr-variants-bohn-utr5": 0.005889926571744808,
+            "vep-traitgym-mendelian": 0.017992293162298334
+          },
+          "positive_validation_seed_count": 2,
+          "positive_source_count": 3,
+          "positive_dataset_count": 3
+        }
+      }
+    },
+    "two_seed_means_900": {},
+    "paired_units": [
+      {
+        "unit": "eclip-binding-hepg2/target_AKAP1/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3152731503107555,
+            "raw": 0.5231015125572992
+          },
+          "A-s0-900": {
+            "z": 1.5011233625239755,
+            "raw": 0.5351186972914697
+          },
+          "B-s0-900": {
+            "z": 1.5305281437035545,
+            "raw": 0.5370200278484532
+          },
+          "F-s0-900": {
+            "z": 1.676792060301167,
+            "raw": 0.546477539275345
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_AKAP1/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.215958529986478,
+            "raw": 0.4905586701673174
+          },
+          "A-s0-900": {
+            "z": 1.1004643205227362,
+            "raw": 0.48251819572051036
+          },
+          "B-s0-900": {
+            "z": 0.8159775235766289,
+            "raw": 0.46271279740729643
+          },
+          "F-s0-900": {
+            "z": 0.8932848842568836,
+            "raw": 0.46809478028752755
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_AKAP1/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.352697173211715,
+            "raw": 0.47788625117953415
+          },
+          "A-s0-900": {
+            "z": 1.2263570538230308,
+            "raw": 0.4697921418399281
+          },
+          "B-s0-900": {
+            "z": 1.1879307828361396,
+            "raw": 0.4673303233741377
+          },
+          "F-s0-900": {
+            "z": 1.165002982531064,
+            "raw": 0.4658614303298388
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_DDX3X/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.506610258610895,
+            "raw": 0.5533432029676055
+          },
+          "A-s0-900": {
+            "z": 0.48323407029911575,
+            "raw": 0.5523461582527248
+          },
+          "B-s0-900": {
+            "z": 0.8163223613305244,
+            "raw": 0.5665530903552596
+          },
+          "F-s0-900": {
+            "z": 0.6785559059153025,
+            "raw": 0.5606770546890693
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_DDX3X/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.6004512954063557,
+            "raw": 0.5718777464484617
+          },
+          "A-s0-900": {
+            "z": 0.691536421294562,
+            "raw": 0.5767962177952853
+          },
+          "B-s0-900": {
+            "z": 0.8464645880260928,
+            "raw": 0.5851621254169118
+          },
+          "F-s0-900": {
+            "z": 0.8112692654768303,
+            "raw": 0.5832616264736131
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_DDX3X/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.5158236338468639,
+            "raw": 0.5650990952168957
+          },
+          "A-s0-900": {
+            "z": 0.5921672197257956,
+            "raw": 0.5690123877360687
+          },
+          "B-s0-900": {
+            "z": 0.9877426390741029,
+            "raw": 0.5892891708015027
+          },
+          "F-s0-900": {
+            "z": 0.6534274911050264,
+            "raw": 0.5721525252990464
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_DDX55/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.005177933051565636,
+            "raw": 0.19344230318277544
+          },
+          "A-s0-900": {
+            "z": 0.3860624009095421,
+            "raw": 0.20820350159813378
+          },
+          "B-s0-900": {
+            "z": 0.9107580034482629,
+            "raw": 0.22853810841551664
+          },
+          "F-s0-900": {
+            "z": 0.40539717295895156,
+            "raw": 0.208952821748
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_DDX55/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.04672054765094719,
+            "raw": 0.15491860709335287
+          },
+          "A-s0-900": {
+            "z": 0.10196516511849311,
+            "raw": 0.15969652782145757
+          },
+          "B-s0-900": {
+            "z": 0.4935461458105832,
+            "raw": 0.1722797333597159
+          },
+          "F-s0-900": {
+            "z": -0.15886917712719745,
+            "raw": 0.15131478227775672
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_DDX55/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1055991515352963,
+            "raw": 0.19894581003047038
+          },
+          "A-s0-900": {
+            "z": 1.7773361754707782,
+            "raw": 0.21622182232269707
+          },
+          "B-s0-900": {
+            "z": 1.4507705210993143,
+            "raw": 0.20782307093917599
+          },
+          "F-s0-900": {
+            "z": 1.8321375074636486,
+            "raw": 0.2176312257817956
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_EIF3H/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.728117298426939,
+            "raw": 0.46396870839600246
+          },
+          "A-s0-900": {
+            "z": 1.7449697537925943,
+            "raw": 0.4653609883723918
+          },
+          "B-s0-900": {
+            "z": 1.7097089084118207,
+            "raw": 0.4624478835512236
+          },
+          "F-s0-900": {
+            "z": 1.8809265446506034,
+            "raw": 0.476593174630041
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_EIF3H/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1498929647108849,
+            "raw": 0.3709757313435827
+          },
+          "A-s0-900": {
+            "z": 1.189510657010782,
+            "raw": 0.3738171650125758
+          },
+          "B-s0-900": {
+            "z": 1.3968861232970975,
+            "raw": 0.3886904097126616
+          },
+          "F-s0-900": {
+            "z": 1.064440327777026,
+            "raw": 0.36484695438580067
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_EIF3H/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3641781025163442,
+            "raw": 0.4758617584708341
+          },
+          "A-s0-900": {
+            "z": 1.4185447976764096,
+            "raw": 0.48121769846657164
+          },
+          "B-s0-900": {
+            "z": 1.3581189426240974,
+            "raw": 0.4752648397743434
+          },
+          "F-s0-900": {
+            "z": 1.36465785883033,
+            "raw": 0.4759090217084232
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_FXR2/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1245904369286284,
+            "raw": 0.6405769069734745
+          },
+          "A-s0-900": {
+            "z": 1.109353339244108,
+            "raw": 0.63957645525564
+          },
+          "B-s0-900": {
+            "z": 1.0243609902229245,
+            "raw": 0.6339959475144962
+          },
+          "F-s0-900": {
+            "z": 1.327789390575996,
+            "raw": 0.653918735348389
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_FXR2/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.350913535302677,
+            "raw": 0.5798889904076535
+          },
+          "A-s0-900": {
+            "z": 1.4601535920650976,
+            "raw": 0.5880114574456462
+          },
+          "B-s0-900": {
+            "z": 1.287103002880698,
+            "raw": 0.5751444034709998
+          },
+          "F-s0-900": {
+            "z": 1.3126864244975551,
+            "raw": 0.5770466406627465
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_FXR2/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1929463325545022,
+            "raw": 0.5933489327974644
+          },
+          "A-s0-900": {
+            "z": 0.8660578693825904,
+            "raw": 0.5649964416283549
+          },
+          "B-s0-900": {
+            "z": 0.8245512679131461,
+            "raw": 0.5613963893652585
+          },
+          "F-s0-900": {
+            "z": 0.8775997134119471,
+            "raw": 0.5659975171259184
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_G3BP1/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.5006105387644543,
+            "raw": 0.46800023490573983
+          },
+          "A-s0-900": {
+            "z": 0.4274036486737017,
+            "raw": 0.46326644516200555
+          },
+          "B-s0-900": {
+            "z": 0.4096660236715258,
+            "raw": 0.46211947406120596
+          },
+          "F-s0-900": {
+            "z": 0.36347986182221537,
+            "raw": 0.45913293032203495
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_G3BP1/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.48735555610480974,
+            "raw": 0.42763361361815905
+          },
+          "A-s0-900": {
+            "z": 0.7087689030809896,
+            "raw": 0.44301571576797066
+          },
+          "B-s0-900": {
+            "z": 0.5098240139383796,
+            "raw": 0.4291945498411316
+          },
+          "F-s0-900": {
+            "z": 0.6019530432723551,
+            "raw": 0.43559496860328806
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_G3BP1/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.3231965444670282,
+            "raw": 0.45797468466800495
+          },
+          "A-s0-900": {
+            "z": 0.4388200618893545,
+            "raw": 0.4658811123332155
+          },
+          "B-s0-900": {
+            "z": 0.3942947663792735,
+            "raw": 0.46283643737373703
+          },
+          "F-s0-900": {
+            "z": 0.51780747213543,
+            "raw": 0.47128233398340824
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_HLTF/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3070855389149827,
+            "raw": 0.48312837062826797
+          },
+          "A-s0-900": {
+            "z": 0.08324987088788328,
+            "raw": 0.4204665114258953
+          },
+          "B-s0-900": {
+            "z": 0.9730017847685825,
+            "raw": 0.466022880315284
+          },
+          "F-s0-900": {
+            "z": 1.8364807924673097,
+            "raw": 0.5102340447862839
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_HLTF/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.295432268303464,
+            "raw": 0.4097115908322448
+          },
+          "A-s0-900": {
+            "z": 1.7916021645137636,
+            "raw": 0.4330979626512529
+          },
+          "B-s0-900": {
+            "z": 1.4248560101100172,
+            "raw": 0.4158118233760033
+          },
+          "F-s0-900": {
+            "z": 1.4803139622286978,
+            "raw": 0.4184257673062463
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_HLTF/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.838273054409616,
+            "raw": 0.45241581302160766
+          },
+          "A-s0-900": {
+            "z": 2.147182742165819,
+            "raw": 0.46713225548202475
+          },
+          "B-s0-900": {
+            "z": 1.884465680748003,
+            "raw": 0.454616427487739
+          },
+          "F-s0-900": {
+            "z": 2.3582976090083863,
+            "raw": 0.47718975744317804
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_IGF2BP1/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.13432565321903736,
+            "raw": 0.36169419393477437
+          },
+          "A-s0-900": {
+            "z": 0.018727651112497225,
+            "raw": 0.3567259862117099
+          },
+          "B-s0-900": {
+            "z": 0.1814274950408859,
+            "raw": 0.3637185518825371
+          },
+          "F-s0-900": {
+            "z": 0.0903421787719248,
+            "raw": 0.35980385817244903
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_IGF2BP1/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.06198343903364702,
+            "raw": 0.3543534561227322
+          },
+          "A-s0-900": {
+            "z": 0.23516127121709596,
+            "raw": 0.36780841195135394
+          },
+          "B-s0-900": {
+            "z": 0.1839486936998811,
+            "raw": 0.36548946450052255
+          },
+          "F-s0-900": {
+            "z": -0.08306450560885975,
+            "raw": 0.3533988881637389
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_IGF2BP1/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.008814640847619794,
+            "raw": 0.38962926694012795
+          },
+          "A-s0-900": {
+            "z": 0.005531061916438258,
+            "raw": 0.39031632053165144
+          },
+          "B-s0-900": {
+            "z": 0.05873395223542059,
+            "raw": 0.392864347454715
+          },
+          "F-s0-900": {
+            "z": 0.1945419862007989,
+            "raw": 0.39936855286230444
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_IGF2BP3/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.7150170606171103,
+            "raw": 0.1955792156302497
+          },
+          "A-s0-900": {
+            "z": 0.7068512361568932,
+            "raw": 0.19532591968412485
+          },
+          "B-s0-900": {
+            "z": 0.5393199279348823,
+            "raw": 0.190129261168091
+          },
+          "F-s0-900": {
+            "z": 0.7292250081209937,
+            "raw": 0.19601993236657203
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_IGF2BP3/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.20307821638059265,
+            "raw": 0.20789046201377603
+          },
+          "A-s0-900": {
+            "z": 0.545421833636597,
+            "raw": 0.2216138810072057
+          },
+          "B-s0-900": {
+            "z": 0.21942591822319424,
+            "raw": 0.2085457871042915
+          },
+          "F-s0-900": {
+            "z": 0.32310246630355377,
+            "raw": 0.21270183569810905
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_IGF2BP3/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.6650338622259059,
+            "raw": 0.15658754588752655
+          },
+          "A-s0-900": {
+            "z": -0.6115536086741886,
+            "raw": 0.15790072161939306
+          },
+          "B-s0-900": {
+            "z": 0.25429303759523053,
+            "raw": 0.17916106965232603
+          },
+          "F-s0-900": {
+            "z": -0.4934127386907079,
+            "raw": 0.1608016002259965
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LARP4/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.27734833347525994,
+            "raw": 0.5454684464819219
+          },
+          "A-s0-900": {
+            "z": 0.45197936654762094,
+            "raw": 0.5612626945555055
+          },
+          "B-s0-900": {
+            "z": 0.3052092266415909,
+            "raw": 0.5479882841675772
+          },
+          "F-s0-900": {
+            "z": 0.4570975386302259,
+            "raw": 0.5617256001349649
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LARP4/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.3104780584144616,
+            "raw": 0.4764996278566446
+          },
+          "A-s0-900": {
+            "z": 0.16413100405307998,
+            "raw": 0.4639216536026955
+          },
+          "B-s0-900": {
+            "z": 0.2933290658302856,
+            "raw": 0.4750257369871209
+          },
+          "F-s0-900": {
+            "z": 0.44091971468255015,
+            "raw": 0.4877105934708282
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LARP4/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.5880817823048137,
+            "raw": 0.506718038396052
+          },
+          "A-s0-900": {
+            "z": 0.49712301242420787,
+            "raw": 0.498765481081943
+          },
+          "B-s0-900": {
+            "z": 0.5713093194824319,
+            "raw": 0.5052516160591093
+          },
+          "F-s0-900": {
+            "z": 0.850977838683497,
+            "raw": 0.5297031332774911
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LIN28B/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.4716596831727013,
+            "raw": 0.33824940058508696
+          },
+          "A-s0-900": {
+            "z": 0.468488155680407,
+            "raw": 0.3380969968628176
+          },
+          "B-s0-900": {
+            "z": 0.2721757812228163,
+            "raw": 0.32866345524365476
+          },
+          "F-s0-900": {
+            "z": 0.47503498271380107,
+            "raw": 0.3384115963141442
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LIN28B/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.005001918176126592,
+            "raw": 0.31850530926998916
+          },
+          "A-s0-900": {
+            "z": -0.1555962367747855,
+            "raw": 0.3110443135501871
+          },
+          "B-s0-900": {
+            "z": -0.19681517292734013,
+            "raw": 0.3090021760441328
+          },
+          "F-s0-900": {
+            "z": -0.27924682807919143,
+            "raw": 0.3049182090526341
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LIN28B/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.1674503563063833,
+            "raw": 0.2863514034320476
+          },
+          "A-s0-900": {
+            "z": -0.11872784714826431,
+            "raw": 0.28897962619610174
+          },
+          "B-s0-900": {
+            "z": 0.14371930379787065,
+            "raw": 0.3031367291121127
+          },
+          "F-s0-900": {
+            "z": -0.0834702083735625,
+            "raw": 0.2908815177537336
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LSM11/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.2430708958379912,
+            "raw": 0.1291051046056273
+          },
+          "A-s0-900": {
+            "z": 1.82153174373131,
+            "raw": 0.1402887792925912
+          },
+          "B-s0-900": {
+            "z": 0.9905290744027115,
+            "raw": 0.12422258647830475
+          },
+          "F-s0-900": {
+            "z": 2.7348061502503795,
+            "raw": 0.15794557300583306
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LSM11/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.76485187219362,
+            "raw": 0.16879242286522975
+          },
+          "A-s0-900": {
+            "z": 2.2375361887046705,
+            "raw": 0.15849673248992477
+          },
+          "B-s0-900": {
+            "z": 3.3780081556440904,
+            "raw": 0.1807641268060458
+          },
+          "F-s0-900": {
+            "z": 2.8623185451573083,
+            "raw": 0.17069543223545317
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_LSM11/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.9696881886449962,
+            "raw": 0.20931079213338202
+          },
+          "A-s0-900": {
+            "z": 1.3738450117677865,
+            "raw": 0.1895883656685172
+          },
+          "B-s0-900": {
+            "z": 0.6798716576941315,
+            "raw": 0.16661782748760617
+          },
+          "F-s0-900": {
+            "z": 1.8370894746539916,
+            "raw": 0.20492177084806795
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_NCBP2/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.2820433340887068,
+            "raw": 0.24381072309202856
+          },
+          "A-s0-900": {
+            "z": -0.5273378855355014,
+            "raw": 0.23848905965885647
+          },
+          "B-s0-900": {
+            "z": 0.8113114025848713,
+            "raw": 0.2675310458114809
+          },
+          "F-s0-900": {
+            "z": -0.21029269527244115,
+            "raw": 0.24536735265694606
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_NCBP2/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.7810209492126345,
+            "raw": 0.24560087274821732
+          },
+          "A-s0-900": {
+            "z": -0.0020148095540575388,
+            "raw": 0.2283802588525383
+          },
+          "B-s0-900": {
+            "z": 0.4668384056177808,
+            "raw": 0.2386913335407986
+          },
+          "F-s0-900": {
+            "z": 0.33402761458759744,
+            "raw": 0.23577054310702233
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_NCBP2/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.11440550471612856,
+            "raw": 0.23395953244794282
+          },
+          "A-s0-900": {
+            "z": -0.2715305513544033,
+            "raw": 0.22562495379358305
+          },
+          "B-s0-900": {
+            "z": 0.05883940249478772,
+            "raw": 0.23275954078560557
+          },
+          "F-s0-900": {
+            "z": -0.31209600334085774,
+            "raw": 0.22474891242633394
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PABPN1/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.042878154978241,
+            "raw": 0.26135391249449785
+          },
+          "A-s0-900": {
+            "z": 1.150337597470894,
+            "raw": 0.26461726856842055
+          },
+          "B-s0-900": {
+            "z": 0.49911815768556916,
+            "raw": 0.24484086860780033
+          },
+          "F-s0-900": {
+            "z": 2.2622740981268685,
+            "raw": 0.29838484309757474
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PABPN1/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.5756442476349923,
+            "raw": 0.3862726373467709
+          },
+          "A-s0-900": {
+            "z": 1.3346191165179215,
+            "raw": 0.3758729002318316
+          },
+          "B-s0-900": {
+            "z": 1.7724129054249989,
+            "raw": 0.39476279894938643
+          },
+          "F-s0-900": {
+            "z": 2.033391591950025,
+            "raw": 0.4060234908111995
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PABPN1/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 3.443543856694169,
+            "raw": 0.40723630830511814
+          },
+          "A-s0-900": {
+            "z": 1.936327696079063,
+            "raw": 0.3595182634471024
+          },
+          "B-s0-900": {
+            "z": 1.8733497459132626,
+            "raw": 0.35752439904357114
+          },
+          "F-s0-900": {
+            "z": 3.289255916294507,
+            "raw": 0.4023515949816906
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PCBP2/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.46755342614572654,
+            "raw": 0.3795766069577954
+          },
+          "A-s0-900": {
+            "z": 0.9457951212303447,
+            "raw": 0.40038665438842036
+          },
+          "B-s0-900": {
+            "z": 0.8645731345441274,
+            "raw": 0.3968523883201916
+          },
+          "F-s0-900": {
+            "z": 0.32981118845130486,
+            "raw": 0.37358293779619256
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PCBP2/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.7094817007728756,
+            "raw": 0.41350352084689473
+          },
+          "A-s0-900": {
+            "z": 0.9764692293374763,
+            "raw": 0.4268705482380108
+          },
+          "B-s0-900": {
+            "z": 0.26945082049219277,
+            "raw": 0.39147288570347977
+          },
+          "F-s0-900": {
+            "z": 0.19340637204946423,
+            "raw": 0.38766563586397906
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PCBP2/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.5695078238774416,
+            "raw": 0.39738215124089865
+          },
+          "A-s0-900": {
+            "z": 0.8906673738825135,
+            "raw": 0.41129304311268844
+          },
+          "B-s0-900": {
+            "z": 0.1550778898018669,
+            "raw": 0.37943129160970523
+          },
+          "F-s0-900": {
+            "z": 0.30436781931702195,
+            "raw": 0.3858977226001573
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PPIG/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.9895820203332517,
+            "raw": 0.7422974730503055
+          },
+          "A-s0-900": {
+            "z": 1.7272618444588261,
+            "raw": 0.7315144308169207
+          },
+          "B-s0-900": {
+            "z": 1.519380843069817,
+            "raw": 0.7229691879280585
+          },
+          "F-s0-900": {
+            "z": 1.915383333839424,
+            "raw": 0.7392474309883192
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PPIG/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.7569647119333007,
+            "raw": 0.7686468277825711
+          },
+          "A-s0-900": {
+            "z": 1.7386670330344403,
+            "raw": 0.7679055301953459
+          },
+          "B-s0-900": {
+            "z": 1.565450067712523,
+            "raw": 0.7608879560445828
+          },
+          "F-s0-900": {
+            "z": 2.003303093552905,
+            "raw": 0.7786267847456886
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PPIG/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.574230068884689,
+            "raw": 0.7553313705396317
+          },
+          "A-s0-900": {
+            "z": 1.5893724403603708,
+            "raw": 0.7560237324945717
+          },
+          "B-s0-900": {
+            "z": 1.1842405506268523,
+            "raw": 0.7374996916839971
+          },
+          "F-s0-900": {
+            "z": 1.867239337113597,
+            "raw": 0.7687287746445494
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PRPF4/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1150011860201352,
+            "raw": 0.11782139242793041
+          },
+          "A-s0-900": {
+            "z": 0.7650678217394898,
+            "raw": 0.11226963865659693
+          },
+          "B-s0-900": {
+            "z": 0.5082327420252998,
+            "raw": 0.10819490538460623
+          },
+          "F-s0-900": {
+            "z": 0.8546771730958969,
+            "raw": 0.1136913066229035
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PRPF4/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.9723634910239913,
+            "raw": 0.1490152599815491
+          },
+          "A-s0-900": {
+            "z": 0.7359054746477547,
+            "raw": 0.14263933785174868
+          },
+          "B-s0-900": {
+            "z": 0.5814146150953574,
+            "raw": 0.1384736017715444
+          },
+          "F-s0-900": {
+            "z": 1.0858875824106697,
+            "raw": 0.15207635631328062
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_PRPF4/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.2957700027341001,
+            "raw": 0.18834013936104543
+          },
+          "A-s0-900": {
+            "z": 1.6287276658810463,
+            "raw": 0.20003477409750264
+          },
+          "B-s0-900": {
+            "z": 2.7596398626836876,
+            "raw": 0.23975635592147876
+          },
+          "F-s0-900": {
+            "z": 2.154196862609356,
+            "raw": 0.2184910855183486
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_SND1/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.5706144289122027,
+            "raw": 0.3085905957522566
+          },
+          "A-s0-900": {
+            "z": -0.5137912717006593,
+            "raw": 0.31553173752011054
+          },
+          "B-s0-900": {
+            "z": -0.4750042861011489,
+            "raw": 0.3202696996293194
+          },
+          "F-s0-900": {
+            "z": -0.6652573738165646,
+            "raw": 0.29702963838653473
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_SND1/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.4968397919741172,
+            "raw": 0.3577685163366062
+          },
+          "A-s0-900": {
+            "z": -0.30947382207702095,
+            "raw": 0.38593661127603135
+          },
+          "B-s0-900": {
+            "z": -0.5962148390202838,
+            "raw": 0.3428287395919625
+          },
+          "F-s0-900": {
+            "z": -0.48085823880669426,
+            "raw": 0.3601711399674965
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_SND1/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.5046876355134032,
+            "raw": 0.3122192451198505
+          },
+          "A-s0-900": {
+            "z": -0.5189955420803255,
+            "raw": 0.30998110253337746
+          },
+          "B-s0-900": {
+            "z": -0.5516815379368734,
+            "raw": 0.3048681309770111
+          },
+          "F-s0-900": {
+            "z": -0.5110770386380473,
+            "raw": 0.3112197700975247
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_SRSF1/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.318549091130987,
+            "raw": 0.13818635223231876
+          },
+          "A-s0-900": {
+            "z": 1.923650225284716,
+            "raw": 0.13192572133270167
+          },
+          "B-s0-900": {
+            "z": 0.6510845964630544,
+            "raw": 0.11175077431046074
+          },
+          "F-s0-900": {
+            "z": 1.6141550468903891,
+            "raw": 0.1270190597929536
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_SRSF1/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.4187310896904073,
+            "raw": 0.23979106632890518
+          },
+          "A-s0-900": {
+            "z": 2.6298899712211896,
+            "raw": 0.2458327191270155
+          },
+          "B-s0-900": {
+            "z": 1.6759111785692427,
+            "raw": 0.21853759140053466
+          },
+          "F-s0-900": {
+            "z": 2.5617182233326754,
+            "raw": 0.2438821971863948
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_SRSF1/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.5831704182651865,
+            "raw": 0.14890998125066182
+          },
+          "A-s0-900": {
+            "z": 1.5864358612771006,
+            "raw": 0.16819855461246613
+          },
+          "B-s0-900": {
+            "z": 0.35295147033612023,
+            "raw": 0.14448383949791088
+          },
+          "F-s0-900": {
+            "z": 0.7092559747027032,
+            "raw": 0.1513340760125703
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_UCHL5/2541",
+        "group": "eclip",
+        "split_sha256": "601acedb5ef21acce6c5d659db6cd47eb41920624d16e846d94e1cb8ec57ed9f",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.8596953896703589,
+            "raw": 0.2594760274986558
+          },
+          "A-s0-900": {
+            "z": 0.4755809317150618,
+            "raw": 0.2487425728359098
+          },
+          "B-s0-900": {
+            "z": 1.200297871057758,
+            "raw": 0.268993610646791
+          },
+          "F-s0-900": {
+            "z": 1.1916393487091799,
+            "raw": 0.26875166230261893
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_UCHL5/2547",
+        "group": "eclip",
+        "split_sha256": "cb949f4f76c12e2df35a97ca3e3900cdfec8866641a387a7b425139f53ce4340",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.898909384889445,
+            "raw": 0.2569995353856138
+          },
+          "A-s0-900": {
+            "z": 2.8640200046708633,
+            "raw": 0.2563003088144416
+          },
+          "B-s0-900": {
+            "z": 2.0684392520352755,
+            "raw": 0.24035588107537498
+          },
+          "F-s0-900": {
+            "z": 3.1039582925584384,
+            "raw": 0.2611089705126855
+          }
+        }
+      },
+      {
+        "unit": "eclip-binding-hepg2/target_UCHL5/413",
+        "group": "eclip",
+        "split_sha256": "92be7a5b719719bc1310c778bd952ce6e92a9f7479e07b7c20cb8726f945d9f4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.7697004115767035,
+            "raw": 0.29084379658970866
+          },
+          "A-s0-900": {
+            "z": 1.0796560390777807,
+            "raw": 0.30488031839522306
+          },
+          "B-s0-900": {
+            "z": 1.1009222909358576,
+            "raw": 0.30584337304383213
+          },
+          "F-s0-900": {
+            "z": 1.5528593447617054,
+            "raw": 0.32630960674924986
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-let-7b-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.9353821908609462,
+            "raw": 0.1484755973052898
+          },
+          "A-s0-900": {
+            "z": 0.7337136968102447,
+            "raw": 0.14524360993511642
+          },
+          "B-s0-900": {
+            "z": 0.46397615015346105,
+            "raw": 0.14092073169793823
+          },
+          "F-s0-900": {
+            "z": 0.4403509085921828,
+            "raw": 0.1405421079436291
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-let-7b-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.09800347020339116,
+            "raw": 0.1479491712138767
+          },
+          "A-s0-900": {
+            "z": 0.5848807992975696,
+            "raw": 0.1590822667258867
+          },
+          "B-s0-900": {
+            "z": -0.2659704107228067,
+            "raw": 0.13962642595940525
+          },
+          "F-s0-900": {
+            "z": 0.23125898766973477,
+            "raw": 0.1509962352581509
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-let-7b-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1864423225421887,
+            "raw": 0.15587351091108692
+          },
+          "A-s0-900": {
+            "z": 1.2904885983552163,
+            "raw": 0.15752777780813934
+          },
+          "B-s0-900": {
+            "z": 0.4989139743235902,
+            "raw": 0.14494226538253963
+          },
+          "F-s0-900": {
+            "z": 0.6155984375685174,
+            "raw": 0.14679747109209607
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-103a-3p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.19156798979807896,
+            "raw": 0.13457282087609587
+          },
+          "A-s0-900": {
+            "z": 0.046455250588927556,
+            "raw": 0.13214630366921667
+          },
+          "B-s0-900": {
+            "z": 0.47081783726974263,
+            "raw": 0.1392423251773809
+          },
+          "F-s0-900": {
+            "z": -0.2697510420538961,
+            "raw": 0.1268588284675019
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-103a-3p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.6909855923197419,
+            "raw": 0.1622304010714516
+          },
+          "A-s0-900": {
+            "z": 0.6172481836171487,
+            "raw": 0.16073836418892126
+          },
+          "B-s0-900": {
+            "z": 1.563387401046139,
+            "raw": 0.17988298336188646
+          },
+          "F-s0-900": {
+            "z": 1.5823043489161452,
+            "raw": 0.18026575764733488
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-103a-3p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3172593852367342,
+            "raw": 0.1300349625423102
+          },
+          "A-s0-900": {
+            "z": 1.13221796160133,
+            "raw": 0.12797259765853583
+          },
+          "B-s0-900": {
+            "z": 0.6173165921185759,
+            "raw": 0.12223380424587325
+          },
+          "F-s0-900": {
+            "z": 0.38247304253477826,
+            "raw": 0.11961637361695174
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-122-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.47627468382901905,
+            "raw": 0.4603169483611014
+          },
+          "A-s0-900": {
+            "z": 0.772343803681208,
+            "raw": 0.4774257034247289
+          },
+          "B-s0-900": {
+            "z": 0.7667760288861003,
+            "raw": 0.47710396201763283
+          },
+          "F-s0-900": {
+            "z": 0.530452695000592,
+            "raw": 0.4634476981111316
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-122-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.47414215574681934,
+            "raw": 0.49119151165780833
+          },
+          "A-s0-900": {
+            "z": 0.7463282235861695,
+            "raw": 0.5073861003746704
+          },
+          "B-s0-900": {
+            "z": 0.8332218413264502,
+            "raw": 0.5125561166528534
+          },
+          "F-s0-900": {
+            "z": 0.724298602095577,
+            "raw": 0.5060753769329442
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-122-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.31945646482672085,
+            "raw": 0.46293576577510226
+          },
+          "A-s0-900": {
+            "z": 0.7920854866959993,
+            "raw": 0.48953755232688123
+          },
+          "B-s0-900": {
+            "z": 0.7212102679994593,
+            "raw": 0.48554836132858176
+          },
+          "F-s0-900": {
+            "z": 0.7393305073339576,
+            "raw": 0.4865682537108502
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-16-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.7798689066257048,
+            "raw": 0.1518756976472728
+          },
+          "A-s0-900": {
+            "z": 0.8822426744506331,
+            "raw": 0.15328185240042402
+          },
+          "B-s0-900": {
+            "z": 0.5014862144246925,
+            "raw": 0.14805197254512636
+          },
+          "F-s0-900": {
+            "z": 0.6470508433660006,
+            "raw": 0.15005137531426693
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-16-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.405433135072946,
+            "raw": 0.15314705757897873
+          },
+          "A-s0-900": {
+            "z": 1.3244694986025625,
+            "raw": 0.15229025523081602
+          },
+          "B-s0-900": {
+            "z": 1.0799151292499845,
+            "raw": 0.14970224452564732
+          },
+          "F-s0-900": {
+            "z": 1.2777246718823594,
+            "raw": 0.1517955754085605
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-16-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.4841718237685888,
+            "raw": 0.1750303726591147
+          },
+          "A-s0-900": {
+            "z": 1.7962049749331257,
+            "raw": 0.17960708962553634
+          },
+          "B-s0-900": {
+            "z": 1.1955266989837863,
+            "raw": 0.17079669737510328
+          },
+          "F-s0-900": {
+            "z": 1.5173405420005355,
+            "raw": 0.17551687172153824
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-17-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.300891967438828,
+            "raw": 0.24073020276247822
+          },
+          "A-s0-900": {
+            "z": 1.4416142626513184,
+            "raw": 0.24284663608011708
+          },
+          "B-s0-900": {
+            "z": 1.125371183411477,
+            "raw": 0.2380904075921916
+          },
+          "F-s0-900": {
+            "z": 1.1820645954442417,
+            "raw": 0.23894306442198243
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-17-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3888337144696412,
+            "raw": 0.24583657212722682
+          },
+          "A-s0-900": {
+            "z": 1.9798704629656372,
+            "raw": 0.2577297418697944
+          },
+          "B-s0-900": {
+            "z": 1.662913892062894,
+            "raw": 0.25135176569765116
+          },
+          "F-s0-900": {
+            "z": 1.5543015998036436,
+            "raw": 0.24916620882448598
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-17-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.1487995706367897,
+            "raw": 0.2325403715744775
+          },
+          "A-s0-900": {
+            "z": 2.8230016497927166,
+            "raw": 0.2410379025965621
+          },
+          "B-s0-900": {
+            "z": 2.466659345872919,
+            "raw": 0.23654662338569027
+          },
+          "F-s0-900": {
+            "z": 1.9482072437925528,
+            "raw": 0.230012139204911
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-186-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.2812100797540382,
+            "raw": 0.24716791343167036
+          },
+          "A-s0-900": {
+            "z": 1.2936881098328317,
+            "raw": 0.24741066948240356
+          },
+          "B-s0-900": {
+            "z": 1.7099546101267447,
+            "raw": 0.255508999990167
+          },
+          "F-s0-900": {
+            "z": 1.964239238250346,
+            "raw": 0.2604560254177108
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-186-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.03036036265130959,
+            "raw": 0.23140187036007137
+          },
+          "A-s0-900": {
+            "z": 0.4093739293024018,
+            "raw": 0.238915497742162
+          },
+          "B-s0-900": {
+            "z": 0.2403104233345938,
+            "raw": 0.23556395494917975
+          },
+          "F-s0-900": {
+            "z": 0.2995794725270461,
+            "raw": 0.23673891434405767
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-186-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.2650341414637085,
+            "raw": 0.2602496323506046
+          },
+          "A-s0-900": {
+            "z": 1.2816323931357199,
+            "raw": 0.26065804227944267
+          },
+          "B-s0-900": {
+            "z": 1.5279271446284675,
+            "raw": 0.26671827223124883
+          },
+          "F-s0-900": {
+            "z": 2.0002895452373304,
+            "raw": 0.27834103215985895
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-193b-3p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.5193252059208426,
+            "raw": 0.13553243516813
+          },
+          "A-s0-900": {
+            "z": 1.5432511322265885,
+            "raw": 0.1358056318837359
+          },
+          "B-s0-900": {
+            "z": 1.373111513747497,
+            "raw": 0.133862903131296
+          },
+          "F-s0-900": {
+            "z": 2.225459647278476,
+            "raw": 0.14359538778655342
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-193b-3p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.5443054850902926,
+            "raw": 0.13004414756159866
+          },
+          "A-s0-900": {
+            "z": -0.06637457171109076,
+            "raw": 0.12355669505252341
+          },
+          "B-s0-900": {
+            "z": 0.7341108846775721,
+            "raw": 0.13206051194434615
+          },
+          "F-s0-900": {
+            "z": 0.6350964179976795,
+            "raw": 0.1310086491183981
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-193b-3p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.4279132775061916,
+            "raw": 0.14881826535959364
+          },
+          "A-s0-900": {
+            "z": 2.444024833238432,
+            "raw": 0.16029393987077134
+          },
+          "B-s0-900": {
+            "z": 2.293878141842977,
+            "raw": 0.15859822590150857
+          },
+          "F-s0-900": {
+            "z": 1.4464786723492868,
+            "raw": 0.14902793764133176
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-194-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.0913504980106195,
+            "raw": 0.17843945312201653
+          },
+          "A-s0-900": {
+            "z": 0.7301342166786169,
+            "raw": 0.1730445074175512
+          },
+          "B-s0-900": {
+            "z": 1.1669931827545506,
+            "raw": 0.17956921442632057
+          },
+          "F-s0-900": {
+            "z": 1.220844978057947,
+            "raw": 0.18037351790532896
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-194-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.203907256614782,
+            "raw": 0.20445284225565274
+          },
+          "A-s0-900": {
+            "z": 1.1387164055521732,
+            "raw": 0.20301291531867716
+          },
+          "B-s0-900": {
+            "z": 1.1014766983406223,
+            "raw": 0.2021903695677788
+          },
+          "F-s0-900": {
+            "z": 1.4944193060513788,
+            "raw": 0.21086963416251084
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-194-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.7746291175372841,
+            "raw": 0.17477766552357943
+          },
+          "A-s0-900": {
+            "z": 1.3552931440055702,
+            "raw": 0.16870989520436033
+          },
+          "B-s0-900": {
+            "z": 1.2381633573459965,
+            "raw": 0.1670150331179916
+          },
+          "F-s0-900": {
+            "z": 1.7416855579375208,
+            "raw": 0.17430097388306662
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-19a-3p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.938962448195726,
+            "raw": 0.1473462294118526
+          },
+          "A-s0-900": {
+            "z": 2.7838054610033787,
+            "raw": 0.1452977483503438
+          },
+          "B-s0-900": {
+            "z": 2.3306278863241157,
+            "raw": 0.1393146102653015
+          },
+          "F-s0-900": {
+            "z": 2.58781535671885,
+            "raw": 0.14271016255008415
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-19a-3p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.401778457956681,
+            "raw": 0.16245988773095557
+          },
+          "A-s0-900": {
+            "z": 2.4515494366451627,
+            "raw": 0.16326918803287194
+          },
+          "B-s0-900": {
+            "z": 2.2908666631593904,
+            "raw": 0.16065640804498535
+          },
+          "F-s0-900": {
+            "z": 1.9614787917177088,
+            "raw": 0.155300401174519
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-19a-3p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.3843998637353336,
+            "raw": 0.16677836531258378
+          },
+          "A-s0-900": {
+            "z": 2.7523739382220724,
+            "raw": 0.1736417544334784
+          },
+          "B-s0-900": {
+            "z": 2.2633968147169967,
+            "raw": 0.1645214372630033
+          },
+          "F-s0-900": {
+            "z": 2.3492402862637976,
+            "raw": 0.16612257492341034
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-19b-3p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.5571278735641612,
+            "raw": 0.1835835529985004
+          },
+          "A-s0-900": {
+            "z": 1.484540580602187,
+            "raw": 0.18270745453162154
+          },
+          "B-s0-900": {
+            "z": 1.4979255154016806,
+            "raw": 0.1828690051333674
+          },
+          "F-s0-900": {
+            "z": 1.4892943065122823,
+            "raw": 0.18276483002823882
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-19b-3p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.5137852563261154,
+            "raw": 0.20134760250494366
+          },
+          "A-s0-900": {
+            "z": 1.6268073657460491,
+            "raw": 0.20364926451532644
+          },
+          "B-s0-900": {
+            "z": 1.4911780956556155,
+            "raw": 0.20088721432828544
+          },
+          "F-s0-900": {
+            "z": 1.3385480873963973,
+            "raw": 0.1977789491095804
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-19b-3p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3904484995033783,
+            "raw": 0.20263166217625744
+          },
+          "A-s0-900": {
+            "z": 1.5372808246004726,
+            "raw": 0.20619582898632072
+          },
+          "B-s0-900": {
+            "z": 1.368518365282806,
+            "raw": 0.20209933622910983
+          },
+          "F-s0-900": {
+            "z": 1.5321948279630655,
+            "raw": 0.20607237292581665
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-20a-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.677406109577208,
+            "raw": 0.24395062621875735
+          },
+          "A-s0-900": {
+            "z": 1.2265496213994775,
+            "raw": 0.23538556828345478
+          },
+          "B-s0-900": {
+            "z": 0.7439784581844759,
+            "raw": 0.2262180170133187
+          },
+          "F-s0-900": {
+            "z": 0.8554598541557061,
+            "raw": 0.22833586302472086
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-20a-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.9252607694146056,
+            "raw": 0.23691861150871796
+          },
+          "A-s0-900": {
+            "z": 1.752768587060093,
+            "raw": 0.23389454090626793
+          },
+          "B-s0-900": {
+            "z": 1.6073244331884002,
+            "raw": 0.2313446665640346
+          },
+          "F-s0-900": {
+            "z": 0.7391688688981305,
+            "raw": 0.21612447696188863
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-20a-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.0412912870374296,
+            "raw": 0.2165023738021361
+          },
+          "A-s0-900": {
+            "z": 2.3177078823489365,
+            "raw": 0.2208039512442147
+          },
+          "B-s0-900": {
+            "z": 2.0638181029363465,
+            "raw": 0.21685293467567351
+          },
+          "F-s0-900": {
+            "z": 1.9889458467850327,
+            "raw": 0.21568777739654899
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-21-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.6529355258362487,
+            "raw": 0.38577176050196915
+          },
+          "A-s0-900": {
+            "z": 0.8566413558198426,
+            "raw": 0.3949241351209706
+          },
+          "B-s0-900": {
+            "z": 0.9037184931741667,
+            "raw": 0.39703928124659527
+          },
+          "F-s0-900": {
+            "z": 0.9235831766878961,
+            "raw": 0.3979317889633366
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-21-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.8670657244260673,
+            "raw": 0.4019099659901835
+          },
+          "A-s0-900": {
+            "z": 0.9908200397785834,
+            "raw": 0.40812846617028253
+          },
+          "B-s0-900": {
+            "z": 0.9824136901242402,
+            "raw": 0.4077060575723229
+          },
+          "F-s0-900": {
+            "z": 1.028555568737093,
+            "raw": 0.4100246294915873
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-21-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3448045507056008,
+            "raw": 0.4048787157798625
+          },
+          "A-s0-900": {
+            "z": 1.7878067730488634,
+            "raw": 0.4250063955685073
+          },
+          "B-s0-900": {
+            "z": 1.640895816036112,
+            "raw": 0.41833153808234147
+          },
+          "F-s0-900": {
+            "z": 1.608649537789377,
+            "raw": 0.4168664376151413
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-26a-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.9523509946651239,
+            "raw": 0.18694263880061637
+          },
+          "A-s0-900": {
+            "z": 1.310116884267978,
+            "raw": 0.19283113262316903
+          },
+          "B-s0-900": {
+            "z": 1.1072065650595804,
+            "raw": 0.18949141747448006
+          },
+          "F-s0-900": {
+            "z": 0.4016304240927496,
+            "raw": 0.17787829037609784
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-26a-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.7721696132120117,
+            "raw": 0.21687339779406561
+          },
+          "A-s0-900": {
+            "z": 1.2781120406296087,
+            "raw": 0.22945693436810172
+          },
+          "B-s0-900": {
+            "z": 0.7849253177347503,
+            "raw": 0.2171906510341403
+          },
+          "F-s0-900": {
+            "z": 1.1006322430423534,
+            "raw": 0.22504274926903628
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-26a-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.8237849298284328,
+            "raw": 0.20928954312821796
+          },
+          "A-s0-900": {
+            "z": 2.66215789486416,
+            "raw": 0.22861508916744622
+          },
+          "B-s0-900": {
+            "z": 2.0326442754189786,
+            "raw": 0.21410401242442334
+          },
+          "F-s0-900": {
+            "z": 1.7976024670016242,
+            "raw": 0.20868600459360132
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-30c-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.7889499287011572,
+            "raw": 0.13437077834814354
+          },
+          "A-s0-900": {
+            "z": 0.8664935096776093,
+            "raw": 0.1350490987750047
+          },
+          "B-s0-900": {
+            "z": 0.3312469844978081,
+            "raw": 0.13036697490525237
+          },
+          "F-s0-900": {
+            "z": 0.7635975418522031,
+            "raw": 0.1341490057442377
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-30c-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.7556536277010816,
+            "raw": 0.1225193435137704
+          },
+          "A-s0-900": {
+            "z": 2.5446062450777935,
+            "raw": 0.14444151895596638
+          },
+          "B-s0-900": {
+            "z": 1.8247024989847285,
+            "raw": 0.13561967757791552
+          },
+          "F-s0-900": {
+            "z": 1.5576493905517106,
+            "raw": 0.13234715652923779
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-30c-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.0479296635561495,
+            "raw": 0.14196062157549239
+          },
+          "A-s0-900": {
+            "z": 1.7861546209489905,
+            "raw": 0.15089006762978585
+          },
+          "B-s0-900": {
+            "z": 1.855486400309611,
+            "raw": 0.15172869327830804
+          },
+          "F-s0-900": {
+            "z": 1.5840436965073568,
+            "raw": 0.14844536757093296
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-320a-3p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.092738742683268,
+            "raw": 0.2354878056896097
+          },
+          "A-s0-900": {
+            "z": 0.9369140170159737,
+            "raw": 0.23266939640096537
+          },
+          "B-s0-900": {
+            "z": 0.4697533232378508,
+            "raw": 0.22421983852113953
+          },
+          "F-s0-900": {
+            "z": 0.7299042947393075,
+            "raw": 0.22892520162310995
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-320a-3p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.7806850531722471,
+            "raw": 0.28783896287828203
+          },
+          "A-s0-900": {
+            "z": 1.4210848642134344,
+            "raw": 0.2807055817223731
+          },
+          "B-s0-900": {
+            "z": 1.5184584892479283,
+            "raw": 0.2826371802121146
+          },
+          "F-s0-900": {
+            "z": 1.8616664142461106,
+            "raw": 0.2894453883830537
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-320a-3p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.2245746648910893,
+            "raw": 0.2533653491086808
+          },
+          "A-s0-900": {
+            "z": 2.405477191665627,
+            "raw": 0.256113012628067
+          },
+          "B-s0-900": {
+            "z": 2.255208134297655,
+            "raw": 0.2538306298754086
+          },
+          "F-s0-900": {
+            "z": 2.269062890515126,
+            "raw": 0.25404106479252936
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-484/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.887213274294733,
+            "raw": 0.2173067554498231
+          },
+          "A-s0-900": {
+            "z": 0.6653274121597325,
+            "raw": 0.2129267401921065
+          },
+          "B-s0-900": {
+            "z": 0.9594624725034219,
+            "raw": 0.2187329508255308
+          },
+          "F-s0-900": {
+            "z": 1.3322675157250679,
+            "raw": 0.22609210278660086
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-484/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.033097039042854,
+            "raw": 0.22810635302515037
+          },
+          "A-s0-900": {
+            "z": 1.0993796060035748,
+            "raw": 0.22934600486833406
+          },
+          "B-s0-900": {
+            "z": 1.638902045237045,
+            "raw": 0.23943644066318012
+          },
+          "F-s0-900": {
+            "z": 1.68869539178301,
+            "raw": 0.2403677023305288
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-484/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.9101263849369001,
+            "raw": 0.2091633711660177
+          },
+          "A-s0-900": {
+            "z": 0.7613157006084486,
+            "raw": 0.20636352889266427
+          },
+          "B-s0-900": {
+            "z": 0.5445069520795596,
+            "raw": 0.20228431709343478
+          },
+          "F-s0-900": {
+            "z": 1.260706060216671,
+            "raw": 0.21575945530780097
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-615-3p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.7807421236871368,
+            "raw": 0.236407174978809
+          },
+          "A-s0-900": {
+            "z": 1.4498018724716186,
+            "raw": 0.229992012639483
+          },
+          "B-s0-900": {
+            "z": 1.5691713909887754,
+            "raw": 0.23230594948107935
+          },
+          "F-s0-900": {
+            "z": 2.1146097395930274,
+            "raw": 0.2428790832704517
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-615-3p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.6298455421174262,
+            "raw": 0.24983469973757258
+          },
+          "A-s0-900": {
+            "z": 0.8375127121456158,
+            "raw": 0.25563221061210556
+          },
+          "B-s0-900": {
+            "z": 0.8278201500232167,
+            "raw": 0.2553616202520642
+          },
+          "F-s0-900": {
+            "z": 0.48330949535417184,
+            "raw": 0.24574380600359566
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-615-3p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.6362527308114418,
+            "raw": 0.2506196668666402
+          },
+          "A-s0-900": {
+            "z": 1.4902775611401327,
+            "raw": 0.24817080466551789
+          },
+          "B-s0-900": {
+            "z": 0.8433815119142388,
+            "raw": 0.23731855296701532
+          },
+          "F-s0-900": {
+            "z": 1.5804197224046699,
+            "raw": 0.24968301891363454
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-8485/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.6497623677656976,
+            "raw": 0.3006852772810317
+          },
+          "A-s0-900": {
+            "z": 1.5914854917599015,
+            "raw": 0.2992898544996534
+          },
+          "B-s0-900": {
+            "z": 1.1737240637870576,
+            "raw": 0.28928667907692707
+          },
+          "F-s0-900": {
+            "z": 1.5820644117974323,
+            "raw": 0.2990642694905409
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-8485/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1530566260535415,
+            "raw": 0.36014239501653955
+          },
+          "A-s0-900": {
+            "z": 1.061432191192704,
+            "raw": 0.35723960030773416
+          },
+          "B-s0-900": {
+            "z": 1.3208864945666596,
+            "raw": 0.3654594881592075
+          },
+          "F-s0-900": {
+            "z": 1.2370088082191395,
+            "raw": 0.36280212165554254
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-8485/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.894981842839921,
+            "raw": 0.30372841863085104
+          },
+          "A-s0-900": {
+            "z": 1.4239659715076296,
+            "raw": 0.29168826983728324
+          },
+          "B-s0-900": {
+            "z": 1.6185917076932475,
+            "raw": 0.2966633098844568
+          },
+          "F-s0-900": {
+            "z": 1.534527743575501,
+            "raw": 0.294514459500091
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-92a-3p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.325100578758148,
+            "raw": 0.31118601972466187
+          },
+          "A-s0-900": {
+            "z": 1.1014580190343586,
+            "raw": 0.3066562893584652
+          },
+          "B-s0-900": {
+            "z": 0.7181549690555871,
+            "raw": 0.2988927426208092
+          },
+          "F-s0-900": {
+            "z": 1.1680252004249068,
+            "raw": 0.30800456306499624
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-92a-3p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.08697994361066,
+            "raw": 0.33947366458976613
+          },
+          "A-s0-900": {
+            "z": 1.3129707325112685,
+            "raw": 0.34483154344079897
+          },
+          "B-s0-900": {
+            "z": 0.6378714281547513,
+            "raw": 0.3288260225841521
+          },
+          "F-s0-900": {
+            "z": 0.5588289455193122,
+            "raw": 0.32695205219754575
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-92a-3p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.2978766549211058,
+            "raw": 0.33819045220961735
+          },
+          "A-s0-900": {
+            "z": 0.7531110833122038,
+            "raw": 0.3263741278964937
+          },
+          "B-s0-900": {
+            "z": 0.8954888750202249,
+            "raw": 0.32946239604244065
+          },
+          "F-s0-900": {
+            "z": 1.012001967027171,
+            "raw": 0.33198964180397583
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-93-5p/2541",
+        "group": "mirna-target",
+        "split_sha256": "1646d414371e5d7318b265e585a34875dabe61d2f838a47982cb6a12666e3174",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 2.107620035606747,
+            "raw": 0.12988361031298917
+          },
+          "A-s0-900": {
+            "z": 1.581278204711811,
+            "raw": 0.12499077430345362
+          },
+          "B-s0-900": {
+            "z": 1.6208810444768262,
+            "raw": 0.12535891946902533
+          },
+          "F-s0-900": {
+            "z": 1.3487449057079097,
+            "raw": 0.12282916138956479
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-93-5p/2547",
+        "group": "mirna-target",
+        "split_sha256": "33edc13df714cf848e4c2cef3f2768bf2302fb90869faf568b8d0a8229a907dd",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.2570998458526241,
+            "raw": 0.1644742945948618
+          },
+          "A-s0-900": {
+            "z": 1.5839550637744577,
+            "raw": 0.17088022192458743
+          },
+          "B-s0-900": {
+            "z": 2.2787370855397877,
+            "raw": 0.18449702501473403
+          },
+          "F-s0-900": {
+            "z": 2.2199620353398686,
+            "raw": 0.18334511224193045
+          }
+        }
+      },
+      {
+        "unit": "mirna-target/target_hsa-miR-93-5p/413",
+        "group": "mirna-target",
+        "split_sha256": "f51636aa3aaa12762574af57bd10b286238b205b86ab0ce29d09de070c807087",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3736105281248152,
+            "raw": 0.13457651238823962
+          },
+          "A-s0-900": {
+            "z": 1.9205118332943405,
+            "raw": 0.14166048500951617
+          },
+          "B-s0-900": {
+            "z": 2.5271731758666416,
+            "raw": 0.1495185250261457
+          },
+          "F-s0-900": {
+            "z": 1.5262679005221673,
+            "raw": 0.1365538721719462
+          }
+        }
+      },
+      {
+        "unit": "mrl-sugimoto/target/2541",
+        "group": "mrl-sugimoto",
+        "split_sha256": "44576518770c17a949ac6c54e47dcf4c79e9efd85da7feb7c617b540231233a7",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.9594599616476837,
+            "raw": 0.36039786061222573
+          },
+          "A-s0-900": {
+            "z": 0.7644977418399472,
+            "raw": 0.3464958354512506
+          },
+          "B-s0-900": {
+            "z": 1.2245031638284956,
+            "raw": 0.3790424515599546
+          },
+          "F-s0-900": {
+            "z": 0.741649417722966,
+            "raw": 0.34485644568987445
+          }
+        }
+      },
+      {
+        "unit": "mrl-sugimoto/target/2547",
+        "group": "mrl-sugimoto",
+        "split_sha256": "d949d289033dda05f8dab46975aac43446728227fb7c41a4f5e65f8f5d0455aa",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1640609285432593,
+            "raw": 0.3820111709401141
+          },
+          "A-s0-900": {
+            "z": 0.7257935667030064,
+            "raw": 0.3545148537120412
+          },
+          "B-s0-900": {
+            "z": 1.1511758758430848,
+            "raw": 0.3812120463484879
+          },
+          "F-s0-900": {
+            "z": 0.42346856121090654,
+            "raw": 0.33517972915785127
+          }
+        }
+      },
+      {
+        "unit": "mrl-sugimoto/target/413",
+        "group": "mrl-sugimoto",
+        "split_sha256": "b9ae79c8e9d888df3faa1ff0e61af32726eafcc7fac35b102beac97b5d633ea4",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.5015103221304839,
+            "raw": 0.3207044129881547
+          },
+          "A-s0-900": {
+            "z": 0.5324872409079241,
+            "raw": 0.32271742319481833
+          },
+          "B-s0-900": {
+            "z": 0.5345205222061689,
+            "raw": 0.32284945254306985
+          },
+          "F-s0-900": {
+            "z": 0.6281281113593451,
+            "raw": 0.328914112084342
+          }
+        }
+      },
+      {
+        "unit": "rna-lifecycle-ietswaart/target/2541",
+        "group": "rna-lifecycle-ietswaart",
+        "split_sha256": "1f53275b480f11bb42e51fe8acf2765ef6a462f4f65137aa1dbbf50cd3bde597",
+        "metric": "micro_AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1921971293354496,
+            "raw": 0.6253398881221922
+          },
+          "A-s0-900": {
+            "z": 1.2799631636751272,
+            "raw": 0.6289205865676739
+          },
+          "B-s0-900": {
+            "z": 1.3243186731835832,
+            "raw": 0.6307302126393133
+          },
+          "F-s0-900": {
+            "z": 1.30016701130199,
+            "raw": 0.629744867695727
+          }
+        }
+      },
+      {
+        "unit": "rna-lifecycle-ietswaart/target/2547",
+        "group": "rna-lifecycle-ietswaart",
+        "split_sha256": "b00e6379739a1afdf7a6cd22de6ded1e247f6c2faa3dbdcb98f1f11d53883f13",
+        "metric": "micro_AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.9092282665070782,
+            "raw": 0.582739144137802
+          },
+          "A-s0-900": {
+            "z": 0.9757080158375929,
+            "raw": 0.5855313717384885
+          },
+          "B-s0-900": {
+            "z": 1.0968065296413234,
+            "raw": 0.5906176516365036
+          },
+          "F-s0-900": {
+            "z": 1.097599605823809,
+            "raw": 0.5906509617682126
+          }
+        }
+      },
+      {
+        "unit": "rna-lifecycle-ietswaart/target/413",
+        "group": "rna-lifecycle-ietswaart",
+        "split_sha256": "08917320fd2d167a2a936ac826c4b3063964715b99328e2fcb3de4587b859dda",
+        "metric": "micro_AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.0675566246830193,
+            "raw": 0.5995896365161932
+          },
+          "A-s0-900": {
+            "z": 1.1160061561926893,
+            "raw": 0.6017788136665176
+          },
+          "B-s0-900": {
+            "z": 1.0991433122483842,
+            "raw": 0.6010168712596031
+          },
+          "F-s0-900": {
+            "z": 1.2478468687558686,
+            "raw": 0.6077359956336579
+          }
+        }
+      },
+      {
+        "unit": "rna-loc-fazal/target/2541",
+        "group": "rna-loc-fazal",
+        "split_sha256": "c46f6b7b9f98a2f253c7bbf41ee99d245fbfa19f87378b8d1d767fd8335f8afd",
+        "metric": "micro_AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.2704445827846779,
+            "raw": 0.6109552634233374
+          },
+          "A-s0-900": {
+            "z": 0.07998768234295957,
+            "raw": 0.6001386748603447
+          },
+          "B-s0-900": {
+            "z": 0.2218805234390168,
+            "raw": 0.6081971724973984
+          },
+          "F-s0-900": {
+            "z": 0.4185475275691085,
+            "raw": 0.6193664504949816
+          }
+        }
+      },
+      {
+        "unit": "rna-loc-fazal/target/2547",
+        "group": "rna-loc-fazal",
+        "split_sha256": "e03f41f0732ee9a0d7ad63df4bcb756c6cff3d30cd12bc8f75ee1e7949a7b0c9",
+        "metric": "micro_AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.515283104470888,
+            "raw": 0.61284161337031
+          },
+          "A-s0-900": {
+            "z": 0.4271680206307996,
+            "raw": 0.6079828714513413
+          },
+          "B-s0-900": {
+            "z": 0.5633704477702874,
+            "raw": 0.6154931910625544
+          },
+          "F-s0-900": {
+            "z": 0.7323821396937481,
+            "raw": 0.6248126419052117
+          }
+        }
+      },
+      {
+        "unit": "rna-loc-fazal/target/413",
+        "group": "rna-loc-fazal",
+        "split_sha256": "44efe1d8f79da595aa78f642a08a8cef7a9d2766448930a24e30e1b0db805d2f",
+        "metric": "micro_AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.38013858179248444,
+            "raw": 0.6004074471081045
+          },
+          "A-s0-900": {
+            "z": 0.16532180768382387,
+            "raw": 0.5878690912864616
+          },
+          "B-s0-900": {
+            "z": 0.4243623064610386,
+            "raw": 0.6029886831310056
+          },
+          "F-s0-900": {
+            "z": 0.4942822409065516,
+            "raw": 0.6070697471947474
+          }
+        }
+      },
+      {
+        "unit": "rnahl-human/target/2541",
+        "group": "rnahl",
+        "split_sha256": "67496a2ec098f2e63926744988b609df49b401f64dfcd9f24a5070c7f652d7d3",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.3241616111456862,
+            "raw": 0.6476706793217769
+          },
+          "A-s0-900": {
+            "z": 1.3887042390959194,
+            "raw": 0.6522766246394331
+          },
+          "B-s0-900": {
+            "z": 1.2104696599857006,
+            "raw": 0.6394408782974043
+          },
+          "F-s0-900": {
+            "z": 1.3778050708813718,
+            "raw": 0.6515021788458233
+          }
+        }
+      },
+      {
+        "unit": "rnahl-human/target/2547",
+        "group": "rnahl",
+        "split_sha256": "ec73e8fc28786d00e60cba710b1efd012c41f29e182a25b1d6c3b0da2354f4be",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.5549010622853976,
+            "raw": 0.6457022661150891
+          },
+          "A-s0-900": {
+            "z": 1.3654339752853597,
+            "raw": 0.6318294775974386
+          },
+          "B-s0-900": {
+            "z": 1.4438430470759587,
+            "raw": 0.6376209867511793
+          },
+          "F-s0-900": {
+            "z": 1.6332143965932526,
+            "raw": 0.6513153594275103
+          }
+        }
+      },
+      {
+        "unit": "rnahl-human/target/413",
+        "group": "rnahl",
+        "split_sha256": "e94bd70267de5860ea3b889ad4633dda3694289616b1872940a063c5beb03884",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.2350488555974932,
+            "raw": 0.6212733260577606
+          },
+          "A-s0-900": {
+            "z": 1.2382238920787192,
+            "raw": 0.6215176191078682
+          },
+          "B-s0-900": {
+            "z": 1.1620901605508813,
+            "raw": 0.615626439661304
+          },
+          "F-s0-900": {
+            "z": 1.3953313063345847,
+            "raw": 0.6334551153287162
+          }
+        }
+      },
+      {
+        "unit": "rnahl-mouse/target/2541",
+        "group": "rnahl",
+        "split_sha256": "f93eeeb4348630e4d0d90d2b8da5d85a81927668470ae40afa7587aa80b9f0de",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.9587567589521825,
+            "raw": 0.5893147780459859
+          },
+          "A-s0-900": {
+            "z": 0.9500331961883532,
+            "raw": 0.5886691591509728
+          },
+          "B-s0-900": {
+            "z": 0.9381109779228871,
+            "raw": 0.5877855962269515
+          },
+          "F-s0-900": {
+            "z": 1.1423353472675986,
+            "raw": 0.6027269031194246
+          }
+        }
+      },
+      {
+        "unit": "rnahl-mouse/target/2547",
+        "group": "rnahl",
+        "split_sha256": "68d23a92ada261ef251e2d29ffc2edf2d95393677d84cd719151b75b8ce4a0b0",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1206801602088445,
+            "raw": 0.5978007913464574
+          },
+          "A-s0-900": {
+            "z": 1.0691444470484226,
+            "raw": 0.5944069158249877
+          },
+          "B-s0-900": {
+            "z": 0.9617718177456802,
+            "raw": 0.5872674552269495
+          },
+          "F-s0-900": {
+            "z": 1.2045472900325205,
+            "raw": 0.6032783277817573
+          }
+        }
+      },
+      {
+        "unit": "rnahl-mouse/target/413",
+        "group": "rnahl",
+        "split_sha256": "64676c61e1d2ca0225cb399aa88e305b1f02047f388486f504065fd726318ed8",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.056710819752323,
+            "raw": 0.5838179609939208
+          },
+          "A-s0-900": {
+            "z": 1.176572347360086,
+            "raw": 0.5921487756851428
+          },
+          "B-s0-900": {
+            "z": 1.1174646387852238,
+            "raw": 0.58805616397882
+          },
+          "F-s0-900": {
+            "z": 1.2071258597015813,
+            "raw": 0.5942524090611792
+          }
+        }
+      },
+      {
+        "unit": "translation-efficiency-human/target/2541",
+        "group": "te",
+        "split_sha256": "e6ae18889ad8accf418ed85bc8254231da47cd6933166e0a41ba4a42c062a518",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.8604028583688085,
+            "raw": 0.6906498949550466
+          },
+          "A-s0-900": {
+            "z": 0.9087240493062203,
+            "raw": 0.6932551252367177
+          },
+          "B-s0-900": {
+            "z": 1.0809458099049924,
+            "raw": 0.7023944957682788
+          },
+          "F-s0-900": {
+            "z": 1.0604246294326416,
+            "raw": 0.7013173964969829
+          }
+        }
+      },
+      {
+        "unit": "translation-efficiency-human/target/2547",
+        "group": "te",
+        "split_sha256": "136e61ab1ff055a4574e693418ca7115be360e75b1a44c3b223a00c3fb4309b3",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.0150066945233245,
+            "raw": 0.7218982609371374
+          },
+          "A-s0-900": {
+            "z": 1.0903134483389203,
+            "raw": 0.725837624760153
+          },
+          "B-s0-900": {
+            "z": 1.1647847157329432,
+            "raw": 0.7296870192334746
+          },
+          "F-s0-900": {
+            "z": 1.2828809975288062,
+            "raw": 0.7356977987029012
+          }
+        }
+      },
+      {
+        "unit": "translation-efficiency-human/target/413",
+        "group": "te",
+        "split_sha256": "722a86ad0d0d1c577527559bcb76cf04293bf4c5c8896f5576b0de521590333e",
+        "metric": "Pearson_r",
+        "values": {
+          "B0-s0-900": {
+            "z": 1.1463082842916972,
+            "raw": 0.7360598202306036
+          },
+          "A-s0-900": {
+            "z": 1.1739162956631204,
+            "raw": 0.7374578967551977
+          },
+          "B-s0-900": {
+            "z": 1.3222154411053724,
+            "raw": 0.7448605497657974
+          },
+          "F-s0-900": {
+            "z": 1.3730232651453285,
+            "raw": 0.7473554379302576
+          }
+        }
+      },
+      {
+        "unit": "utr-variants-bohn-utr5/target/2541",
+        "group": "utr-vep",
+        "split_sha256": "a0e68c72d2635b0f7137de91a5308257ffb2fd4325cfb46ac1b53266aa42a6c3",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.061368361709915685,
+            "raw": 0.8485670894761803
+          },
+          "A-s0-900": {
+            "z": -0.5763400818356165,
+            "raw": 0.8028960938051848
+          },
+          "B-s0-900": {
+            "z": 0.8812364443426591,
+            "raw": 0.9072838777384231
+          },
+          "F-s0-900": {
+            "z": 0.32078372381572307,
+            "raw": 0.867145733054824
+          }
+        }
+      },
+      {
+        "unit": "utr-variants-bohn-utr5/target/2547",
+        "group": "utr-vep",
+        "split_sha256": "4ac829cb72f6a2695a016648ea88f6b53846fc6cf935c63eed5a6ce06abcdbc4",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": 0.3590365010906029,
+            "raw": 0.8717600581236946
+          },
+          "A-s0-900": {
+            "z": -0.3897344887713101,
+            "raw": 0.8392925256561621
+          },
+          "B-s0-900": {
+            "z": -0.3015459055209094,
+            "raw": 0.8431164794801158
+          },
+          "F-s0-900": {
+            "z": -0.7208576598435774,
+            "raw": 0.8249346612982977
+          }
+        }
+      },
+      {
+        "unit": "utr-variants-bohn-utr5/target/413",
+        "group": "utr-vep",
+        "split_sha256": "da482a27e822f7bae00d07327872e02523a22c344f67bc4622fcf20c779f189a",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.6870426489178157,
+            "raw": 0.7171320346320346
+          },
+          "A-s0-900": {
+            "z": -1.7523730849385142,
+            "raw": 0.6006052281052281
+          },
+          "B-s0-900": {
+            "z": -0.9422251058299264,
+            "raw": 0.6892199467199467
+          },
+          "F-s0-900": {
+            "z": -0.5705863505041853,
+            "raw": 0.7298701298701298
+          }
+        }
+      },
+      {
+        "unit": "vep-traitgym-mendelian/target/2541",
+        "group": "traitgym-vep",
+        "split_sha256": "d64afa5db4aef0caaf85871470f9c65b5d7b9dc71d1211ea032466ae47f9bab0",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.842325846212054,
+            "raw": 0.18281496823587806
+          },
+          "A-s0-900": {
+            "z": -0.7753612390914929,
+            "raw": 0.192702192624147
+          },
+          "B-s0-900": {
+            "z": -0.8116721268954116,
+            "raw": 0.18734094418423242
+          },
+          "F-s0-900": {
+            "z": -0.9732741564452828,
+            "raw": 0.16348064549118368
+          }
+        }
+      },
+      {
+        "unit": "vep-traitgym-mendelian/target/2547",
+        "group": "traitgym-vep",
+        "split_sha256": "84de2a4bf701584553362b1e41890a793af8faaf96d5e7c2fbe93cb2a2997f41",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -0.7535923272992011,
+            "raw": 0.10368514508687096
+          },
+          "A-s0-900": {
+            "z": -0.6230915503801632,
+            "raw": 0.1146510236865578
+          },
+          "B-s0-900": {
+            "z": -0.7794436485821021,
+            "raw": 0.10151287870254389
+          },
+          "F-s0-900": {
+            "z": -1.1630377912400864,
+            "raw": 0.069279761787477
+          }
+        }
+      },
+      {
+        "unit": "vep-traitgym-mendelian/target/413",
+        "group": "traitgym-vep",
+        "split_sha256": "32a493519a4fee2ab14b7fddc0cab819bbd65e86bd3ec509e8d8c4e508fa8aeb",
+        "metric": "AUPRC",
+        "values": {
+          "B0-s0-900": {
+            "z": -1.0233849344785886,
+            "raw": 0.12486982832458764
+          },
+          "A-s0-900": {
+            "z": -0.6406792817521854,
+            "raw": 0.177091241441041
+          },
+          "B-s0-900": {
+            "z": -0.8224275251067407,
+            "raw": 0.15229111102281284
+          },
+          "F-s0-900": {
+            "z": -0.8069164485300799,
+            "raw": 0.15440764714403346
+          }
+        }
+      }
+    ],
+    "extension_criterion": "Continue 1800 and 2700 by the scheduled eligibility checks independently of early score direction.",
+    "interaction_B_minus_A_minus_F_plus_B0": {
+      "0": {
+        "validation_z_delta": 0.10301308515226903,
+        "by_split": {
+          "413": -0.063992901106458,
+          "2541": 0.16141778824092234,
+          "2547": 0.2116143683223427
+        },
+        "by_source": {
+          "eclip": -0.15116407236468898,
+          "mirna-target": -0.13057010918415202,
+          "mrl-sugimoto": 0.5730687114850269,
+          "rna-lifecycle-ietswaart": -0.10934676199607951,
+          "rna-loc-fazal": 0.019263375963800594,
+          "rnahl": -0.17741029964325206,
+          "te": -0.09987296049596628,
+          "utr-vep": 1.019978529650669,
+          "traitgym-vep": -0.016828647044935696
+        },
+        "by_dataset": {
+          "eclip-binding-hepg2": -0.15116407236468898,
+          "mirna-target": -0.13057010918415202,
+          "mrl-sugimoto": 0.5730687114850269,
+          "rna-lifecycle-ietswaart": -0.10934676199607951,
+          "rna-loc-fazal": 0.019263375963800594,
+          "rnahl-human": -0.15606616120936323,
+          "rnahl-mouse": -0.19875443807714044,
+          "translation-efficiency-human": -0.09987296049596628,
+          "utr-variants-bohn-utr5": 1.019978529650669,
+          "vep-traitgym-mendelian": -0.016828647044935696
+        },
+        "raw_metric_by_dataset": {
+          "eclip-binding-hepg2": -0.006279975206697763,
+          "mirna-target": -0.003322602121174939,
+          "mrl-sugimoto": 0.03784633190060971,
+          "rna-lifecycle-ietswaart": -0.004776397586223391,
+          "rna-loc-fazal": 0.0012146311332074111,
+          "rnahl-human": -0.011520599580758462,
+          "rnahl-mouse": -0.013813248268126577,
+          "translation-efficiency-human": -0.005123746330623846,
+          "utr-variants-bohn-utr5": 0.07077837146018962,
+          "vep-traitgym-mendelian": -0.006365878872504727
+        }
+      }
+    }
+  }
+}
