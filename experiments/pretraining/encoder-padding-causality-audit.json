@@ -1,0 +1,324 @@
+{
+  "scope": "CPU-only architecture and provenance review. Reused existing FP32 checks without running new GPU inference or changing training or selection.",
+  "paths_relative_to": "workspace root",
+  "as_of_utc": "2026-12-13T05:56:58.266923+00:00",
+  "conclusion": "The active six-layer encoder uses causal forward scans. In exact arithmetic, trailing zero padding cannot introduce reverse context into valid prefixes. Layer normalization is per position and mean pooling excludes the right pad. E still changes in-batch negatives, projection-head BatchNorm cohorts and update order.",
+  "limits": "The FP32 checks compare selected inputs pooled individually and in a padded batch. A shared receipt counts once. They do not establish arbitrary-length or BF16 bitwise equality or isolate the effect of any one E change.",
+  "models": {
+    "local-20000": {
+      "encoder_sha256": "7f92b8e627cf66554b23ac9c859ef474cd9dbcebb510fb06e8201ac4870269ff",
+      "step": 20000,
+      "checkpoint_sha256": "d191b0c1b05c0d860da83a6a1c9b631188d08196a45c72180ffaf7b58fa9f5e3",
+      "parameters": 10179072,
+      "checkpoint": "outputs/orthrus-step-20000.ckpt",
+      "mixer_class_by_layer": [
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba"
+      ],
+      "encoder_state_key_count": 70,
+      "encoder_key_names_sha256": "b491eaf188f6b239a17d5269cb5a6bb7c636fae12359232d6bb91f57850572f1",
+      "bidirectional_branch_keys": 0,
+      "per_position_LayerNorm_width": 512,
+      "existing_fp32_check": {
+        "unique_receipts": 8,
+        "max_absolute_difference": 2.682209014892578e-07,
+        "receipts": {
+          "work/mrnabench-eval/annotation-check/local-20000--eclip-binding-hepg2.json": {
+            "receipt_sha256": "79582d9931becadcab9fd71334442c417ad191f8a453854d7a6f4332e2c1ac6b",
+            "linked_panel_datasets": [
+              "eclip-binding-hepg2"
+            ],
+            "max_abs": 1.7881393432617188e-07
+          },
+          "work/mrnabench-eval/annotation-check/local-20000--mirna-target.json": {
+            "receipt_sha256": "1cc2b97c3eb377f62adb7b2304553505356b261adb7c7427c177ce38b2972dbc",
+            "linked_panel_datasets": [
+              "mirna-target"
+            ],
+            "max_abs": 2.682209014892578e-07
+          },
+          "work/mrnabench-eval/embeddings/local-20000--additional.json": {
+            "receipt_sha256": "dabca17cbd97837b2f5882523028d64f84002cc9953e191f6ed849f608d515fe",
+            "linked_panel_datasets": [
+              "vep-traitgym-mendelian",
+              "utr-variants-bohn-utr5",
+              "rna-loc-fazal"
+            ],
+            "max_abs": 2.384185791015625e-07
+          },
+          "work/mrnabench-eval/annotation-check/local-20000--rna-lifecycle-ietswaart.json": {
+            "receipt_sha256": "724bc79e18dcd5c269229b4e58b29fdc568d888141ee3c135da57aaeb3438073",
+            "linked_panel_datasets": [
+              "rna-lifecycle-ietswaart"
+            ],
+            "max_abs": 1.7881393432617188e-07
+          },
+          "work/autoresearch/pretraining/evaluation/controls/local-20000/features/rnahl-human.json": {
+            "receipt_sha256": "44dcc6ae705bacf8fc3499e401a5ffded2f8f9bb1373d85e69e98222a5f34092",
+            "linked_panel_datasets": [
+              "rnahl-human"
+            ],
+            "max_abs": 1.4901161193847656e-07
+          },
+          "work/autoresearch/pretraining/evaluation/controls/local-20000/features/rnahl-mouse.json": {
+            "receipt_sha256": "632c75328455a858ee677688b1e1f9e730ad94fc1d8c217777d1b2363617fcf2",
+            "linked_panel_datasets": [
+              "rnahl-mouse"
+            ],
+            "max_abs": 2.384185791015625e-07
+          },
+          "work/autoresearch/pretraining/evaluation/controls/local-20000/features/translation-efficiency-human.json": {
+            "receipt_sha256": "e9b563f428bfe200a93d40385724094cfd10e086c5b4460e46dee927907af8e6",
+            "linked_panel_datasets": [
+              "translation-efficiency-human"
+            ],
+            "max_abs": 1.7881393432617188e-07
+          },
+          "work/autoresearch/pretraining/evaluation/controls/local-20000/features/mrl-sugimoto.json": {
+            "receipt_sha256": "05e02ce93176fcc890aa8698de3786d23ba1f81f6a4cea6e8637a987e7a3aa32",
+            "linked_panel_datasets": [
+              "mrl-sugimoto"
+            ],
+            "max_abs": 2.384185791015625e-07
+          }
+        }
+      }
+    },
+    "board-orthrus-large-6": {
+      "encoder_sha256": "4c15e187b8fa9d86e0c6bdb36b810c854a099eb6de52d8820d05b226a78efcae",
+      "step": null,
+      "checkpoint_sha256": "a188c974493679d9eb5d18b5ecc3148f3634cd785e20f8303d6f313f62f00c08",
+      "parameters": 10179072,
+      "checkpoint": "work/mrnabench-eval/assets/board-orthrus-large-6/pytorch_model.bin",
+      "mixer_class_by_layer": [
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba",
+        "mamba_ssm.modules.mamba_simple.Mamba"
+      ],
+      "encoder_state_key_count": 70,
+      "encoder_key_names_sha256": "b491eaf188f6b239a17d5269cb5a6bb7c636fae12359232d6bb91f57850572f1",
+      "bidirectional_branch_keys": 0,
+      "per_position_LayerNorm_width": 512,
+      "existing_fp32_check": {
+        "unique_receipts": 8,
+        "max_absolute_difference": 1.7881393432617188e-07,
+        "receipts": {
+          "work/mrnabench-eval/annotation-check/board-orthrus-large-6--eclip-binding-hepg2.json": {
+            "receipt_sha256": "3e1f4d6f081ebaa7eb1aad185721bd903d2dbdba0aae90b64a492501c3d3a859",
+            "linked_panel_datasets": [
+              "eclip-binding-hepg2"
+            ],
+            "max_abs": 8.940696716308594e-08
+          },
+          "work/mrnabench-eval/annotation-check/board-orthrus-large-6--mirna-target.json": {
+            "receipt_sha256": "66b77cccd8ac2be2ae365430ec64402368762dc767748e34991f3e63d7b08ed8",
+            "linked_panel_datasets": [
+              "mirna-target"
+            ],
+            "max_abs": 8.940696716308594e-08
+          },
+          "work/mrnabench-eval/embeddings/board-orthrus-large-6--additional.json": {
+            "receipt_sha256": "82d974c9fa0091bede7a2eafbbd3cb0ff855b816f3e9250a5e26a05d115b1e68",
+            "linked_panel_datasets": [
+              "vep-traitgym-mendelian",
+              "utr-variants-bohn-utr5",
+              "rna-loc-fazal"
+            ],
+            "max_abs": 1.2665987014770508e-07
+          },
+          "work/mrnabench-eval/annotation-check/board-orthrus-large-6--rna-lifecycle-ietswaart.json": {
+            "receipt_sha256": "6f93619f95071ea59b0d4eaec203cf6de739817e6a07e556d214e8bdcc2e9759",
+            "linked_panel_datasets": [
+              "rna-lifecycle-ietswaart"
+            ],
+            "max_abs": 1.7881393432617188e-07
+          },
+          "work/autoresearch/pretraining/evaluation/controls/board-orthrus-large-6/features/rnahl-human.json": {
+            "receipt_sha256": "17325cd241d653380b2433875e179a46df55b91b58c6dfa26c804b59a7d53769",
+            "linked_panel_datasets": [
+              "rnahl-human"
+            ],
+            "max_abs": 1.1920928955078125e-07
+          },
+          "work/autoresearch/pretraining/evaluation/controls/board-orthrus-large-6/features/rnahl-mouse.json": {
+            "receipt_sha256": "ced003c119ec3c69b5682d0e90dd3e620a4dd68012666415f82c9a3f80422c5b",
+            "linked_panel_datasets": [
+              "rnahl-mouse"
+            ],
+            "max_abs": 1.1920928955078125e-07
+          },
+          "work/autoresearch/pretraining/evaluation/controls/board-orthrus-large-6/features/translation-efficiency-human.json": {
+            "receipt_sha256": "9ca2b3a23a93031d0a582d81463689ffbdd42bd504bb154e7a375d7ecc96092f",
+            "linked_panel_datasets": [
+              "translation-efficiency-human"
+            ],
+            "max_abs": 8.940696716308594e-08
+          },
+          "work/autoresearch/pretraining/evaluation/controls/board-orthrus-large-6/features/mrl-sugimoto.json": {
+            "receipt_sha256": "f08f44e3ea0a3f084a7d98618f183a05769c0027473af076682879a0084e8d14",
+            "linked_panel_datasets": [
+              "mrl-sugimoto"
+            ],
+            "max_abs": 1.4901161193847656e-07
+          }
+        }
+      }
+    }
+  },
+  "additional_existing_fp32_checks": {
+    "gather-scratch-s0-v1": {
+      "step": 900,
+      "checkpoint_sha256": "348d950290a082e459a63f0f6562876f0edbb8323f30f603d8686c911e557c8e",
+      "unique_receipts": 10,
+      "max_absolute_difference": 2.384185791015625e-07
+    },
+    "baseline-scratch-s0-v1-to-1800": {
+      "step": 1800,
+      "checkpoint_sha256": "8362436b047032579481d4dc8213c5bfb3d4a7011ed0c9b47325ecb7642bfff8",
+      "unique_receipts": 10,
+      "max_absolute_difference": 2.086162567138672e-07
+    }
+  },
+  "sources": {
+    "work/Orthrus/orthrus/config/model.yaml": {
+      "sha256": "c61302446438ad88775e4117fffcf9591dbbe261903ce258137fe147911fd5c0",
+      "lines": [
+        [
+          72,
+          80
+        ]
+      ],
+      "role": "Six layers, six tracks, null bidirectional option."
+    },
+    "work/Orthrus/orthrus/model.py": {
+      "sha256": "f4cba59ea60b44f151535732e9802ee31fbd5bf1ad2578e837fb2e03a69a7a52",
+      "lines": [
+        [
+          81,
+          92
+        ]
+      ],
+      "role": "Constructs MixerModel."
+    },
+    "work/Orthrus/orthrus/mamba.py": {
+      "sha256": "3c54aec6b2b58da6fa236d04b9955b0ca6358cc5016412242090df0301c3b204",
+      "lines": [
+        [
+          15,
+          69
+        ],
+        [
+          88,
+          104
+        ],
+        [
+          134,
+          159
+        ],
+        [
+          167,
+          190
+        ],
+        [
+          208,
+          229
+        ]
+      ],
+      "role": "BiMamba defines the reverse path. The block factory always builds Mamba. Pooling uses valid positions only."
+    },
+    "work/venv/lib/python3.10/site-packages/mamba_ssm/modules/mamba_simple.py": {
+      "sha256": "dc035a4dcfbc9f9809e2bb60764f7bfe38259b6397968399fc33cad159300a43",
+      "lines": [
+        [
+          145,
+          155
+        ],
+        [
+          168,
+          202
+        ],
+        [
+          333,
+          350
+        ]
+      ],
+      "role": "Causal mixing and normalization across features per position."
+    },
+    "work/venv/lib/python3.10/site-packages/mamba_ssm/ops/selective_scan_interface.py": {
+      "sha256": "fe606b4c7e81b47bb091cf59dc474aece1112a6ca01eb6f22309090e56030bc4",
+      "lines": [
+        [
+          138,
+          139
+        ],
+        [
+          187,
+          193
+        ],
+        [
+          225,
+          230
+        ]
+      ],
+      "role": "Forward recurrence and the fused causal convolution and scan calls."
+    },
+    "work/Orthrus/orthrus/data_loader.py": {
+      "sha256": "9593e020945193af0c7eda97593bf67651d7d9b90e1ac8f8b2f6a93a6a62fdc4",
+      "lines": [
+        [
+          491,
+          495
+        ],
+        [
+          517,
+          529
+        ]
+      ],
+      "role": "Both views use zero padding at the right."
+    },
+    "work/autoresearch/pretraining/evaluation/embed_encoder.py": {
+      "sha256": "b0f3c1c8d91febccf7d4ad20a807ee98166082c9735a17072ed69eebe06a186b",
+      "lines": [
+        [
+          33,
+          70
+        ],
+        [
+          95,
+          121
+        ],
+        [
+          133,
+          136
+        ]
+      ],
+      "role": "Strict encoder loading and pooled representation check."
+    },
+    "work/mrnabench-eval/evaluate.py": {
+      "sha256": "5d26f0a4a250063b4e836df150a100df9d7c29149d16ed08f3d0720315f2e072",
+      "lines": [
+        [
+          120,
+          148
+        ],
+        [
+          160,
+          179
+        ]
+      ],
+      "role": "Historical pooled representation check for individual versus batched inputs."
+    },
+    "work/autoresearch/pretraining/evaluation/panel.json": {
+      "sha256": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
+      "lines": [],
+      "role": "Panel-to-receipt mapping."
+    }
+  }
+}
