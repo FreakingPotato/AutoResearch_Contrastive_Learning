@@ -12,15 +12,15 @@
 
 基线和候选使用同一数据协议、初始化种子、学习率日程及验证划分。验证集负责选择方案，测试成绩在方案锁定后确认。数据准备和基准评测耗时另外记录。
 
-[预先固定的研究计划](experiments/pretraining/research-plan.md) · [十数据集验证面板](experiments/pretraining/validation-panel.json)
+[预先固定的研究计划](experiments/pretraining/research-plan.md) · [十数据集验证面板](experiments/pretraining/validation-panel.json) · [编码器与梯度复核](experiments/pretraining/review-notes.md)
 
 ## 历史辅助分析
 
 以下为此前归档的检查点回顾及冻结特征结果。表中历史 16k 到 20k 的时间差来自同一次预训练。
 
-## 编码器预训练进度
+### 2026-12-12 归档进度
 
-**新增预训练 0 轮。** 本阶段没有更新 Orthrus 编码器参数。已完成的工作包括历史检查点回顾、同机原版对照和冻结特征评估。
+**该历史阶段新增预训练 0 轮。** 当时的辅助分析没有更新 Orthrus 编码器参数。已完成的工作包括历史检查点回顾、同机原版对照和冻结特征评估。
 
 | 预训练目标 | 当前记录 |
 |---|---|
