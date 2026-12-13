@@ -1,0 +1,285 @@
+{
+  "experiment": "syncbn-scratch-s0-v1",
+  "method": "D",
+  "training_seed": 0,
+  "initial_checkpoint_capture": {
+    "step": 0,
+    "checkpoint_sha256": "4cbb4a164e8c0ee1734e5be42c36a01a53c14e5b9254acf5def84699ba7e8979",
+    "actual_start_utc": "2026-12-13T12:23:02+00:00",
+    "initial_state_hashes": {
+      "encoder": "d0275862ba2b2beb4b5258bec724147192f534e2ad28ea16bea8520a40bcb6be",
+      "head_parameters": "49876cf45593c660c59bd5683585a8c2f23329af1e85ffb1f225020d167f1fa0",
+      "head_state": "ea41b5f337817eae1e0f14ed96fe77ee4513c64c15834ce732436127302d4fa5"
+    },
+    "model_state_tensors": 85,
+    "optimizer_params": 79,
+    "optimizer_initial_state_entries": 0,
+    "checkpoint_and_cpu_b0_model_states_equal": true,
+    "rank_rng_fields": [
+      "cuda",
+      "numpy",
+      "python",
+      "torch"
+    ],
+    "bn_modules": [
+      "layers.1",
+      "layers.3"
+    ],
+    "initial_lr": [
+      0.0001,
+      0.0001
+    ],
+    "sources": {
+      "train.py": "148e7950d5518fcd78dfe4a16c04ccaab912d26266c088e6ffa9e5bae9d7fb40",
+      "sync_projector_bn.py": "3f14f2382cea577144651e06d939aace5dda357761b5e08792bc4e4460b8c5da",
+      "further_train.py": "2270dd34292ee4a9a16a61ebc51b0cdaf5fca26d9eb971ffcb99d4a597b09e08"
+    }
+  },
+  "scored_step_900": {
+    "checkpoint": {
+      "file": "runs/syncbn-scratch-s0-v1/step-00900.ckpt",
+      "bytes": 129399910,
+      "sha256": "02669c3d117ddac338ce9b65a119d42a2878c99fd7626d9ec1460c9e2d5c83c2",
+      "git_blob_sha1": "52bc6fa74810b58aacc663f47e33c4d66b8037b5"
+    },
+    "progress": {
+      "step": 900,
+      "elapsed_seconds": 1595.030934725888,
+      "startup_seconds": 3.548713959986344,
+      "train_seconds": 1588.0460050865076,
+      "data_seconds": 6.3436127260793,
+      "checkpoint_seconds": 3.253522285958752,
+      "pairs": 56700,
+      "nt": 231141978,
+      "ortho": 20293
+    },
+    "encoder_update": {
+      "sha256": "51e12a4e668f779a904fe5fa6607110a91dde69a86406964e7405c31ea5f32bf",
+      "changed_elements": 10179070,
+      "delta_l2": 23.731818168265093,
+      "relative_delta_l2": 0.031199791348314524
+    },
+    "changed_encoder_groups": [
+      "embedding",
+      "layers.0",
+      "layers.1",
+      "layers.2",
+      "layers.3",
+      "layers.4",
+      "layers.5",
+      "norm_f"
+    ],
+    "changed_head_state_tensors": 15,
+    "head_state_sha256": "348dafa5dad7f6f1b0a8e1b9153384d34d1f3fa943142b84c6ac11f58bd23671",
+    "optimizer_states": 79,
+    "adamw_step_all_parameters": 900,
+    "lr": [
+      0.0005050000000000009,
+      0.0005050000000000009
+    ],
+    "bn_updates_per_layer": {
+      "layers.1": 1800,
+      "layers.3": 1800
+    }
+  },
+  "terminal_training": {
+    "checkpoint": {
+      "file": "runs/syncbn-scratch-s0-v1/final.ckpt",
+      "bytes": 129400102,
+      "sha256": "b890528b71363f6f7e10f0e6b0540977332c973e69c775ca81eb09815acaba8c",
+      "git_blob_sha1": "b18f36ed6103f500a4561f5a8bcc21d095c46eff"
+    },
+    "progress": {
+      "step": 1000,
+      "elapsed_seconds": 1772.1178512179758,
+      "startup_seconds": 3.548713959986344,
+      "train_seconds": 1762.6957996161655,
+      "data_seconds": 6.356796741252765,
+      "checkpoint_seconds": 4.230802801903337,
+      "pairs": 63000,
+      "nt": 257135365,
+      "ortho": 22486
+    },
+    "encoder_update": {
+      "sha256": "0561b183fae24a5c84007d73b83d77a6a5189a98e435cf09c92af19310efbdd2",
+      "changed_elements": 10179071,
+      "delta_l2": 26.428596712941427,
+      "relative_delta_l2": 0.03474519723799162
+    },
+    "changed_encoder_groups": [
+      "embedding",
+      "layers.0",
+      "layers.1",
+      "layers.2",
+      "layers.3",
+      "layers.4",
+      "layers.5",
+      "norm_f"
+    ],
+    "changed_head_state_tensors": 15,
+    "head_state_sha256": "74a02b15eb2ed4e3e32d7ac3cdfa7fbb99d94033bd573cc6724928a21494956a",
+    "optimizer_states": 79,
+    "adamw_step_all_parameters": 1000,
+    "lr": [
+      0.0005500000000000012,
+      0.0005500000000000012
+    ],
+    "bn_updates_per_layer": {
+      "layers.1": 2000,
+      "layers.3": 2000
+    }
+  },
+  "actual_terminal_state": {
+    "stop_reason": "target_steps",
+    "completed_run_elapsed_seconds": 1772.620150880888,
+    "rank_syncbn_receipts": [
+      {
+        "head_state_sha256": "74a02b15eb2ed4e3e32d7ac3cdfa7fbb99d94033bd573cc6724928a21494956a",
+        "peak_allocated_mib": 19577.35009765625,
+        "peak_reserved_mib": 23632.0
+      },
+      {
+        "head_state_sha256": "74a02b15eb2ed4e3e32d7ac3cdfa7fbb99d94033bd573cc6724928a21494956a",
+        "peak_allocated_mib": 19582.15771484375,
+        "peak_reserved_mib": 23522.0
+      }
+    ]
+  },
+  "same_seed_b0_matching_logged_counter_rows": 48,
+  "validation": {
+    "z": 0.5265625102676084,
+    "step": 900,
+    "units": 144,
+    "same_seed_b0_z": 0.6372482138832818,
+    "same_seed_d_minus_b0": {
+      "delta_z": -0.11068570361567347,
+      "split_seeds": {
+        "413": -0.14478064333678273,
+        "2541": -0.027435399619960287,
+        "2547": -0.15984106789027738
+      },
+      "sources": {
+        "eclip": -0.0601205739948491,
+        "mirna-target": -0.20012541671924847,
+        "mrl-sugimoto": -0.24403719457783865,
+        "rna-lifecycle-ietswaart": -0.05890622547764538,
+        "rna-loc-fazal": -0.08395534614188042,
+        "rnahl": -0.07721144352960198,
+        "te": -0.05184753036864039,
+        "traitgym-vep": 0.2314556686739783,
+        "utr-vep": -0.451423270405335
+      }
+    },
+    "paired_seed_result": null,
+    "evaluation_wall_seconds": 440.0
+  },
+  "score_files": 21,
+  "unchanged_score_files": 20,
+  "curve_points": 877,
+  "plotted_data_vertices": 2631,
+  "paired_points": 9,
+  "report_artifacts": {
+    "public-status.json": {
+      "file": "evaluation/report/public-status.json",
+      "bytes": 59161,
+      "sha256": "bedae21b60625140126044f788eba9b3eab19cb81b5af4c65548c85099c82e5f",
+      "git_blob_sha1": "2264277d0f1c64a4f18c52cbb0b0d8799449e751"
+    },
+    "public-time-to-performance.json": {
+      "file": "evaluation/report/public-time-to-performance.json",
+      "bytes": 213432,
+      "sha256": "bc6c5aefa57ad79f2de63c09b2d89b9c1f91ea3a7a4de5632a459188d12220da",
+      "git_blob_sha1": "919ba8967c6963586d5f22f7e1e3eef280399f3c"
+    },
+    "performance.svg": {
+      "file": "evaluation/report/performance.svg",
+      "bytes": 104639,
+      "sha256": "2edceeb6345ff0283f3964f5171b7935364071e476eddcb90b60c1bba68a1838",
+      "git_blob_sha1": "74a28d8a95e3db7c6f785a88e235ecce8ab3eb77"
+    },
+    "performance.png": {
+      "file": "evaluation/report/performance.png",
+      "bytes": 151867,
+      "sha256": "46966d7e69730b262c45f2ab057054598df6a4439153667eace7a58210a06480",
+      "git_blob_sha1": "a5d686232ed88bc8c2704adfdaccf7e8f58cd6b2"
+    },
+    "current-training-curves.json": {
+      "file": "evaluation/report/current-training-curves.json",
+      "bytes": 868474,
+      "sha256": "d6eb35b5d68cc9f5963b3adfa628b4574b57434b29cee899e311c9ac7a032236",
+      "git_blob_sha1": "d4a0370bf87f2c19d92d5c8d67d7436d6174ad0c"
+    },
+    "current-training-curves.csv": {
+      "file": "evaluation/report/current-training-curves.csv",
+      "bytes": 261897,
+      "sha256": "e4120221f3e732f365efec7bb0ac4746d9d80bfad4977b71268cf9c7ec5a1251",
+      "git_blob_sha1": "0e38ea38da0a5ea2a665dcf50900b58029dc5e8d"
+    },
+    "current-training-curves.svg": {
+      "file": "evaluation/report/current-training-curves.svg",
+      "bytes": 167927,
+      "sha256": "43cd22eaca526145f15a6fbf265e8410124346e65a1ef46a7000b770bd16d90e",
+      "git_blob_sha1": "e75808df351f3ddcb0ba927fedf7cf715d3ef8d9"
+    },
+    "current-training-curves.png": {
+      "file": "evaluation/report/current-training-curves.png",
+      "bytes": 281628,
+      "sha256": "24c024e7e26f32d62d501d605a9e7ec78c18a356b2100299b38389d581db85d2",
+      "git_blob_sha1": "032cbc9098d405cbf8a84400ddb42d4c5b15b903"
+    },
+    "public-current-training-curves.json": {
+      "file": "evaluation/report/public-current-training-curves.json",
+      "bytes": 47601,
+      "sha256": "d45ce60fc8a3216146238167739a653ff459be0f7a0417ca7fa05f6fe3ffec2f",
+      "git_blob_sha1": "ad0c3bf86d1bc9e6a71a17d1b9d10581c9bfef89"
+    },
+    "paired-training-performance.json": {
+      "file": "evaluation/report/paired-training-performance.json",
+      "bytes": 86761,
+      "sha256": "a9de652f0be7d93374603c56d2d0307719a9ed0c5a038fb23f677036c035c054",
+      "git_blob_sha1": "df9b055859dd9f091c355cc604544e52f57a6ed1"
+    },
+    "paired-training-performance.csv": {
+      "file": "evaluation/report/paired-training-performance.csv",
+      "bytes": 16521,
+      "sha256": "c4b4e2a5b599837561e2d668ab53a4501bb17155d2bbd7933ac98f47d405d90b",
+      "git_blob_sha1": "672ed472a301ec2cbb70797c54742ab1d47ff0fb"
+    },
+    "paired-training-performance.svg": {
+      "file": "evaluation/report/paired-training-performance.svg",
+      "bytes": 98780,
+      "sha256": "2c2924c44388a071064f9ed811c73428b0c16fdf68e72c2f49abe9ab5bfaf399",
+      "git_blob_sha1": "7249461db71bcb12f1fef506296548d934280551"
+    },
+    "paired-training-performance.png": {
+      "file": "evaluation/report/paired-training-performance.png",
+      "bytes": 121721,
+      "sha256": "1c7540f32e56e3ee64601b8f76638c1549cc538ef0312acbc3789ea9805fef32",
+      "git_blob_sha1": "0db634414b8bf07946042b8622019522aa30d33b"
+    },
+    "paired-training-performance-manifest.json": {
+      "file": "evaluation/report/paired-training-performance-manifest.json",
+      "bytes": 1416,
+      "sha256": "bab81df732634492db531543b2135ad919889748628e61e4c6605c0448a944e7",
+      "git_blob_sha1": "b5f48999abd7566e6da690f25f368667a42e93b7"
+    }
+  },
+  "new_raw": {
+    "file": "evaluation/report/public-results/syncbn-scratch-s0-v1.json",
+    "bytes": 37003,
+    "sha256": "94a70b406a64792f8d3f9b47f567df54afa55b8b7dbba65ef535d8905249b8ff",
+    "git_blob_sha1": "2f69153778e9d1213f5bdc70b712b3b6ed298906"
+  },
+  "new_shard": {
+    "file": "evaluation/report/public-current-training-curves/D-s0-d7fda3e0b1c9.csv",
+    "bytes": 13402,
+    "sha256": "d7fda3e0b1c97ff13527d1adf28ad10a1b012d9d14514601733f0c108a0dc796",
+    "git_blob_sha1": "97f13c05a09f1bae54b04ea514fb9b40ec0449b0"
+  },
+  "next_job": {
+    "experiment": "syncbn-scratch-s1-v1",
+    "stage": "training",
+    "launcher_pid": 3418767,
+    "proc_start_ticks": "111932507"
+  }
+}
