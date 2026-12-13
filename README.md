@@ -41,6 +41,27 @@ SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查，两个�
 
 [预先固定的研究计划](experiments/pretraining/research-plan.md) · [72 小时续训和全榜收尾规则](experiments/pretraining/scheduler-plan.md) · [十数据集验证面板](experiments/pretraining/validation-panel.json) · [编码器与梯度复核](experiments/pretraining/review-notes.md) · [后续 SyncBN 对照协议](experiments/pretraining/SyncBN-protocol.md)
 
+### 30 分钟基线与学习曲线
+
+三臂约 30 分钟均到达 1,000 步，仍处在原定 2,000 步学习率预热中。历史 20k 的预热终点实测为 59:03。30 分钟检查点用于同预算早期筛选；继续使用预热后的 1,800、2,700 步及长期曲线判断稳定性。B0 和 A 的 DCL 损失同轴展示，B 的新目标单独展示。梯度记录发生在裁剪前。
+
+<details>
+<summary>展开当前训练损失、梯度、学习率及历史 20k 曲线</summary>
+
+![三臂实测训练诊断](experiments/pretraining/training-diagnostics.svg)
+
+![历史20k完整训练损失](experiments/pretraining/historical-training-loss.svg)
+
+历史时间轴仅使用实测心跳。历史内部验证与训练的基因组有重叠，仅作训练诊断。方案比较采用固定 mRNABench 外部验证面板。
+
+[曲线原始记录](experiments/pretraining/training-diagnostics.csv) · [计时与日志哈希](experiments/pretraining/training-diagnostics.json)
+
+</details>
+
+下一项 E 将评估长度分组的负样本批次与填充效率。同一批 31,752 个配对的 CPU 审计显示，九批窗口把填充率从 51.60% 降到 23.72%，较慢卡每步填充工作量代理减少 36.38%。重组保留完整配对与掩码，改变负样本及 BN 共批成员。实际双卡吞吐、峰值显存与模型表现仍待预检和训练。[E 预注册](experiments/pretraining/E-protocol.md) · [达到同等性能的时间口径](experiments/pretraining/time-to-performance.md)
+
+固定 C 探针对特征尺度可能敏感。独立的五折验证诊断已排在历史 20k 正式重算之后，仅使用训练与验证划分，保留原始快速面板排名。[诊断协议](experiments/pretraining/probe-sensitivity.md)
+
 ## 历史辅助分析
 
 以下为此前归档的检查点回顾及冻结特征结果。表中历史 16k 到 20k 的时间差来自同一次预训练。
