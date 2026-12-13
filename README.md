@@ -52,7 +52,7 @@ SyncBN 已通过实际双卡 NCCL 的 FP32/BF16 数值与梯度检查，两个�
 
 ![历史20k完整训练损失](experiments/pretraining/historical-training-loss.svg)
 
-历史时间轴仅使用实测心跳。历史内部验证与训练的基因组有重叠，仅作训练诊断。方案比较采用固定 mRNABench 外部验证面板。
+历史时间轴仅使用实测心跳。历史内部验证与训练的基因 ID 有重叠，仅作训练诊断。方案比较采用固定 mRNABench 外部验证面板。
 
 [曲线原始记录](experiments/pretraining/training-diagnostics.csv) · [计时与日志哈希](experiments/pretraining/training-diagnostics.json)
 
