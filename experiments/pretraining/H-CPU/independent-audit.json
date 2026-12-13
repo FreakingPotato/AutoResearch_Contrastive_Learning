@@ -1,0 +1,208 @@
+{
+  "status": "verified_cpu_reference_only",
+  "as_of_utc": "2026-12-13T10:50:50.713600+00:00",
+  "paths_relative_to": "workspace root",
+  "artifact_sha256": {
+    "staged-H-global-mean/README.md": "93c192c88606b684fa90ae11ef60a5e0a16f1cbe7dacad3f4fc1f17caa471110",
+    "staged-H-global-mean/global_query_mean.py": "d1e897679577616b17083dd45df85aace03a16e6832d4afe3f1060c68dfe6ebb",
+    "staged-H-global-mean/check_global_query_mean.py": "3b4ee2dbd6a27fffafcee37ffb8f786054ca66f26aaf8035c5a3f52ec628b2b4",
+    "staged-H-global-mean/cpu-receipt.json": "95af3efe92be5ee9f1eb63fe7f5ff2772ddb2599b658122c911b6ec460b49f1d",
+    "staged-H-global-mean/source-pins.sha256": "1facf2aa5747a11f753a49d7ab3349e6d4803019333ee881c99bea5d8ebff45f"
+  },
+  "pinned_dependencies_checked": 19,
+  "protocol_sha256": "19ab26bf1841d5b6ef29f58a5947abb65e2b1aab7814fb2a1fe8a4757069f35a",
+  "verification": "Independent two-rank CPU Gloo replay. The reference sums exponentials directly and computes derivatives analytically for both query and key roles and unit normalization. No centralized autograd helper is used. Compared global losses, DDP parameter gradients and local projected gradients divided by two. Checked the original receipt values, scales and positive-only ortholog weights. Inspected the original size-gather counts against the source.",
+  "fixed_synthetic_input_seed": 6817,
+  "max_abs_error": {
+    "loss_error": 1.7763568394002505e-15,
+    "parameter_error": 1.3322676295501878e-15,
+    "normalized_leaf_error": 2.220446049250313e-16
+  },
+  "strict_max_abs_bound": 1e-12,
+  "equal_sized_B_H_exact": true,
+  "fixed_48_equal_H_across_9_39_39_9_24_24": true,
+  "reported_size_collective_counts_equal_to_B": true,
+  "independent_replay_by_rank": [
+    [
+      {
+        "sizes": [
+          9,
+          39
+        ],
+        "results": {
+          "B": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 1.3322676295501878e-15,
+            "normalized_leaf_error": 2.220446049250313e-16,
+            "loss": 9.710016623974768,
+            "scale": 1.0
+          },
+          "H": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 5.551115123125783e-16,
+            "normalized_leaf_error": 4.85722573273506e-17,
+            "loss": 9.941234095064518,
+            "scale": 0.375
+          }
+        }
+      },
+      {
+        "sizes": [
+          39,
+          9
+        ],
+        "results": {
+          "B": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 6.661338147750939e-16,
+            "normalized_leaf_error": 6.591949208711867e-17,
+            "loss": 10.348500292747786,
+            "scale": 1.0
+          },
+          "H": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 4.440892098500626e-16,
+            "normalized_leaf_error": 1.0408340855860843e-16,
+            "loss": 9.941234095064518,
+            "scale": 1.625
+          }
+        }
+      },
+      {
+        "sizes": [
+          24,
+          24
+        ],
+        "results": {
+          "B": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 8.881784197001252e-16,
+            "normalized_leaf_error": 7.632783294297951e-17,
+            "loss": 9.941234095064518,
+            "scale": 1.0
+          },
+          "H": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 8.881784197001252e-16,
+            "normalized_leaf_error": 7.632783294297951e-17,
+            "loss": 9.941234095064518,
+            "scale": 1.0
+          }
+        }
+      },
+      {
+        "sizes": [
+          39,
+          39
+        ],
+        "results": {
+          "B": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 4.996003610813204e-16,
+            "normalized_leaf_error": 5.551115123125783e-17,
+            "loss": 10.123257838433549,
+            "scale": 1.0
+          },
+          "H": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 4.996003610813204e-16,
+            "normalized_leaf_error": 5.551115123125783e-17,
+            "loss": 10.123257838433549,
+            "scale": 1.0
+          }
+        }
+      }
+    ],
+    [
+      {
+        "sizes": [
+          9,
+          39
+        ],
+        "results": {
+          "B": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 1.3322676295501878e-15,
+            "normalized_leaf_error": 6.245004513516506e-17,
+            "loss": 9.710016623974768,
+            "scale": 1.0
+          },
+          "H": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 5.551115123125783e-16,
+            "normalized_leaf_error": 6.765421556309548e-17,
+            "loss": 9.941234095064518,
+            "scale": 1.625
+          }
+        }
+      },
+      {
+        "sizes": [
+          39,
+          9
+        ],
+        "results": {
+          "B": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 6.661338147750939e-16,
+            "normalized_leaf_error": 2.220446049250313e-16,
+            "loss": 10.348500292747786,
+            "scale": 1.0
+          },
+          "H": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 4.440892098500626e-16,
+            "normalized_leaf_error": 5.551115123125783e-17,
+            "loss": 9.941234095064518,
+            "scale": 0.375
+          }
+        }
+      },
+      {
+        "sizes": [
+          24,
+          24
+        ],
+        "results": {
+          "B": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 8.881784197001252e-16,
+            "normalized_leaf_error": 6.245004513516506e-17,
+            "loss": 9.941234095064518,
+            "scale": 1.0
+          },
+          "H": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 8.881784197001252e-16,
+            "normalized_leaf_error": 6.245004513516506e-17,
+            "loss": 9.941234095064518,
+            "scale": 1.0
+          }
+        }
+      },
+      {
+        "sizes": [
+          39,
+          39
+        ],
+        "results": {
+          "B": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 4.996003610813204e-16,
+            "normalized_leaf_error": 4.163336342344337e-17,
+            "loss": 10.123257838433549,
+            "scale": 1.0
+          },
+          "H": {
+            "loss_error": 1.7763568394002505e-15,
+            "parameter_error": 4.996003610813204e-16,
+            "normalized_leaf_error": 4.163336342344337e-17,
+            "loss": 10.123257838433549,
+            "scale": 1.0
+          }
+        }
+      }
+    ]
+  ],
+  "limits": "The inputs are synthetic projections from a shared linear layer. No Mamba, BatchNorm, GPU, benchmark or optimizer behavior is inferred. H has no authorized GPU admission, score or ranking effect. This does not establish author intent or a defect in B."
+}

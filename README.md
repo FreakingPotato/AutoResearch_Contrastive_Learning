@@ -195,6 +195,8 @@ B 在 2,700 步仍高于该门槛，得分低于其 1,800 步，首次观测达�
 
 B+E 的隔离 CPU 核验现已完成。两个训练种子各检查首个 900 步的 56,700 个配对、200 个窗口，并从游标 889 精确重放余下 22 个秩内批次。双进程梯度与集中参考的最大绝对差为 **9.99×10⁻¹⁶**；完整架构加载及 79 项 AdamW 状态的 CPU 恢复夹具也已通过，夹具使用合成投影输入和编码器梯度。独立复核确认代码与来源哈希，GPU 编码器前后向、实际吞吐和验证表现仍待正式实验。正式 BE 未准入，当前性能曲线继续只记录已实测检查点。[参考实现](experiments/pretraining/BE-CPU/be_composition.py) · [复跑命令与核验范围](experiments/pretraining/BE-CPU/README.md) · [原始 CPU 收据](experiments/pretraining/BE-CPU/cpu-receipt.json) · [独立复核](experiments/pretraining/BE-CPU/independent-audit.json)
 
+另登记 H 的全局查询等权假设：保留 B 的损失，在反传前把每卡完整本地均值乘 `2nᵣ/N`。9/39 批量时系数为 0.375、1.625，ortholog 正项权重保持 0.8。隔离 CPU 实现已通过四种分片的双进程 Gloo 检查，Astra 用独立解析梯度重算，参数梯度最大绝对差为 **1.33×10⁻¹⁵**；复用 B 的已有大小通信。此证据限固定合成投影，实际编码器和局部 BN、GPU 行为及验证表现仍待测。后续只在完整预算允许时，从同一 B@2,700 父状态成对比较 B、H 的 900 步接续，优先保护现有实验和正式评测，H 结果不追溯改变主选型。[前瞻协议](experiments/pretraining/H-global-mean-protocol.md) · [实现与复跑说明](experiments/pretraining/H-CPU/README.md) · [原始 CPU 收据](experiments/pretraining/H-CPU/cpu-receipt.json) · [独立解析复核](experiments/pretraining/H-CPU/independent-audit.json)
+
 固定 C 探针对特征尺度可能敏感。独立的训练集内五折验证诊断已完成，三臂均为训练种子 0 的 900 步权重，每臂 132 项重新拟合、12 项回归原样复用，零迭代触顶，CPU 实测 46:01.4。
 
 | 验证 z 配对差 | 固定 C=1 | 五折选 C |
@@ -461,6 +463,7 @@ A7 用指数滑动平均的教师网络监督同一向量的另一个扰动视�
 | 多标签 | 1.8948 | 1.5389 | +0.3559 | 10 / 10 |
 
 两套权重各 660 条历史测试指标，按相同数据集、目标、划分和种子配对。预训练语料不同。完整 [mRNABench 总榜](https://taykhoomdalal.github.io/mRNABench/leaderboard/) 还需回归分项，这里不推算总榜成绩。
+
 
 
 
