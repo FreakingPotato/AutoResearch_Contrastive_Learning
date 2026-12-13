@@ -12,7 +12,7 @@ from tempfile import NamedTemporaryFile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from adaptive_evidence import METHOD_ENTRY, audit_stage, audited_score, file_sha, json_receipt, require
+from adaptive_evidence import METHOD_ENTRY, audit_stage, audited_score, factorial_differences, file_sha, json_receipt, require
 
 ARCHIVE_SCORE_SHA = "b2a701f91d7e6ad787f0b4b71eda048a4b2ea9be498a37ef07c860347e2b94c2"
 SEEDS = (0, 1)
@@ -228,6 +228,7 @@ def analyze(directory, plan_path):
         "plan_sha256": plan[1], "state_sha256": state[1], "panel_sha256": panel_hash,
         "methodology": "First observed qualifying checkpoint, without interpolation. Use checkpoint progress clocks along the actual parent chain.",
         "thresholds": thresholds, "methods": results, "rejected_results": rejected,
+        "dcl_factorial": factorial_differences(matched),
     }
 
 
