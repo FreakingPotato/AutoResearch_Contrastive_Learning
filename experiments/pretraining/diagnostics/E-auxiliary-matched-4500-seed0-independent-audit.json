@@ -1,0 +1,135 @@
+{
+  "status": "verified",
+  "as_of_utc": "2026-12-14T04:56:03.896770+00:00",
+  "scope": "Post hoc exposure-matched fixed C=1 validation for seed 0 only. Compares the registered E auxiliary checkpoint and subsequently scored B0 checkpoint at 4500 updates. The earlier E ledger correctly recorded no contemporaneous same-step B0 result. The historical file is retained unchanged.",
+  "training_seeds": [
+    0
+  ],
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "preexisting_scored_ancestry": {
+    "diagnostics/E-s1-4500-time-to-performance-independent-audit.json": "470bf23b094a9c5a04e128b3bdf71c337edcdc6f731028470ca58664ccbb5bc7",
+    "evaluation/report/padding-scratch-s0-v1-to-4500-training.json": "e63a535725ea63116155e15c06713f468bb14161acd07f6ee3ecd05c43c40ffd"
+  },
+  "native_evidence": {
+    "B0-s0-4500": {
+      "audit": "diagnostics/B0-s0-4500-independent-audit.json",
+      "audit_sha256": "3fe8290e92c4ddf36968c57ccd8658b49d824379d9b997a1410099a33e3e1934",
+      "checkpoint_sha256": "9ca3cd33eb06659b914b565266b4033be30caee894268299421b59307ee7976a",
+      "encoder_sha256": "c876b10f465a1b4d0414ab2f7e8d0c129d7f8c00f8ca807f1c79cd85aaa0d4d4",
+      "raw_score_sha256": "128db83133a96d1f6e5bff90ebcccda561dbf4c040d16aabbc9e6ca9dd489fce",
+      "validation_z": 0.9158570905545896,
+      "cumulative_training_main_seconds": 8164.6767504869495
+    },
+    "E-s0-4500": {
+      "audit": "diagnostics/E-s0-4500-independent-audit.json",
+      "audit_sha256": "6c40f9a16672221e85174990ea2bc7e14086693bc375f938faf6f29f795a6e7b",
+      "checkpoint_sha256": "c0932829ae730d62a2781756b3cc9e657b5d537b3c6fa0448f50f5542ed845df",
+      "encoder_sha256": "4fd506c3ae2829017e949283694c99eb1922c62fac1dcb0cbe84b8b49b57c1ff",
+      "raw_score_sha256": "1163fb91db13f340f86d617092f2f9719d7b71048426fbaf4ea8433afb2fcfe7",
+      "validation_z": 1.0558591596793439,
+      "cumulative_training_main_seconds": 5304.669755988754
+    }
+  },
+  "matched_exposure": {
+    "initial_encoder_sha256": "d0275862ba2b2beb4b5258bec724147192f534e2ad28ea16bea8520a40bcb6be",
+    "V1_index_sha256": "d2f91e33f84822f6a35ec2a4d4a2321d52919bb43c14f6873279a337fb8ed783",
+    "pairs": 283500,
+    "effective_nt": 1156194693,
+    "ortho": 101783,
+    "baseline_padded_nt_cpu_replay_only": 2393091786,
+    "E_padded_nt_actual": 1515189570,
+    "E_source": {
+      "windows": 1000,
+      "pairs": 283500,
+      "effective_nt": 1156194693,
+      "ortho": 101783,
+      "sha256": "96b5d0e586a8642f2549a82a1405cd46089859a982a37a6525b74fb1682e0b94"
+    },
+    "E_rank_chains_sha256": [
+      "ca5ac2f18017f90527989e9c7553a76585691ac155ea90a072f8f2673e4ab733",
+      "b85d2aa7200cc12a6bb0f5dcdf2a56fd25619488a6e5e1aed2ce194287c23888"
+    ],
+    "last_stage_baseline_replay_order_sha256": "c993f48e765fbe26a21dbeec518c21ac9f868e3da3826c047bf793a32f5933dd",
+    "last_stage_counter_matches_each": 45
+  },
+  "clocks": {
+    "E": {
+      "parent_checkpoint_sha256": "45819baafd9a602def1a13e94abb835f4045dd75b810567db8bdfcf44530f2cb",
+      "parent_main_seconds": 4210.3061104808,
+      "last_segment_main_seconds": 1094.363645507954,
+      "cumulative_loop_seconds": 5262.018357738154
+    },
+    "B0": {
+      "parent_checkpoint_sha256": "02d23bd2733b0737f737bb35828b3e6ed808f5960dde80307aa5d75a63eae79f",
+      "parent_main_seconds": 6481.188051383942,
+      "last_segment_main_seconds": 1683.488699103007,
+      "cumulative_loop_seconds": 8120.554923684802
+    }
+  },
+  "checks": {
+    "raw_rows": 288,
+    "matched_keys": 144,
+    "iteration_limit_count": 0,
+    "source_groups": 9,
+    "exploration_splits": [
+      2541,
+      2547,
+      413
+    ],
+    "actual_checkpoints_reopened": 2
+  },
+  "contrast_E_minus_B0": {
+    "validation_z_delta": 0.1400020691247542,
+    "by_split": {
+      "413": 0.17587683526788955,
+      "2541": 0.14079608145554323,
+      "2547": 0.10333329065082975
+    },
+    "by_source": {
+      "eclip": -0.04327558556002664,
+      "mirna-target": -0.07812656795361117,
+      "mrl-sugimoto": -0.22121928859141304,
+      "rna-lifecycle-ietswaart": 0.009874170264067672,
+      "rna-loc-fazal": -0.22645635576719647,
+      "rnahl": 0.02213275579803886,
+      "te": -0.020263634380303763,
+      "utr-vep": 1.5689233790775208,
+      "traitgym-vep": 0.2484297492357117
+    },
+    "by_dataset": {
+      "eclip-binding-hepg2": -0.04327558556002664,
+      "mirna-target": -0.07812656795361117,
+      "mrl-sugimoto": -0.22121928859141304,
+      "rna-lifecycle-ietswaart": 0.009874170264067672,
+      "rna-loc-fazal": -0.22645635576719647,
+      "rnahl-human": -0.05143815985814082,
+      "rnahl-mouse": 0.09570367145421876,
+      "translation-efficiency-human": -0.020263634380303763,
+      "utr-variants-bohn-utr5": 1.5689233790775208,
+      "vep-traitgym-mendelian": 0.2484297492357117
+    },
+    "raw_metric_by_dataset": {
+      "eclip-binding-hepg2": -0.0039380737281422,
+      "mirna-target": -0.0006831585282997266,
+      "mrl-sugimoto": -0.014822768109181816,
+      "rna-lifecycle-ietswaart": 0.00041801561395149456,
+      "rna-loc-fazal": -0.012976608585701599,
+      "rnahl-human": -0.003507859662707946,
+      "rnahl-mouse": 0.006373348982370297,
+      "translation-efficiency-human": -0.0010183013486928516,
+      "utr-variants-bohn-utr5": 0.12708876981604256,
+      "vep-traitgym-mendelian": 0.023078821603826072
+    },
+    "positive_validation_seed_count": 3,
+    "positive_source_count": 4,
+    "positive_dataset_count": 4
+  },
+  "cumulative_training_main_seconds_less_for_E": 2860.006994498195,
+  "cumulative_training_main_fraction_less_for_E": 0.3502902909570329,
+  "limitations": [
+    "One training seed. No paired two-seed estimate or claim of robustness.",
+    "The 5400-second diagnostic cap is used for the separate time-budget analysis. This equal-update comparison includes a B0 checkpoint beyond it. The fixed reference remains B0 at 2700. No changes to selection, timing thresholds or probe protocol.",
+    "B0 padding and pair-mask digests are CPU reconstructions, checked against B0 cumulative logs, E logged source windows and both reordered rank chains. B0 did not record per-batch input hashes. E changes the order and batch composition.",
+    "The main clock excludes validation jobs, scheduling and discarded training tails. Neither test nor held-out data were used. No new fit."
+  ]
+}
