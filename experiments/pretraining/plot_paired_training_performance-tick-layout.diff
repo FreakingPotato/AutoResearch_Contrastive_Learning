@@ -1,0 +1,11 @@
+--- plot_paired_training_performance.py
++++ plot_paired_training_performance.py
+@@ -345,6 +345,8 @@
+     stride = max(1, (len(steps) + 6) // 7)
+     ticks = steps[::stride]
+     if ticks[-1] != steps[-1]:
++        if len(ticks) > 1 and steps[-1] - ticks[-1] < ticks[-1] - ticks[-2]:
++            ticks.pop()
+         ticks.append(steps[-1])
+     axes[1].set_xticks(ticks, [f"{step:,}" for step in ticks])
+     axes[1].axhline(0, color="#64748b", ls="--", linewidth=1, zorder=1)
