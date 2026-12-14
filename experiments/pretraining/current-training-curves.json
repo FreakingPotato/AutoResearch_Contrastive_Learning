@@ -3,7 +3,7 @@
   "clock_basis": "Accumulated only along the scored parent chain. Terminal clocks are read from the checkpoint.",
   "points_basis": "Recorded training diagnostics. No resampling or smoothing.",
   "plan_sha256": "b7c65863a51558a1c9aac35244e5422be4ef2e475f231d5d63bfe90d12e9c16f",
-  "queue_state_sha256": "3fb86ceb672200a42fc4e62011718a6593123897fe6b973d622443441709e7f4",
+  "queue_state_sha256": "4805d89011f751cc939324444172b596b04b262bf2b4584c71801ca850fbfcc5",
   "validation_panel_sha256": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
   "probe_source_sha256": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
   "warmup_end_step": 2000,
@@ -1722,278 +1722,6 @@
       "cumulative_training_loop_seconds": 6500.323336977977
     },
     {
-      "chain": "padding-scratch-s1-v1-to-3600",
-      "method": "E",
-      "training_seed": 1,
-      "loss_family": "dual",
-      "segments": [
-        {
-          "run": "padding-scratch-s1-v1",
-          "parent_run": null,
-          "start_step": 0,
-          "scored_step": 900,
-          "scored_checkpoint": {
-            "file": "runs/padding-scratch-s1-v1/step-00900.ckpt",
-            "sha256": "21c63da0dfb4bbfaab73fb04018b2c2a5b22ce327ab0335cdcc911d578688523"
-          },
-          "final_checkpoint": {
-            "file": "runs/padding-scratch-s1-v1/final.ckpt",
-            "sha256": "049ded570b0f266b34d11138ef471edf11795833db614217473f85d91e7ea2be"
-          },
-          "validation_receipt": {
-            "file": "runs/padding-scratch-s1-v1/panel/scores-exploration.json",
-            "sha256": "d301d96dc362aab87981b3331570e1bb66204536f678a6ef3c30fda67a0a84e8"
-          },
-          "run_manifest": {
-            "file": "runs/padding-scratch-s1-v1/run.json",
-            "sha256": "adf53d777328b713241026cbb5fafcfb1502e5de58a8aac19aee9e196a5e362b"
-          },
-          "training_summary": {
-            "file": "runs/padding-scratch-s1-v1/summary.json",
-            "sha256": "0d688fc992f592892cbdc985feb96a0851c61a0f7a4b08e58a13726d8bb75039"
-          },
-          "training_metrics": {
-            "file": "runs/padding-scratch-s1-v1/metrics.jsonl",
-            "sha256": "7846e5505cddacec6c8f5bbc7577f395dbe6771943623527ca09d21af2a8a7ce"
-          },
-          "scored_checkpoint_progress": {
-            "step": 900,
-            "elapsed_seconds": 1045.8526776011568,
-            "startup_seconds": 3.4818373201414943,
-            "train_seconds": 1039.736580999801,
-            "data_seconds": 6.942540346411988,
-            "checkpoint_seconds": 2.441924163606018,
-            "pairs": 56700,
-            "nt": 230512568,
-            "ortho": 20415,
-            "padded_nt": 302591898,
-            "complete_source": {
-              "windows": 200,
-              "pairs": 56700,
-              "effective_nt": 230512568,
-              "ortho": 20415,
-              "sha256": "a1175033b40f99816063f64c802c2ba46926ab4bf9045feb77ea3dd4031d1b56"
-            },
-            "rank_batch_chain_sha256": [
-              "fad20558ae82e0945d4bde7ec4f141116f1625a698eb352c75d451d456b39ef6",
-              "13d22c0ab65b66b781110b54048b7d6d04c14b08e36682c195bc1d4825134923"
-            ]
-          },
-          "discarded_tail": {
-            "from_step": 900,
-            "to_step": 1000,
-            "optimizer_steps": 100,
-            "elapsed_seconds": 115.36595062306151,
-            "train_seconds": 113.56867564679123,
-            "pairs": 6300,
-            "nt": 25310315,
-            "ortho": 2280
-          }
-        },
-        {
-          "run": "padding-scratch-s1-v1-to-1800",
-          "parent_run": "padding-scratch-s1-v1",
-          "start_step": 900,
-          "scored_step": 1800,
-          "scored_checkpoint": {
-            "file": "runs/padding-scratch-s1-v1-to-1800/final.ckpt",
-            "sha256": "c0281d2d2b5ce3d71c68f831f4e0953675069b47dbe98fb2e9a3918c0d9418ab"
-          },
-          "final_checkpoint": {
-            "file": "runs/padding-scratch-s1-v1-to-1800/final.ckpt",
-            "sha256": "c0281d2d2b5ce3d71c68f831f4e0953675069b47dbe98fb2e9a3918c0d9418ab"
-          },
-          "validation_receipt": {
-            "file": "runs/padding-scratch-s1-v1-to-1800/panel/scores-exploration.json",
-            "sha256": "bc53e89ccc2ed3e61717e69a917d91721cce4459f5c389255e03695b3d1edb3e"
-          },
-          "run_manifest": {
-            "file": "runs/padding-scratch-s1-v1-to-1800/run.json",
-            "sha256": "fa718f3ee6845a32a02cc43216ca197cc2bbf0dba836fbfed6edc810ab43ab96"
-          },
-          "training_summary": {
-            "file": "runs/padding-scratch-s1-v1-to-1800/summary.json",
-            "sha256": "9d68ba7db81fd50f97f556d0609002e14d8241b7ef216a9648d0c1e3c8d0667e"
-          },
-          "training_metrics": {
-            "file": "runs/padding-scratch-s1-v1-to-1800/metrics.jsonl",
-            "sha256": "105397e7872938ced93c0b3a78875d3d5d14744e1d90ed483efef612d0787bba"
-          },
-          "scored_checkpoint_progress": {
-            "step": 1800,
-            "elapsed_seconds": 1051.4529568699654,
-            "startup_seconds": 3.723809486022219,
-            "train_seconds": 1042.6851391009986,
-            "data_seconds": 7.9157849156763405,
-            "checkpoint_seconds": 3.235941840102896,
-            "pairs": 113400,
-            "nt": 461727832,
-            "ortho": 40842,
-            "padded_nt": 605790366,
-            "complete_source": {
-              "windows": 400,
-              "pairs": 113400,
-              "effective_nt": 461727832,
-              "ortho": 40842,
-              "sha256": "043a9e529c0e81825de0000b785ce93a868811bf1101b91df3cff33b9048d6da"
-            },
-            "rank_batch_chain_sha256": [
-              "dd3d6e9eaff877172799edacb4c31c661e4c513aa63783ed8d4f8651a3bd29db",
-              "ded02405d4cf56267dc035ca74b1b99667db05203358f7bc6d95b494ff3b1222"
-            ]
-          },
-          "discarded_tail": {
-            "from_step": 1800,
-            "to_step": 1800,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "padding-scratch-s1-v1-to-2700",
-          "parent_run": "padding-scratch-s1-v1-to-1800",
-          "start_step": 1800,
-          "scored_step": 2700,
-          "scored_checkpoint": {
-            "file": "runs/padding-scratch-s1-v1-to-2700/final.ckpt",
-            "sha256": "a059d2c35c2780bd70928235fe17f6e646a0be3fc0dbcd72b3a46e75d6006b9b"
-          },
-          "final_checkpoint": {
-            "file": "runs/padding-scratch-s1-v1-to-2700/final.ckpt",
-            "sha256": "a059d2c35c2780bd70928235fe17f6e646a0be3fc0dbcd72b3a46e75d6006b9b"
-          },
-          "validation_receipt": {
-            "file": "runs/padding-scratch-s1-v1-to-2700/panel/scores-exploration.json",
-            "sha256": "782648c09c0662d1d19e0d4625e268591a2011a9f3481e645956d605ac977ed6"
-          },
-          "run_manifest": {
-            "file": "runs/padding-scratch-s1-v1-to-2700/run.json",
-            "sha256": "fe3ecca867fa8f5561d7d5ee4019a0b8b7901eab2a725fc5a7095d3aabc34d8c"
-          },
-          "training_summary": {
-            "file": "runs/padding-scratch-s1-v1-to-2700/summary.json",
-            "sha256": "a076d5bb3d73705dcec396e2c6fe4f135103be24c908a7f130bcd5baac7c874d"
-          },
-          "training_metrics": {
-            "file": "runs/padding-scratch-s1-v1-to-2700/metrics.jsonl",
-            "sha256": "e4e7bac5a6651bfd4d0c20aebc5b444218292b2ed84de1447248e072cf067c5a"
-          },
-          "scored_checkpoint_progress": {
-            "step": 2700,
-            "elapsed_seconds": 1043.9115594301838,
-            "startup_seconds": 3.7993190940469503,
-            "train_seconds": 1035.0446407285053,
-            "data_seconds": 7.394832284189761,
-            "checkpoint_seconds": 3.3661485558841377,
-            "pairs": 170100,
-            "nt": 693349185,
-            "ortho": 61032,
-            "padded_nt": 909071862,
-            "complete_source": {
-              "windows": 600,
-              "pairs": 170100,
-              "effective_nt": 693349185,
-              "ortho": 61032,
-              "sha256": "6d17504a816e50231dc44b56cba7d7c0c2123a44688f867edf2cdc46a74523a9"
-            },
-            "rank_batch_chain_sha256": [
-              "5bdc41b7ed6c51e99461882e6cad87e805bf3712600180ef9ae9a7ba446f1554",
-              "4fab98453e3b14c9f97797c78c0294c6f2dd5a195593a7fd3f146ce68268304a"
-            ]
-          },
-          "discarded_tail": {
-            "from_step": 2700,
-            "to_step": 2700,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "padding-scratch-s1-v1-to-3600",
-          "parent_run": "padding-scratch-s1-v1-to-2700",
-          "start_step": 2700,
-          "scored_step": 3600,
-          "scored_checkpoint": {
-            "file": "runs/padding-scratch-s1-v1-to-3600/final.ckpt",
-            "sha256": "bd6e3e203755aa8d16fd76cd667eae2d2f009cb4c397207349df5c4778cb11cc"
-          },
-          "final_checkpoint": {
-            "file": "runs/padding-scratch-s1-v1-to-3600/final.ckpt",
-            "sha256": "bd6e3e203755aa8d16fd76cd667eae2d2f009cb4c397207349df5c4778cb11cc"
-          },
-          "validation_receipt": {
-            "file": "runs/padding-scratch-s1-v1-to-3600/panel/scores-exploration.json",
-            "sha256": "3478ec43fed21d6fa8b37ff319046d77e99f2249f7234ee4abcd26a8d127c2be"
-          },
-          "run_manifest": {
-            "file": "runs/padding-scratch-s1-v1-to-3600/run.json",
-            "sha256": "bc5f1a98cf3bb6dfc1aa6b18e7526256c21915120cde8e637dd7da010dbd24e8"
-          },
-          "training_summary": {
-            "file": "runs/padding-scratch-s1-v1-to-3600/summary.json",
-            "sha256": "c128ad77ee6a61245894e6510f86fe8c0422e6c41e5ae68d47d720f5b0724677"
-          },
-          "training_metrics": {
-            "file": "runs/padding-scratch-s1-v1-to-3600/metrics.jsonl",
-            "sha256": "0efede62578ad8d0308714881d40503c89e2dddc887efd3c57fae6e8ca6b1fdc"
-          },
-          "scored_checkpoint_progress": {
-            "step": 3600,
-            "elapsed_seconds": 1066.619910217123,
-            "startup_seconds": 3.6311174640432,
-            "train_seconds": 1057.5569886029698,
-            "data_seconds": 6.673204754013568,
-            "checkpoint_seconds": 3.6143024710472673,
-            "pairs": 226800,
-            "nt": 924464717,
-            "ortho": 81318,
-            "padded_nt": 1212435252,
-            "complete_source": {
-              "windows": 800,
-              "pairs": 226800,
-              "effective_nt": 924464717,
-              "ortho": 81318,
-              "sha256": "a5d20db59fb7c82929470793fe064fbc667777b38210ee38587b8c6167c5e255"
-            },
-            "rank_batch_chain_sha256": [
-              "45ac10ad69665de134c3913855b9d778404533e904917ffe778bf676636e06ea",
-              "220ffea3e45959618a387e3bcfe87940aa256d6a9a2df5e11154ded595ceb1da"
-            ]
-          },
-          "discarded_tail": {
-            "from_step": 3600,
-            "to_step": 3600,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        }
-      ],
-      "points_csv": {
-        "shard": "E-s1",
-        "first_data_row": 0,
-        "rows": 183,
-        "file": "public-current-training-curves/E-s1-b2c6ab5716fc.csv",
-        "sha256": "b2c6ab5716fca0b00094e9820fb2c0d1747888744fee71a67404882dd438603d",
-        "shard_rows": 183,
-        "bytes": 52406
-      },
-      "end_step": 3600,
-      "cumulative_checkpoint_main_elapsed_seconds": 4207.837104118429,
-      "cumulative_training_loop_seconds": 4175.023349432275
-    },
-    {
       "chain": "baseline-scratch-s1-v1-to-3600",
       "method": "B0",
       "training_seed": 1,
@@ -2775,6 +2503,341 @@
       "end_step": 4500,
       "cumulative_checkpoint_main_elapsed_seconds": 5304.669755988754,
       "cumulative_training_loop_seconds": 5262.018357738154
+    },
+    {
+      "chain": "padding-scratch-s1-v1-to-4500",
+      "method": "E",
+      "training_seed": 1,
+      "loss_family": "dual",
+      "segments": [
+        {
+          "run": "padding-scratch-s1-v1",
+          "parent_run": null,
+          "start_step": 0,
+          "scored_step": 900,
+          "scored_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1/step-00900.ckpt",
+            "sha256": "21c63da0dfb4bbfaab73fb04018b2c2a5b22ce327ab0335cdcc911d578688523"
+          },
+          "final_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1/final.ckpt",
+            "sha256": "049ded570b0f266b34d11138ef471edf11795833db614217473f85d91e7ea2be"
+          },
+          "validation_receipt": {
+            "file": "runs/padding-scratch-s1-v1/panel/scores-exploration.json",
+            "sha256": "d301d96dc362aab87981b3331570e1bb66204536f678a6ef3c30fda67a0a84e8"
+          },
+          "run_manifest": {
+            "file": "runs/padding-scratch-s1-v1/run.json",
+            "sha256": "adf53d777328b713241026cbb5fafcfb1502e5de58a8aac19aee9e196a5e362b"
+          },
+          "training_summary": {
+            "file": "runs/padding-scratch-s1-v1/summary.json",
+            "sha256": "0d688fc992f592892cbdc985feb96a0851c61a0f7a4b08e58a13726d8bb75039"
+          },
+          "training_metrics": {
+            "file": "runs/padding-scratch-s1-v1/metrics.jsonl",
+            "sha256": "7846e5505cddacec6c8f5bbc7577f395dbe6771943623527ca09d21af2a8a7ce"
+          },
+          "scored_checkpoint_progress": {
+            "step": 900,
+            "elapsed_seconds": 1045.8526776011568,
+            "startup_seconds": 3.4818373201414943,
+            "train_seconds": 1039.736580999801,
+            "data_seconds": 6.942540346411988,
+            "checkpoint_seconds": 2.441924163606018,
+            "pairs": 56700,
+            "nt": 230512568,
+            "ortho": 20415,
+            "padded_nt": 302591898,
+            "complete_source": {
+              "windows": 200,
+              "pairs": 56700,
+              "effective_nt": 230512568,
+              "ortho": 20415,
+              "sha256": "a1175033b40f99816063f64c802c2ba46926ab4bf9045feb77ea3dd4031d1b56"
+            },
+            "rank_batch_chain_sha256": [
+              "fad20558ae82e0945d4bde7ec4f141116f1625a698eb352c75d451d456b39ef6",
+              "13d22c0ab65b66b781110b54048b7d6d04c14b08e36682c195bc1d4825134923"
+            ]
+          },
+          "discarded_tail": {
+            "from_step": 900,
+            "to_step": 1000,
+            "optimizer_steps": 100,
+            "elapsed_seconds": 115.36595062306151,
+            "train_seconds": 113.56867564679123,
+            "pairs": 6300,
+            "nt": 25310315,
+            "ortho": 2280
+          }
+        },
+        {
+          "run": "padding-scratch-s1-v1-to-1800",
+          "parent_run": "padding-scratch-s1-v1",
+          "start_step": 900,
+          "scored_step": 1800,
+          "scored_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1-to-1800/final.ckpt",
+            "sha256": "c0281d2d2b5ce3d71c68f831f4e0953675069b47dbe98fb2e9a3918c0d9418ab"
+          },
+          "final_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1-to-1800/final.ckpt",
+            "sha256": "c0281d2d2b5ce3d71c68f831f4e0953675069b47dbe98fb2e9a3918c0d9418ab"
+          },
+          "validation_receipt": {
+            "file": "runs/padding-scratch-s1-v1-to-1800/panel/scores-exploration.json",
+            "sha256": "bc53e89ccc2ed3e61717e69a917d91721cce4459f5c389255e03695b3d1edb3e"
+          },
+          "run_manifest": {
+            "file": "runs/padding-scratch-s1-v1-to-1800/run.json",
+            "sha256": "fa718f3ee6845a32a02cc43216ca197cc2bbf0dba836fbfed6edc810ab43ab96"
+          },
+          "training_summary": {
+            "file": "runs/padding-scratch-s1-v1-to-1800/summary.json",
+            "sha256": "9d68ba7db81fd50f97f556d0609002e14d8241b7ef216a9648d0c1e3c8d0667e"
+          },
+          "training_metrics": {
+            "file": "runs/padding-scratch-s1-v1-to-1800/metrics.jsonl",
+            "sha256": "105397e7872938ced93c0b3a78875d3d5d14744e1d90ed483efef612d0787bba"
+          },
+          "scored_checkpoint_progress": {
+            "step": 1800,
+            "elapsed_seconds": 1051.4529568699654,
+            "startup_seconds": 3.723809486022219,
+            "train_seconds": 1042.6851391009986,
+            "data_seconds": 7.9157849156763405,
+            "checkpoint_seconds": 3.235941840102896,
+            "pairs": 113400,
+            "nt": 461727832,
+            "ortho": 40842,
+            "padded_nt": 605790366,
+            "complete_source": {
+              "windows": 400,
+              "pairs": 113400,
+              "effective_nt": 461727832,
+              "ortho": 40842,
+              "sha256": "043a9e529c0e81825de0000b785ce93a868811bf1101b91df3cff33b9048d6da"
+            },
+            "rank_batch_chain_sha256": [
+              "dd3d6e9eaff877172799edacb4c31c661e4c513aa63783ed8d4f8651a3bd29db",
+              "ded02405d4cf56267dc035ca74b1b99667db05203358f7bc6d95b494ff3b1222"
+            ]
+          },
+          "discarded_tail": {
+            "from_step": 1800,
+            "to_step": 1800,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "padding-scratch-s1-v1-to-2700",
+          "parent_run": "padding-scratch-s1-v1-to-1800",
+          "start_step": 1800,
+          "scored_step": 2700,
+          "scored_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1-to-2700/final.ckpt",
+            "sha256": "a059d2c35c2780bd70928235fe17f6e646a0be3fc0dbcd72b3a46e75d6006b9b"
+          },
+          "final_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1-to-2700/final.ckpt",
+            "sha256": "a059d2c35c2780bd70928235fe17f6e646a0be3fc0dbcd72b3a46e75d6006b9b"
+          },
+          "validation_receipt": {
+            "file": "runs/padding-scratch-s1-v1-to-2700/panel/scores-exploration.json",
+            "sha256": "782648c09c0662d1d19e0d4625e268591a2011a9f3481e645956d605ac977ed6"
+          },
+          "run_manifest": {
+            "file": "runs/padding-scratch-s1-v1-to-2700/run.json",
+            "sha256": "fe3ecca867fa8f5561d7d5ee4019a0b8b7901eab2a725fc5a7095d3aabc34d8c"
+          },
+          "training_summary": {
+            "file": "runs/padding-scratch-s1-v1-to-2700/summary.json",
+            "sha256": "a076d5bb3d73705dcec396e2c6fe4f135103be24c908a7f130bcd5baac7c874d"
+          },
+          "training_metrics": {
+            "file": "runs/padding-scratch-s1-v1-to-2700/metrics.jsonl",
+            "sha256": "e4e7bac5a6651bfd4d0c20aebc5b444218292b2ed84de1447248e072cf067c5a"
+          },
+          "scored_checkpoint_progress": {
+            "step": 2700,
+            "elapsed_seconds": 1043.9115594301838,
+            "startup_seconds": 3.7993190940469503,
+            "train_seconds": 1035.0446407285053,
+            "data_seconds": 7.394832284189761,
+            "checkpoint_seconds": 3.3661485558841377,
+            "pairs": 170100,
+            "nt": 693349185,
+            "ortho": 61032,
+            "padded_nt": 909071862,
+            "complete_source": {
+              "windows": 600,
+              "pairs": 170100,
+              "effective_nt": 693349185,
+              "ortho": 61032,
+              "sha256": "6d17504a816e50231dc44b56cba7d7c0c2123a44688f867edf2cdc46a74523a9"
+            },
+            "rank_batch_chain_sha256": [
+              "5bdc41b7ed6c51e99461882e6cad87e805bf3712600180ef9ae9a7ba446f1554",
+              "4fab98453e3b14c9f97797c78c0294c6f2dd5a195593a7fd3f146ce68268304a"
+            ]
+          },
+          "discarded_tail": {
+            "from_step": 2700,
+            "to_step": 2700,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "padding-scratch-s1-v1-to-3600",
+          "parent_run": "padding-scratch-s1-v1-to-2700",
+          "start_step": 2700,
+          "scored_step": 3600,
+          "scored_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1-to-3600/final.ckpt",
+            "sha256": "bd6e3e203755aa8d16fd76cd667eae2d2f009cb4c397207349df5c4778cb11cc"
+          },
+          "final_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1-to-3600/final.ckpt",
+            "sha256": "bd6e3e203755aa8d16fd76cd667eae2d2f009cb4c397207349df5c4778cb11cc"
+          },
+          "validation_receipt": {
+            "file": "runs/padding-scratch-s1-v1-to-3600/panel/scores-exploration.json",
+            "sha256": "3478ec43fed21d6fa8b37ff319046d77e99f2249f7234ee4abcd26a8d127c2be"
+          },
+          "run_manifest": {
+            "file": "runs/padding-scratch-s1-v1-to-3600/run.json",
+            "sha256": "bc5f1a98cf3bb6dfc1aa6b18e7526256c21915120cde8e637dd7da010dbd24e8"
+          },
+          "training_summary": {
+            "file": "runs/padding-scratch-s1-v1-to-3600/summary.json",
+            "sha256": "c128ad77ee6a61245894e6510f86fe8c0422e6c41e5ae68d47d720f5b0724677"
+          },
+          "training_metrics": {
+            "file": "runs/padding-scratch-s1-v1-to-3600/metrics.jsonl",
+            "sha256": "0efede62578ad8d0308714881d40503c89e2dddc887efd3c57fae6e8ca6b1fdc"
+          },
+          "scored_checkpoint_progress": {
+            "step": 3600,
+            "elapsed_seconds": 1066.619910217123,
+            "startup_seconds": 3.6311174640432,
+            "train_seconds": 1057.5569886029698,
+            "data_seconds": 6.673204754013568,
+            "checkpoint_seconds": 3.6143024710472673,
+            "pairs": 226800,
+            "nt": 924464717,
+            "ortho": 81318,
+            "padded_nt": 1212435252,
+            "complete_source": {
+              "windows": 800,
+              "pairs": 226800,
+              "effective_nt": 924464717,
+              "ortho": 81318,
+              "sha256": "a5d20db59fb7c82929470793fe064fbc667777b38210ee38587b8c6167c5e255"
+            },
+            "rank_batch_chain_sha256": [
+              "45ac10ad69665de134c3913855b9d778404533e904917ffe778bf676636e06ea",
+              "220ffea3e45959618a387e3bcfe87940aa256d6a9a2df5e11154ded595ceb1da"
+            ]
+          },
+          "discarded_tail": {
+            "from_step": 3600,
+            "to_step": 3600,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "padding-scratch-s1-v1-to-4500",
+          "parent_run": "padding-scratch-s1-v1-to-3600",
+          "start_step": 3600,
+          "scored_step": 4500,
+          "scored_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1-to-4500/final.ckpt",
+            "sha256": "3ff3851e1d967d7f7d6e8d4af24271107be0fe9514adffbc21e5d87d4ea564ae"
+          },
+          "final_checkpoint": {
+            "file": "runs/padding-scratch-s1-v1-to-4500/final.ckpt",
+            "sha256": "3ff3851e1d967d7f7d6e8d4af24271107be0fe9514adffbc21e5d87d4ea564ae"
+          },
+          "validation_receipt": {
+            "file": "runs/padding-scratch-s1-v1-to-4500/panel/scores-exploration.json",
+            "sha256": "31331bf19f172e63e97cf826a6a4d2e8d0e61611969f262c2e24e49df984e5a6"
+          },
+          "run_manifest": {
+            "file": "runs/padding-scratch-s1-v1-to-4500/run.json",
+            "sha256": "5c2aad48f42da5583f8ecfe213a1854c2f18eacb07ee571b52f55214d752f34e"
+          },
+          "training_summary": {
+            "file": "runs/padding-scratch-s1-v1-to-4500/summary.json",
+            "sha256": "f5406dec46da5b441863a7780916ed26280814847ef99636d54b84a4e7351bda"
+          },
+          "training_metrics": {
+            "file": "runs/padding-scratch-s1-v1-to-4500/metrics.jsonl",
+            "sha256": "5160653ec227b135550ca451c91805361ce62d0d30f605b49deb56dd0919214c"
+          },
+          "scored_checkpoint_progress": {
+            "step": 4500,
+            "elapsed_seconds": 1086.9715229079593,
+            "startup_seconds": 3.8283748731482774,
+            "train_seconds": 1077.4962773479056,
+            "data_seconds": 6.39874515379779,
+            "checkpoint_seconds": 3.7519610121380538,
+            "pairs": 283500,
+            "nt": 1155798049,
+            "ortho": 101511,
+            "padded_nt": 1515509568,
+            "complete_source": {
+              "windows": 1000,
+              "pairs": 283500,
+              "effective_nt": 1155798049,
+              "ortho": 101511,
+              "sha256": "276fd57fcdfda01f762fbe0a34cd61d628d98b16d9d11d25eb242b8b2e45b402"
+            },
+            "rank_batch_chain_sha256": [
+              "e0df35a58a18ae8283fe087bc7b3f2a4085d0c04f173f00dcf1517bb9ceb53c6",
+              "d1768d1e87c336854f2afa9b3d96f9ba236293c59f4530623f11e7eadc8eb0bc"
+            ]
+          },
+          "discarded_tail": {
+            "from_step": 4500,
+            "to_step": 4500,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        }
+      ],
+      "points_csv": {
+        "shard": "E-s1",
+        "first_data_row": 0,
+        "rows": 228,
+        "file": "public-current-training-curves/E-s1-98203c12f1a0.csv",
+        "sha256": "98203c12f1a0e2c6c586f95642bd6d862c0487271fc7184f08232c0c79e32593",
+        "shard_rows": 228,
+        "bytes": 65420
+      },
+      "end_step": 4500,
+      "cumulative_checkpoint_main_elapsed_seconds": 5294.808627026388,
+      "cumulative_training_loop_seconds": 5252.51962678018
     }
   ],
   "point_csv_columns": [
@@ -2799,7 +2862,7 @@
     "ortholog_pairs",
     "scored_checkpoint"
   ],
-  "point_count": 7193,
+  "point_count": 7238,
   "point_csv_shards": {
     "B-s0": {
       "file": "public-current-training-curves/B-s0-ed1c3d92d85c.csv",
@@ -2861,12 +2924,6 @@
       "rows": 183,
       "bytes": 54426
     },
-    "E-s1": {
-      "file": "public-current-training-curves/E-s1-b2c6ab5716fc.csv",
-      "sha256": "b2c6ab5716fca0b00094e9820fb2c0d1747888744fee71a67404882dd438603d",
-      "rows": 183,
-      "bytes": 52406
-    },
     "B0-s1": {
       "file": "public-current-training-curves/B0-s1-363182e73e68.csv",
       "sha256": "363182e73e68ea66fadec68996345a25648c5f9d28ab2d1fc9dd1d7ec51a6739",
@@ -2884,9 +2941,15 @@
       "sha256": "a85f085c90c7bbe001a1c1c212547395fb3e2a5b6674f8fb35ecdfb1dc3b1f97",
       "rows": 228,
       "bytes": 65469
+    },
+    "E-s1": {
+      "file": "public-current-training-curves/E-s1-98203c12f1a0.csv",
+      "sha256": "98203c12f1a0e2c6c586f95642bd6d862c0487271fc7184f08232c0c79e32593",
+      "rows": 228,
+      "bytes": 65420
     }
   },
   "point_csv_order": "Read the curves in array order and their zero-based point row slices without the CSV header.",
-  "native_snapshot_sha256": "bb857e5f987002b811534c1f343c8d582d38bd05d4efc49704d1c4e1e8b39a69",
-  "native_csv_sha256": "df430a6eea4aa09258117014c829d17ab8dbb033d6c9ec97e2d4e7488e09e204"
+  "native_snapshot_sha256": "ef415d7e1ffb8b1baabdd6f149bae6b28f74c51aae4324b2923c6630c2e970be",
+  "native_csv_sha256": "8611398a13c2a5c4bd85b4c7c79ab11a889e8b235266f504487e51ac9f1ae1a6"
 }

@@ -1,0 +1,2068 @@
+{
+  "scope": "Fixed-budget post hoc exploration validation comparison, using the frozen C=1 probe.",
+  "probe": "fast_fixed_c_ridgecv",
+  "training_main_wall_budget_seconds": 5400,
+  "selection": "Highest actual scored step per method and training seed under the same budget. E uses the registered auxiliary series.",
+  "clock": "Sum of actual checkpoint main clocks along the scored parent chain.",
+  "weights": "Each mean uses two equally weighted training seeds. Delta summaries pair corresponding seeds and validation units.",
+  "training_seeds": [
+    0,
+    1
+  ],
+  "n_training_seeds": 2,
+  "exploration_split_seeds": [
+    2541,
+    2547,
+    413
+  ],
+  "verified_selected_checkpoints": 14,
+  "verified_scored_units": 2016,
+  "inputs": {
+    "time_to_performance": "evaluation/report/public-time-to-performance.json",
+    "time_to_performance_sha256": "bb3f341a31ec2f71afe731ae1b336cc6b50b68ef7b1cd048c01c8eb20f6bbe1a",
+    "plan_sha256": "b7c65863a51558a1c9aac35244e5422be4ef2e475f231d5d63bfe90d12e9c16f",
+    "panel_sha256": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
+    "probe_source_sha256": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
+    "comparison_source_sha256": "b13abcd576bd7fd46a232d6965702928d37f8d4d708b84199bc195960c509b93",
+    "e1_4500_score_sha256": "31331bf19f172e63e97cf826a6a4d2e8d0e61611969f262c2e24e49df984e5a6"
+  },
+  "methods": [
+    {
+      "method": "B0",
+      "n_training_seeds": 2,
+      "observations": [
+        {
+          "training_seed": 0,
+          "job": "baseline-scratch-s0-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 4890.019657444907,
+          "unused_training_main_seconds": 509.98034255509265,
+          "score_rows": 144,
+          "score_receipt": "runs/baseline-scratch-s0-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/baseline-scratch-s0-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "e792f45ee2b65c81cb9a59701bc4b2c0778dea3d637643513eabb001c47e40f4",
+          "score_sha256": "c8761b301fb1cad98a3eeab8849dab12e0aeffca343901e3699499b474242026",
+          "encoder_sha256": "843312dd4409a6d9fefd4f7721ed967576940cb42e76c161390a98782153377f",
+          "ancestry": [
+            {
+              "job": "baseline-scratch-s0-v1",
+              "seed": 0,
+              "step": 900,
+              "validation_z": 0.6372482138832818,
+              "score_sha256": "dc7f3b60bd043a550a6239f7a022b1a047ff87702f3d87ee98d794261a8f691f",
+              "checkpoint": "runs/baseline-scratch-s0-v1/step-00900.ckpt",
+              "checkpoint_sha256": "6a92f116839cd42ff43d4264b1863be7777e2bd95727120de67849a90d9a988b",
+              "encoder_sha256": "629f915bf5cd7038bf0d754e8cee376a49c536e6bd415d683b3a131661cde6ac",
+              "step_wall_seconds": 1600.3108785678633,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231141978
+            },
+            {
+              "job": "baseline-scratch-s0-v1-to-1800",
+              "seed": 0,
+              "step": 1800,
+              "validation_z": 0.7128166646316481,
+              "score_sha256": "24186071d0b873a8c1d3e24c44f00553c242b5b552300404799e1a3a424f6477",
+              "checkpoint": "runs/baseline-scratch-s0-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "8362436b047032579481d4dc8213c5bfb3d4a7011ed0c9b47325ecb7642bfff8",
+              "encoder_sha256": "1d0cabe9bb96d73ebdfc838509c2df5d2400456fd32b781cc32d3850b7572bd6",
+              "step_wall_seconds": 1669.2834609460551,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231625330
+            },
+            {
+              "job": "baseline-scratch-s0-v1-to-2700",
+              "seed": 0,
+              "step": 2700,
+              "validation_z": 0.8525061242516397,
+              "score_sha256": "c8761b301fb1cad98a3eeab8849dab12e0aeffca343901e3699499b474242026",
+              "checkpoint": "runs/baseline-scratch-s0-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "e792f45ee2b65c81cb9a59701bc4b2c0778dea3d637643513eabb001c47e40f4",
+              "encoder_sha256": "843312dd4409a6d9fefd4f7721ed967576940cb42e76c161390a98782153377f",
+              "step_wall_seconds": 1620.425317930989,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230969762
+            }
+          ],
+          "validation_z": 0.8525061242516397,
+          "by_exploration_split_z": {
+            "413": 0.8786964017378271,
+            "2541": 0.6353597558059552,
+            "2547": 1.043462215211137
+          },
+          "by_source_z": {
+            "eclip": 1.2546140713926264,
+            "mirna-target": 1.175919171737417,
+            "mrl-sugimoto": 1.32659236843406,
+            "rna-lifecycle-ietswaart": 1.390233786832553,
+            "rna-loc-fazal": 0.8784348715631193,
+            "rnahl": 1.5738168219159243,
+            "te": 1.347544216652176,
+            "traitgym-vep": -0.8168188174554167,
+            "utr-vep": -0.4577813728077011
+          }
+        },
+        {
+          "training_seed": 1,
+          "job": "baseline-scratch-s1-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 4973.036679392913,
+          "unused_training_main_seconds": 426.96332060708664,
+          "score_rows": 144,
+          "score_receipt": "runs/baseline-scratch-s1-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/baseline-scratch-s1-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "5cf47d62be635d65529f7ca50c8e167935385bae699448f80e6e2b50d5cffeb0",
+          "score_sha256": "fd6fd0783b0f8308dee1ca17dc770499edac40f9054d56a6967b819aae5f55fb",
+          "encoder_sha256": "aa41ccbf3dfb524c820c3c0f876ddaab8b02e869d73d7db19700193c05d5eede",
+          "ancestry": [
+            {
+              "job": "baseline-scratch-s1-v1",
+              "seed": 1,
+              "step": 900,
+              "validation_z": 0.40721600880789266,
+              "score_sha256": "af2857a41bead87ed4a195633c70c4cadc6b2ba611375e7f4d163948bfbed93d",
+              "checkpoint": "runs/baseline-scratch-s1-v1/step-00900.ckpt",
+              "checkpoint_sha256": "50a85010d01a40a2637071d28054eaeef5ecaa804003a14f0f68dd101db014ae",
+              "encoder_sha256": "46d17c607132ef3b5a1dc8a60e4d1a00ce0c3d73869dd5e7278f849b25636698",
+              "step_wall_seconds": 1604.9920604210347,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230512568
+            },
+            {
+              "job": "baseline-scratch-s1-v1-to-1800",
+              "seed": 1,
+              "step": 1800,
+              "validation_z": 0.6399663312649179,
+              "score_sha256": "0ee72142b8f3f7b3c138599801d4e9a538123574eb1c874b6eb29474a223b9b2",
+              "checkpoint": "runs/baseline-scratch-s1-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "cbfbb0b719d17e4e1a71e3f9876679f8062ffd73f3f0b5a2cd6f8d1821e226bd",
+              "encoder_sha256": "2e2336dd3b6b3d65a4475c4a08e2a58744c8b94eec766c1f4cef7499a72c1c95",
+              "step_wall_seconds": 1716.8931726468727,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231215264
+            },
+            {
+              "job": "baseline-scratch-s1-v1-to-2700",
+              "seed": 1,
+              "step": 2700,
+              "validation_z": 0.8410878481239973,
+              "score_sha256": "fd6fd0783b0f8308dee1ca17dc770499edac40f9054d56a6967b819aae5f55fb",
+              "checkpoint": "runs/baseline-scratch-s1-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "5cf47d62be635d65529f7ca50c8e167935385bae699448f80e6e2b50d5cffeb0",
+              "encoder_sha256": "aa41ccbf3dfb524c820c3c0f876ddaab8b02e869d73d7db19700193c05d5eede",
+              "step_wall_seconds": 1651.151446325006,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231621353
+            }
+          ],
+          "validation_z": 0.8410878481239973,
+          "by_exploration_split_z": {
+            "413": 0.8372649807583732,
+            "2541": 0.8443455112334228,
+            "2547": 0.8416530523801957
+          },
+          "by_source_z": {
+            "eclip": 1.1661718727888184,
+            "mirna-target": 1.213618080771074,
+            "mrl-sugimoto": 1.4905519497700237,
+            "rna-lifecycle-ietswaart": 1.3284839773134314,
+            "rna-loc-fazal": 0.7112695806384521,
+            "rnahl": 1.517931097005756,
+            "te": 1.281238657204414,
+            "traitgym-vep": -0.7305280144736499,
+            "utr-vep": -0.40894656790234496
+          }
+        }
+      ],
+      "mean": {
+        "validation_z": 0.8467969861878185,
+        "by_exploration_split_z": {
+          "413": 0.8579806912481002,
+          "2541": 0.739852633519689,
+          "2547": 0.9425576337956664
+        },
+        "by_source_z": {
+          "eclip": 1.2103929720907223,
+          "mirna-target": 1.1947686262542454,
+          "mrl-sugimoto": 1.4085721591020417,
+          "rna-lifecycle-ietswaart": 1.3593588820729923,
+          "rna-loc-fazal": 0.7948522261007858,
+          "rnahl": 1.5458739594608402,
+          "te": 1.314391436928295,
+          "traitgym-vep": -0.7736734159645333,
+          "utr-vep": -0.43336397035502305
+        }
+      },
+      "comparisons": {
+        "B0": {
+          "by_seed": {
+            "0": {
+              "validation_z": 0.0,
+              "by_exploration_split_z": {
+                "413": 0.0,
+                "2541": 0.0,
+                "2547": 0.0
+              },
+              "by_source_z": {
+                "eclip": 0.0,
+                "mirna-target": 0.0,
+                "mrl-sugimoto": 0.0,
+                "rna-lifecycle-ietswaart": 0.0,
+                "rna-loc-fazal": 0.0,
+                "rnahl": 0.0,
+                "te": 0.0,
+                "traitgym-vep": 0.0,
+                "utr-vep": 0.0
+              }
+            },
+            "1": {
+              "validation_z": 0.0,
+              "by_exploration_split_z": {
+                "413": 0.0,
+                "2541": 0.0,
+                "2547": 0.0
+              },
+              "by_source_z": {
+                "eclip": 0.0,
+                "mirna-target": 0.0,
+                "mrl-sugimoto": 0.0,
+                "rna-lifecycle-ietswaart": 0.0,
+                "rna-loc-fazal": 0.0,
+                "rnahl": 0.0,
+                "te": 0.0,
+                "traitgym-vep": 0.0,
+                "utr-vep": 0.0
+              }
+            }
+          },
+          "mean": {
+            "validation_z": 0.0,
+            "by_exploration_split_z": {
+              "413": 0.0,
+              "2541": 0.0,
+              "2547": 0.0
+            },
+            "by_source_z": {
+              "eclip": 0.0,
+              "mirna-target": 0.0,
+              "mrl-sugimoto": 0.0,
+              "rna-lifecycle-ietswaart": 0.0,
+              "rna-loc-fazal": 0.0,
+              "rnahl": 0.0,
+              "te": 0.0,
+              "traitgym-vep": 0.0,
+              "utr-vep": 0.0
+            }
+          }
+        },
+        "A": {
+          "by_seed": {
+            "0": {
+              "validation_z": -0.0668747085601801,
+              "by_exploration_split_z": {
+                "413": 0.10206555968687481,
+                "2541": -0.23132014059690034,
+                "2547": -0.07136954477051477
+              },
+              "by_source_z": {
+                "eclip": 0.07292811059280398,
+                "mirna-target": 0.08270983513552022,
+                "mrl-sugimoto": 0.21570735201910196,
+                "rna-lifecycle-ietswaart": -0.06500888565864216,
+                "rna-loc-fazal": 0.12595291870769587,
+                "rnahl": -0.10230336449792861,
+                "te": 0.15545986235485065,
+                "traitgym-vep": 0.0022060264797957676,
+                "utr-vep": -1.0895242321748186
+              }
+            },
+            "1": {
+              "validation_z": -0.04015863172494846,
+              "by_exploration_split_z": {
+                "413": -0.06519169567975222,
+                "2541": 0.004874808546726601,
+                "2547": -0.06015900804181976
+              },
+              "by_source_z": {
+                "eclip": -0.1254968543959128,
+                "mirna-target": 0.09246612838790301,
+                "mrl-sugimoto": 0.23902282947004974,
+                "rna-lifecycle-ietswaart": -0.12556258562928044,
+                "rna-loc-fazal": -0.49066219380332704,
+                "rnahl": -0.14735817033146162,
+                "te": 0.0341798871655891,
+                "traitgym-vep": 0.12741849581048306,
+                "utr-vep": 0.03456477780142079
+              }
+            }
+          },
+          "mean": {
+            "validation_z": -0.05351667014256428,
+            "by_exploration_split_z": {
+              "413": 0.018436932003561293,
+              "2541": -0.11322266602508688,
+              "2547": -0.06576427640616726
+            },
+            "by_source_z": {
+              "eclip": -0.02628437190155441,
+              "mirna-target": 0.08758798176171162,
+              "mrl-sugimoto": 0.22736509074457584,
+              "rna-lifecycle-ietswaart": -0.0952857356439613,
+              "rna-loc-fazal": -0.18235463754781558,
+              "rnahl": -0.12483076741469512,
+              "te": 0.09481987476021987,
+              "traitgym-vep": 0.06481226114513941,
+              "utr-vep": -0.5274797271866989
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "A",
+      "n_training_seeds": 2,
+      "observations": [
+        {
+          "training_seed": 0,
+          "job": "gather-scratch-s0-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 4944.720018908149,
+          "unused_training_main_seconds": 455.27998109185137,
+          "score_rows": 144,
+          "score_receipt": "runs/gather-scratch-s0-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/gather-scratch-s0-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "c8621b81866c975d18beed03466187ac0d0dcf706c237a1d5b4e842b00d42733",
+          "score_sha256": "35f39e5a59e7af4cf2f7c95135865d5d0bf054c7e64cd6eb746356b73597d298",
+          "encoder_sha256": "e64e89dbc50a204496a85ae2f743feab00621093abc4aa75629348725bb4744d",
+          "ancestry": [
+            {
+              "job": "gather-scratch-s0-v1",
+              "seed": 0,
+              "step": 900,
+              "validation_z": 0.5495469424588668,
+              "score_sha256": "8272a931852e2135dc6eb486cea80c065bd8f8fc521b98039c2580d0e6c5e334",
+              "checkpoint": "runs/gather-scratch-s0-v1/step-00900.ckpt",
+              "checkpoint_sha256": "348d950290a082e459a63f0f6562876f0edbb8323f30f603d8686c911e557c8e",
+              "encoder_sha256": "c455acef27b3af55185b57205e5a274e576c8e364371974c5aadf39d9dfb46da",
+              "step_wall_seconds": 1608.3661254299805,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231141978
+            },
+            {
+              "job": "gather-scratch-s0-v1-to-1800",
+              "seed": 0,
+              "step": 1800,
+              "validation_z": 0.6835131279225641,
+              "score_sha256": "09a75d65df2d719a13cecf6acd0746ea9892bbf3ce0349439ecb08c9e1ed3594",
+              "checkpoint": "runs/gather-scratch-s0-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "ffec6feda5f92ccb4c13d7287b50f53f209c814cff129f868374c23bf16e6d48",
+              "encoder_sha256": "980175adc49769aa7c3cc30172c0f924f9e005ed073f3d12000f793b8cf759aa",
+              "step_wall_seconds": 1708.1340730499942,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231625330
+            },
+            {
+              "job": "gather-scratch-s0-v1-to-2700",
+              "seed": 0,
+              "step": 2700,
+              "validation_z": 0.9193808328118198,
+              "score_sha256": "35f39e5a59e7af4cf2f7c95135865d5d0bf054c7e64cd6eb746356b73597d298",
+              "checkpoint": "runs/gather-scratch-s0-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "c8621b81866c975d18beed03466187ac0d0dcf706c237a1d5b4e842b00d42733",
+              "encoder_sha256": "e64e89dbc50a204496a85ae2f743feab00621093abc4aa75629348725bb4744d",
+              "step_wall_seconds": 1628.219820428174,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230969762
+            }
+          ],
+          "validation_z": 0.9193808328118198,
+          "by_exploration_split_z": {
+            "413": 0.7766308420509522,
+            "2541": 0.8666798964028554,
+            "2547": 1.1148317599816517
+          },
+          "by_source_z": {
+            "eclip": 1.1816859607998225,
+            "mirna-target": 1.0932093366018967,
+            "mrl-sugimoto": 1.110885016414958,
+            "rna-lifecycle-ietswaart": 1.455242672491195,
+            "rna-loc-fazal": 0.7524819528554234,
+            "rnahl": 1.6761201864138526,
+            "te": 1.1920843542973254,
+            "traitgym-vep": -0.8190248439352125,
+            "utr-vep": 0.6317428593671175
+          }
+        },
+        {
+          "training_seed": 1,
+          "job": "gather-scratch-s1-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 4908.234229817288,
+          "unused_training_main_seconds": 491.765770182712,
+          "score_rows": 144,
+          "score_receipt": "runs/gather-scratch-s1-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/gather-scratch-s1-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "b48c2193ca04e17f70562a2f1f03150ce02729f0e4d87216796e0e09373d762d",
+          "score_sha256": "7912052437dfc8a147bdb7c201ef6eafd821f45b1c6b61a376ec3dd3bb3dbd14",
+          "encoder_sha256": "82a440949d7bd0a1afe85aa9ebb6c2799e1eb7cb7ca16e5cb8fdd4f43842117a",
+          "ancestry": [
+            {
+              "job": "gather-scratch-s1-v1",
+              "seed": 1,
+              "step": 900,
+              "validation_z": 0.5240873434037211,
+              "score_sha256": "52812c70c935b1b78e7c467aac8bdb7b93f9742aebdd689efb45db17f61af5bc",
+              "checkpoint": "runs/gather-scratch-s1-v1/step-00900.ckpt",
+              "checkpoint_sha256": "d700098682307ae135aa3f22e59d1b30387866504a144d4fda63b40613f172ee",
+              "encoder_sha256": "4947e7e76240ca5c4b95fed26421c3cf24c053e22059543bcdf9fc49b5c7ee46",
+              "step_wall_seconds": 1631.790219862014,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230512568
+            },
+            {
+              "job": "gather-scratch-s1-v1-to-1800",
+              "seed": 1,
+              "step": 1800,
+              "validation_z": 0.8548961637823375,
+              "score_sha256": "3b758c5044fe440cad2d02ecff9267e8d69caefa5e86bfcb972750e0ce55ab28",
+              "checkpoint": "runs/gather-scratch-s1-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "d526544ab4eccdc054f699580a26116eda8d7d252acdc32b371c9458bfe8cb7a",
+              "encoder_sha256": "e38ccc60e6656f31a230a01ab946b8ea75c78a30584a14cc8c5c3b54751bc0d4",
+              "step_wall_seconds": 1649.1707459280733,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231215264
+            },
+            {
+              "job": "gather-scratch-s1-v1-to-2700",
+              "seed": 1,
+              "step": 2700,
+              "validation_z": 0.8812464798489458,
+              "score_sha256": "7912052437dfc8a147bdb7c201ef6eafd821f45b1c6b61a376ec3dd3bb3dbd14",
+              "checkpoint": "runs/gather-scratch-s1-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "b48c2193ca04e17f70562a2f1f03150ce02729f0e4d87216796e0e09373d762d",
+              "encoder_sha256": "82a440949d7bd0a1afe85aa9ebb6c2799e1eb7cb7ca16e5cb8fdd4f43842117a",
+              "step_wall_seconds": 1627.2732640272006,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231621353
+            }
+          ],
+          "validation_z": 0.8812464798489458,
+          "by_exploration_split_z": {
+            "413": 0.9024566764381254,
+            "2541": 0.8394707026866962,
+            "2547": 0.9018120604220154
+          },
+          "by_source_z": {
+            "eclip": 1.2916687271847314,
+            "mirna-target": 1.121151952383171,
+            "mrl-sugimoto": 1.251529120299974,
+            "rna-lifecycle-ietswaart": 1.4540465629427117,
+            "rna-loc-fazal": 1.2019317744417792,
+            "rnahl": 1.6652892673372175,
+            "te": 1.247058770038825,
+            "traitgym-vep": -0.8579465102841329,
+            "utr-vep": -0.44351134570376577
+          }
+        }
+      ],
+      "mean": {
+        "validation_z": 0.9003136563303828,
+        "by_exploration_split_z": {
+          "413": 0.8395437592445388,
+          "2541": 0.8530752995447758,
+          "2547": 1.0083219102018335
+        },
+        "by_source_z": {
+          "eclip": 1.236677343992277,
+          "mirna-target": 1.1071806444925338,
+          "mrl-sugimoto": 1.181207068357466,
+          "rna-lifecycle-ietswaart": 1.4546446177169534,
+          "rna-loc-fazal": 0.9772068636486013,
+          "rnahl": 1.670704726875535,
+          "te": 1.2195715621680752,
+          "traitgym-vep": -0.8384856771096727,
+          "utr-vep": 0.09411575683167586
+        }
+      },
+      "comparisons": {
+        "B0": {
+          "by_seed": {
+            "0": {
+              "validation_z": 0.0668747085601801,
+              "by_exploration_split_z": {
+                "413": -0.10206555968687481,
+                "2541": 0.23132014059690034,
+                "2547": 0.07136954477051477
+              },
+              "by_source_z": {
+                "eclip": -0.07292811059280398,
+                "mirna-target": -0.08270983513552022,
+                "mrl-sugimoto": -0.21570735201910196,
+                "rna-lifecycle-ietswaart": 0.06500888565864216,
+                "rna-loc-fazal": -0.12595291870769587,
+                "rnahl": 0.10230336449792861,
+                "te": -0.15545986235485065,
+                "traitgym-vep": -0.0022060264797957676,
+                "utr-vep": 1.0895242321748186
+              }
+            },
+            "1": {
+              "validation_z": 0.04015863172494846,
+              "by_exploration_split_z": {
+                "413": 0.06519169567975222,
+                "2541": -0.004874808546726601,
+                "2547": 0.06015900804181976
+              },
+              "by_source_z": {
+                "eclip": 0.1254968543959128,
+                "mirna-target": -0.09246612838790301,
+                "mrl-sugimoto": -0.23902282947004974,
+                "rna-lifecycle-ietswaart": 0.12556258562928044,
+                "rna-loc-fazal": 0.49066219380332704,
+                "rnahl": 0.14735817033146162,
+                "te": -0.0341798871655891,
+                "traitgym-vep": -0.12741849581048306,
+                "utr-vep": -0.03456477780142079
+              }
+            }
+          },
+          "mean": {
+            "validation_z": 0.05351667014256428,
+            "by_exploration_split_z": {
+              "413": -0.018436932003561293,
+              "2541": 0.11322266602508688,
+              "2547": 0.06576427640616726
+            },
+            "by_source_z": {
+              "eclip": 0.02628437190155441,
+              "mirna-target": -0.08758798176171162,
+              "mrl-sugimoto": -0.22736509074457584,
+              "rna-lifecycle-ietswaart": 0.0952857356439613,
+              "rna-loc-fazal": 0.18235463754781558,
+              "rnahl": 0.12483076741469512,
+              "te": -0.09481987476021987,
+              "traitgym-vep": -0.06481226114513941,
+              "utr-vep": 0.5274797271866989
+            }
+          }
+        },
+        "A": {
+          "by_seed": {
+            "0": {
+              "validation_z": 0.0,
+              "by_exploration_split_z": {
+                "413": 0.0,
+                "2541": 0.0,
+                "2547": 0.0
+              },
+              "by_source_z": {
+                "eclip": 0.0,
+                "mirna-target": 0.0,
+                "mrl-sugimoto": 0.0,
+                "rna-lifecycle-ietswaart": 0.0,
+                "rna-loc-fazal": 0.0,
+                "rnahl": 0.0,
+                "te": 0.0,
+                "traitgym-vep": 0.0,
+                "utr-vep": 0.0
+              }
+            },
+            "1": {
+              "validation_z": 0.0,
+              "by_exploration_split_z": {
+                "413": 0.0,
+                "2541": 0.0,
+                "2547": 0.0
+              },
+              "by_source_z": {
+                "eclip": 0.0,
+                "mirna-target": 0.0,
+                "mrl-sugimoto": 0.0,
+                "rna-lifecycle-ietswaart": 0.0,
+                "rna-loc-fazal": 0.0,
+                "rnahl": 0.0,
+                "te": 0.0,
+                "traitgym-vep": 0.0,
+                "utr-vep": 0.0
+              }
+            }
+          },
+          "mean": {
+            "validation_z": 0.0,
+            "by_exploration_split_z": {
+              "413": 0.0,
+              "2541": 0.0,
+              "2547": 0.0
+            },
+            "by_source_z": {
+              "eclip": 0.0,
+              "mirna-target": 0.0,
+              "mrl-sugimoto": 0.0,
+              "rna-lifecycle-ietswaart": 0.0,
+              "rna-loc-fazal": 0.0,
+              "rnahl": 0.0,
+              "te": 0.0,
+              "traitgym-vep": 0.0,
+              "utr-vep": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "B",
+      "n_training_seeds": 2,
+      "observations": [
+        {
+          "training_seed": 0,
+          "job": "joint-lse-scratch-s0-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 4948.617345683975,
+          "unused_training_main_seconds": 451.38265431602485,
+          "score_rows": 144,
+          "score_receipt": "runs/joint-lse-scratch-s0-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/joint-lse-scratch-s0-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "41ac5ca1f7a8721293503d986563db63e8e6247fb866f5fb9f372e7a01191ee0",
+          "score_sha256": "f4441254d0fc044b7be37d8a254438a9e443693a953118c12a9effb7dc644048",
+          "encoder_sha256": "b8891c466b2c8fdf35c4f61a4bc5af866cfaffb39921ba6b7f88ec71562f6c3e",
+          "ancestry": [
+            {
+              "job": "joint-lse-scratch-s0-v1",
+              "seed": 0,
+              "step": 900,
+              "validation_z": 0.672278496466102,
+              "score_sha256": "061a5d69833fa08958358190840cb0c00b21c6d82cacae783fa37061c5dd5c7a",
+              "checkpoint": "runs/joint-lse-scratch-s0-v1/step-00900.ckpt",
+              "checkpoint_sha256": "79fdeb65342a6876f326771b6b99e450d3f3a22ae710095ea646834e6236df87",
+              "encoder_sha256": "312875de5754ce4fb9adbcbdfdea549b733a686690ae00c0e3bcc52c14dca75f",
+              "step_wall_seconds": 1603.255649798084,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231141978
+            },
+            {
+              "job": "joint-lse-scratch-s0-v1-to-1800",
+              "seed": 0,
+              "step": 1800,
+              "validation_z": 0.9142490199069746,
+              "score_sha256": "35ffe5c445fca595cfea0eeb7798a71381e21914c2f12d781ac0af9e1096d657",
+              "checkpoint": "runs/joint-lse-scratch-s0-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "1d9fd30e37693ef938c560f7742c481ddf14001880d420bb07506dfa0ab63200",
+              "encoder_sha256": "cf924402e644d1ed0ab361bd6183a30d5a7eded983794050188f48c84c9f9bf7",
+              "step_wall_seconds": 1727.8429861168843,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231625330
+            },
+            {
+              "job": "joint-lse-scratch-s0-v1-to-2700",
+              "seed": 0,
+              "step": 2700,
+              "validation_z": 0.8889895005699722,
+              "score_sha256": "f4441254d0fc044b7be37d8a254438a9e443693a953118c12a9effb7dc644048",
+              "checkpoint": "runs/joint-lse-scratch-s0-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "41ac5ca1f7a8721293503d986563db63e8e6247fb866f5fb9f372e7a01191ee0",
+              "encoder_sha256": "b8891c466b2c8fdf35c4f61a4bc5af866cfaffb39921ba6b7f88ec71562f6c3e",
+              "step_wall_seconds": 1617.5187097690068,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230969762
+            }
+          ],
+          "validation_z": 0.8889895005699722,
+          "by_exploration_split_z": {
+            "413": 0.9084453584481351,
+            "2541": 0.9097321138867075,
+            "2547": 0.8487910293750738
+          },
+          "by_source_z": {
+            "eclip": 1.2080081555035473,
+            "mirna-target": 1.0312584485861331,
+            "mrl-sugimoto": 1.1410523603727605,
+            "rna-lifecycle-ietswaart": 1.4720752981834124,
+            "rna-loc-fazal": 0.8886850331467606,
+            "rnahl": 1.701560942583818,
+            "te": 1.3334733128880414,
+            "traitgym-vep": -0.9811411811848063,
+            "utr-vep": 0.20593313505008215
+          }
+        },
+        {
+          "training_seed": 1,
+          "job": "joint-lse-scratch-s1-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 4909.362837387947,
+          "unused_training_main_seconds": 490.63716261205263,
+          "score_rows": 144,
+          "score_receipt": "runs/joint-lse-scratch-s1-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/joint-lse-scratch-s1-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "67775dab5ecf6fa4fde17fada70938b31786d75eb8deb02784dd53cfbba7c2eb",
+          "score_sha256": "9c7e312155d5a5160f625f26c99db17691c66bf16ebda4fabaf6f9ddbcebe6d6",
+          "encoder_sha256": "f4d94b42034e27ff8f7c9b795e9939b7b0dfe8e22c1473ac739f80f825489886",
+          "ancestry": [
+            {
+              "job": "joint-lse-scratch-s1-v1",
+              "seed": 1,
+              "step": 900,
+              "validation_z": 0.5399581056606312,
+              "score_sha256": "c16a7a84209125ebf022d8e71affafce5b90c0b88fe47949597d198d65babb94",
+              "checkpoint": "runs/joint-lse-scratch-s1-v1/step-00900.ckpt",
+              "checkpoint_sha256": "58536cb7af5bad7989128314e22b505710f1190a640ea9e4c659c72d7311e879",
+              "encoder_sha256": "194874756ef89cf8f32866ba042b4dfd6ec44f05e1071b47ea20379a2e27e3ee",
+              "step_wall_seconds": 1661.4983235679101,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230512568
+            },
+            {
+              "job": "joint-lse-scratch-s1-v1-to-1800",
+              "seed": 1,
+              "step": 1800,
+              "validation_z": 0.7983395615935299,
+              "score_sha256": "eb775f0833f095468ea8e37e2a914ac9cc5bc0eaadaea992169d7919595da662",
+              "checkpoint": "runs/joint-lse-scratch-s1-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "fd11895ec3bc00d43f3498acf841ba0ca0225562bf4c6bf01e160b5cd4abfb6a",
+              "encoder_sha256": "8273f14c16e120997d7f7a3ca88ece182a5fd9dd6f7c375fa43df2b1d2949ad1",
+              "step_wall_seconds": 1639.1158928440418,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231215264
+            },
+            {
+              "job": "joint-lse-scratch-s1-v1-to-2700",
+              "seed": 1,
+              "step": 2700,
+              "validation_z": 0.7455875734199857,
+              "score_sha256": "9c7e312155d5a5160f625f26c99db17691c66bf16ebda4fabaf6f9ddbcebe6d6",
+              "checkpoint": "runs/joint-lse-scratch-s1-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "67775dab5ecf6fa4fde17fada70938b31786d75eb8deb02784dd53cfbba7c2eb",
+              "encoder_sha256": "f4d94b42034e27ff8f7c9b795e9939b7b0dfe8e22c1473ac739f80f825489886",
+              "step_wall_seconds": 1608.7486209759954,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231621353
+            }
+          ],
+          "validation_z": 0.7455875734199857,
+          "by_exploration_split_z": {
+            "413": 0.7286066410820153,
+            "2541": 0.7058357032696694,
+            "2547": 0.8023203759082723
+          },
+          "by_source_z": {
+            "eclip": 1.2342036951306414,
+            "mirna-target": 0.9835513974446105,
+            "mrl-sugimoto": 0.9708471830143965,
+            "rna-lifecycle-ietswaart": 1.5322381715011872,
+            "rna-loc-fazal": 0.9049535745796286,
+            "rnahl": 1.744973238817299,
+            "te": 1.168671849451484,
+            "traitgym-vep": -0.9411031620717605,
+            "utr-vep": -0.8880477870876152
+          }
+        }
+      ],
+      "mean": {
+        "validation_z": 0.8172885369949789,
+        "by_exploration_split_z": {
+          "413": 0.8185259997650752,
+          "2541": 0.8077839085781884,
+          "2547": 0.8255557026416731
+        },
+        "by_source_z": {
+          "eclip": 1.2211059253170944,
+          "mirna-target": 1.0074049230153719,
+          "mrl-sugimoto": 1.0559497716935784,
+          "rna-lifecycle-ietswaart": 1.5021567348422997,
+          "rna-loc-fazal": 0.8968193038631946,
+          "rnahl": 1.7232670907005585,
+          "te": 1.2510725811697627,
+          "traitgym-vep": -0.9611221716282834,
+          "utr-vep": -0.34105732601876654
+        }
+      },
+      "comparisons": {
+        "B0": {
+          "by_seed": {
+            "0": {
+              "validation_z": 0.03648337631833245,
+              "by_exploration_split_z": {
+                "413": 0.02974895671030812,
+                "2541": 0.27437235808075244,
+                "2547": -0.19467118583606322
+              },
+              "by_source_z": {
+                "eclip": -0.04660591588907904,
+                "mirna-target": -0.14466072315128362,
+                "mrl-sugimoto": -0.18554000806129956,
+                "rna-lifecycle-ietswaart": 0.08184151135085971,
+                "rna-loc-fazal": 0.010250161583641337,
+                "rnahl": 0.12774412066789406,
+                "te": -0.01407090376413452,
+                "traitgym-vep": -0.16432236372938958,
+                "utr-vep": 0.6637145078577832
+              }
+            },
+            "1": {
+              "validation_z": -0.0955002747040115,
+              "by_exploration_split_z": {
+                "413": -0.10865833967635788,
+                "2541": -0.13850980796375337,
+                "2547": -0.039332676471923254
+              },
+              "by_source_z": {
+                "eclip": 0.068031822341823,
+                "mirna-target": -0.2300666833264635,
+                "mrl-sugimoto": -0.5197047667556273,
+                "rna-lifecycle-ietswaart": 0.20375419418775595,
+                "rna-loc-fazal": 0.19368399394117639,
+                "rnahl": 0.2270421418115429,
+                "te": -0.11256680775293004,
+                "traitgym-vep": -0.2105751475981106,
+                "utr-vep": -0.4791012191852703
+              }
+            }
+          },
+          "mean": {
+            "validation_z": -0.029508449192839525,
+            "by_exploration_split_z": {
+              "413": -0.03945469148302488,
+              "2541": 0.06793127505849954,
+              "2547": -0.11700193115399324
+            },
+            "by_source_z": {
+              "eclip": 0.010712953226371984,
+              "mirna-target": -0.18736370323887355,
+              "mrl-sugimoto": -0.3526223874084634,
+              "rna-lifecycle-ietswaart": 0.14279785276930784,
+              "rna-loc-fazal": 0.10196707776240886,
+              "rnahl": 0.17739313123971848,
+              "te": -0.06331885575853229,
+              "traitgym-vep": -0.18744875566375008,
+              "utr-vep": 0.09230664433625643
+            }
+          }
+        },
+        "A": {
+          "by_seed": {
+            "0": {
+              "validation_z": -0.030391332241847636,
+              "by_exploration_split_z": {
+                "413": 0.13181451639718295,
+                "2541": 0.043052217483852094,
+                "2547": -0.26604073060657796
+              },
+              "by_source_z": {
+                "eclip": 0.026322194703724936,
+                "mirna-target": -0.06195088801576339,
+                "mrl-sugimoto": 0.030167343957802406,
+                "rna-lifecycle-ietswaart": 0.01683262569221755,
+                "rna-loc-fazal": 0.1362030802913372,
+                "rnahl": 0.02544075616996544,
+                "te": 0.14138895859071612,
+                "traitgym-vep": -0.16211633724959382,
+                "utr-vep": -0.42580972431703534
+              }
+            },
+            "1": {
+              "validation_z": -0.13565890642895997,
+              "by_exploration_split_z": {
+                "413": -0.1738500353561101,
+                "2541": -0.13363499941702678,
+                "2547": -0.09949168451374302
+              },
+              "by_source_z": {
+                "eclip": -0.05746503205408978,
+                "mirna-target": -0.13760055493856047,
+                "mrl-sugimoto": -0.28068193728557755,
+                "rna-lifecycle-ietswaart": 0.07819160855847551,
+                "rna-loc-fazal": -0.2969781998621506,
+                "rnahl": 0.07968397148008126,
+                "te": -0.07838692058734094,
+                "traitgym-vep": -0.08315665178762754,
+                "utr-vep": -0.4445364413838495
+              }
+            }
+          },
+          "mean": {
+            "validation_z": -0.08302511933540381,
+            "by_exploration_split_z": {
+              "413": -0.021017759479463577,
+              "2541": -0.04529139096658734,
+              "2547": -0.1827662075601605
+            },
+            "by_source_z": {
+              "eclip": -0.015571418675182422,
+              "mirna-target": -0.09977572147716193,
+              "mrl-sugimoto": -0.12525729666388757,
+              "rna-lifecycle-ietswaart": 0.04751211712534653,
+              "rna-loc-fazal": -0.08038755978540671,
+              "rnahl": 0.05256236382502335,
+              "te": 0.03150101900168759,
+              "traitgym-vep": -0.12263649451861068,
+              "utr-vep": -0.4351730828504424
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "D",
+      "n_training_seeds": 2,
+      "observations": [
+        {
+          "training_seed": 0,
+          "job": "syncbn-scratch-s0-v1",
+          "step": 900,
+          "training_main_seconds": 1595.030934725888,
+          "unused_training_main_seconds": 3804.969065274112,
+          "score_rows": 144,
+          "score_receipt": "runs/syncbn-scratch-s0-v1/panel/scores-exploration.json",
+          "checkpoint": "runs/syncbn-scratch-s0-v1/step-00900.ckpt",
+          "checkpoint_sha256": "02669c3d117ddac338ce9b65a119d42a2878c99fd7626d9ec1460c9e2d5c83c2",
+          "score_sha256": "b66f2854d1b344a3a55d267a346aa61f8f84d6d72d757d91e6b014d7b2d6533d",
+          "encoder_sha256": "51e12a4e668f779a904fe5fa6607110a91dde69a86406964e7405c31ea5f32bf",
+          "ancestry": [
+            {
+              "job": "syncbn-scratch-s0-v1",
+              "seed": 0,
+              "step": 900,
+              "validation_z": 0.5265625102676084,
+              "score_sha256": "b66f2854d1b344a3a55d267a346aa61f8f84d6d72d757d91e6b014d7b2d6533d",
+              "checkpoint": "runs/syncbn-scratch-s0-v1/step-00900.ckpt",
+              "checkpoint_sha256": "02669c3d117ddac338ce9b65a119d42a2878c99fd7626d9ec1460c9e2d5c83c2",
+              "encoder_sha256": "51e12a4e668f779a904fe5fa6607110a91dde69a86406964e7405c31ea5f32bf",
+              "step_wall_seconds": 1595.030934725888,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231141978
+            }
+          ],
+          "validation_z": 0.5265625102676084,
+          "by_exploration_split_z": {
+            "413": 0.40059677112588316,
+            "2541": 0.6065445696347612,
+            "2547": 0.5725461900421807
+          },
+          "by_source_z": {
+            "eclip": 0.8299676929564933,
+            "mirna-target": 1.071424881631386,
+            "mrl-sugimoto": 0.6309732095293037,
+            "rna-lifecycle-ietswaart": 0.9974211146975369,
+            "rna-loc-fazal": 0.30466674354080303,
+            "rnahl": 1.1311651011273858,
+            "te": 0.9553917486926364,
+            "traitgym-vep": -0.6416453673226362,
+            "utr-vep": -0.540302532444434
+          }
+        },
+        {
+          "training_seed": 1,
+          "job": "syncbn-scratch-s1-v1",
+          "step": 900,
+          "training_main_seconds": 1588.4987040839624,
+          "unused_training_main_seconds": 3811.5012959160376,
+          "score_rows": 144,
+          "score_receipt": "runs/syncbn-scratch-s1-v1/panel/scores-exploration.json",
+          "checkpoint": "runs/syncbn-scratch-s1-v1/step-00900.ckpt",
+          "checkpoint_sha256": "08c89bfcb980610a2bbffac5e1a688e0b0bdbc25cfb0869a225bac4bbabc946b",
+          "score_sha256": "379ab7b26fd3ae8fa1b7bf92a7b99c3eaf4c48e664a003177404009eb7aadf67",
+          "encoder_sha256": "dd55fcd612d4900151d137dfeea47b372d5dc2aeeffb2534966d0984b7a68757",
+          "ancestry": [
+            {
+              "job": "syncbn-scratch-s1-v1",
+              "seed": 1,
+              "step": 900,
+              "validation_z": 0.5190939960654749,
+              "score_sha256": "379ab7b26fd3ae8fa1b7bf92a7b99c3eaf4c48e664a003177404009eb7aadf67",
+              "checkpoint": "runs/syncbn-scratch-s1-v1/step-00900.ckpt",
+              "checkpoint_sha256": "08c89bfcb980610a2bbffac5e1a688e0b0bdbc25cfb0869a225bac4bbabc946b",
+              "encoder_sha256": "dd55fcd612d4900151d137dfeea47b372d5dc2aeeffb2534966d0984b7a68757",
+              "step_wall_seconds": 1588.4987040839624,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230512568
+            }
+          ],
+          "validation_z": 0.5190939960654749,
+          "by_exploration_split_z": {
+            "413": 0.45547108431127925,
+            "2541": 0.45137083079115725,
+            "2547": 0.6504400730939883
+          },
+          "by_source_z": {
+            "eclip": 0.7376533166339372,
+            "mirna-target": 1.1564155079734846,
+            "mrl-sugimoto": 0.5005992506941406,
+            "rna-lifecycle-ietswaart": 0.9599252675156577,
+            "rna-loc-fazal": 0.006191357711757912,
+            "rnahl": 1.1780695039439353,
+            "te": 1.0346997716303807,
+            "traitgym-vep": -0.43274218848957186,
+            "utr-vep": -0.468965823024448
+          }
+        }
+      ],
+      "mean": {
+        "validation_z": 0.5228282531665416,
+        "by_exploration_split_z": {
+          "413": 0.4280339277185812,
+          "2541": 0.5289577002129593,
+          "2547": 0.6114931315680845
+        },
+        "by_source_z": {
+          "eclip": 0.7838105047952153,
+          "mirna-target": 1.1139201948024353,
+          "mrl-sugimoto": 0.5657862301117221,
+          "rna-lifecycle-ietswaart": 0.9786731911065973,
+          "rna-loc-fazal": 0.15542905062628048,
+          "rnahl": 1.1546173025356605,
+          "te": 0.9950457601615086,
+          "traitgym-vep": -0.537193777906104,
+          "utr-vep": -0.504634177734441
+        }
+      },
+      "comparisons": {
+        "B0": {
+          "by_seed": {
+            "0": {
+              "validation_z": -0.3259436139840314,
+              "by_exploration_split_z": {
+                "413": -0.4780996306119439,
+                "2541": -0.02881518617119394,
+                "2547": -0.4709160251689563
+              },
+              "by_source_z": {
+                "eclip": -0.42464637843613295,
+                "mirna-target": -0.10449429010603063,
+                "mrl-sugimoto": -0.6956191589047562,
+                "rna-lifecycle-ietswaart": -0.3928126721350158,
+                "rna-loc-fazal": -0.5737681280223162,
+                "rnahl": -0.4426517207885383,
+                "te": -0.39215246795953956,
+                "traitgym-vep": 0.1751734501327805,
+                "utr-vep": -0.08252115963673305
+              }
+            },
+            "1": {
+              "validation_z": -0.3219938520585223,
+              "by_exploration_split_z": {
+                "413": -0.38179389644709405,
+                "2541": -0.3929746804422656,
+                "2547": -0.19121297928620734
+              },
+              "by_source_z": {
+                "eclip": -0.4285185561548812,
+                "mirna-target": -0.057202572797589356,
+                "mrl-sugimoto": -0.9899526990758832,
+                "rna-lifecycle-ietswaart": -0.3685587097977738,
+                "rna-loc-fazal": -0.7050782229266943,
+                "rnahl": -0.33986159306182057,
+                "te": -0.2465388855740334,
+                "traitgym-vep": 0.29778582598407805,
+                "utr-vep": -0.06001925512210308
+              }
+            }
+          },
+          "mean": {
+            "validation_z": -0.3239687330212768,
+            "by_exploration_split_z": {
+              "413": -0.429946763529519,
+              "2541": -0.21089493330672976,
+              "2547": -0.3310645022275818
+            },
+            "by_source_z": {
+              "eclip": -0.4265824672955071,
+              "mirna-target": -0.08084843145180999,
+              "mrl-sugimoto": -0.8427859289903197,
+              "rna-lifecycle-ietswaart": -0.3806856909663948,
+              "rna-loc-fazal": -0.6394231754745052,
+              "rnahl": -0.3912566569251794,
+              "te": -0.3193456767667865,
+              "traitgym-vep": 0.23647963805842925,
+              "utr-vep": -0.07127020737941807
+            }
+          }
+        },
+        "A": {
+          "by_seed": {
+            "0": {
+              "validation_z": -0.39281832254421145,
+              "by_exploration_split_z": {
+                "413": -0.3760340709250691,
+                "2541": -0.26013532676809425,
+                "2547": -0.542285569939471
+              },
+              "by_source_z": {
+                "eclip": -0.35171826784332905,
+                "mirna-target": -0.021784454970510417,
+                "mrl-sugimoto": -0.47991180688565427,
+                "rna-lifecycle-ietswaart": -0.45782155779365796,
+                "rna-loc-fazal": -0.4478152093146203,
+                "rnahl": -0.544955085286467,
+                "te": -0.23669260560468894,
+                "traitgym-vep": 0.17737947661257625,
+                "utr-vep": -1.1720453918115517
+              }
+            },
+            "1": {
+              "validation_z": -0.3621524837834708,
+              "by_exploration_split_z": {
+                "413": -0.44698559212684624,
+                "2541": -0.38809987189553896,
+                "2547": -0.25137198732802707
+              },
+              "by_source_z": {
+                "eclip": -0.554015410550794,
+                "mirna-target": 0.03526355559031366,
+                "mrl-sugimoto": -0.7509298696058334,
+                "rna-lifecycle-ietswaart": -0.4941212954270542,
+                "rna-loc-fazal": -1.1957404167300212,
+                "rnahl": -0.48721976339328216,
+                "te": -0.2123589984084443,
+                "traitgym-vep": 0.42520432179456114,
+                "utr-vep": -0.02545447732068229
+              }
+            }
+          },
+          "mean": {
+            "validation_z": -0.37748540316384116,
+            "by_exploration_split_z": {
+              "413": -0.41150983152595766,
+              "2541": -0.3241175993318166,
+              "2547": -0.396828778633749
+            },
+            "by_source_z": {
+              "eclip": -0.4528668391970615,
+              "mirna-target": 0.006739550309901622,
+              "mrl-sugimoto": -0.6154208382457438,
+              "rna-lifecycle-ietswaart": -0.4759714266103561,
+              "rna-loc-fazal": -0.8217778130223208,
+              "rnahl": -0.5160874243398745,
+              "te": -0.22452580200656663,
+              "traitgym-vep": 0.3012918992035687,
+              "utr-vep": -0.5987499345661169
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "E",
+      "n_training_seeds": 2,
+      "observations": [
+        {
+          "training_seed": 0,
+          "job": "padding-scratch-s0-v1-to-4500",
+          "step": 4500,
+          "training_main_seconds": 5304.669755988754,
+          "unused_training_main_seconds": 95.33024401124567,
+          "score_rows": 144,
+          "score_receipt": "runs/padding-scratch-s0-v1-to-4500/panel/scores-exploration.json",
+          "checkpoint": "runs/padding-scratch-s0-v1-to-4500/final.ckpt",
+          "checkpoint_sha256": "c0932829ae730d62a2781756b3cc9e657b5d537b3c6fa0448f50f5542ed845df",
+          "score_sha256": "1163fb91db13f340f86d617092f2f9719d7b71048426fbaf4ea8433afb2fcfe7",
+          "encoder_sha256": "4fd506c3ae2829017e949283694c99eb1922c62fac1dcb0cbe84b8b49b57c1ff",
+          "ancestry": [
+            {
+              "job": "padding-scratch-s0-v1",
+              "seed": 0,
+              "step": 900,
+              "validation_z": 0.550691251675683,
+              "score_sha256": "100cc8650d4910934a1dfaa5bf48671927799613c30e72545da7c34b51bc255f",
+              "checkpoint": "runs/padding-scratch-s0-v1/step-00900.ckpt",
+              "checkpoint_sha256": "d142fcd4b18b4e0105d15b57771976a38d3048a9f5d83b5ef0d21c169a36270b",
+              "encoder_sha256": "660abd21bcdea78e68499d67f7c57386dd65821e22c358d2f7c157587c433746",
+              "step_wall_seconds": 1052.404973218916,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231141978
+            },
+            {
+              "job": "padding-scratch-s0-v1-to-1800",
+              "seed": 0,
+              "step": 1800,
+              "validation_z": 0.8633793009853824,
+              "score_sha256": "8f1d8e662ae7920a9a3dc72cd054bba5563cf01a306bcd9aabb5968f4f549b60",
+              "checkpoint": "runs/padding-scratch-s0-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "7baf56208b1dd92ee3574e034e102108937fed9f3c6abc21e6650d51c1b45aa6",
+              "encoder_sha256": "7431b8e75d71ef93665ac7eacb885710fc2a03e5c0e7b75738830cf97fc95bf5",
+              "step_wall_seconds": 1050.24531265907,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231625330
+            },
+            {
+              "job": "padding-scratch-s0-v1-to-2700",
+              "seed": 0,
+              "step": 2700,
+              "validation_z": 0.7016431874560963,
+              "score_sha256": "64ead8280f6040c19e0fd47c300b6af25331465c97d788741ce1104570607742",
+              "checkpoint": "runs/padding-scratch-s0-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "d44ffa1444b6fb0f18557871df6bb3265f0a7d88e93f3f5f61914d705ed6082a",
+              "encoder_sha256": "b535c0d7b9288069c7d531a1b4bd55f9314869f1b1e01b5b0bdc11191b862ed6",
+              "step_wall_seconds": 1053.4022154668346,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230969762
+            },
+            {
+              "job": "padding-scratch-s0-v1-to-3600",
+              "seed": 0,
+              "step": 3600,
+              "validation_z": 0.8492059998808745,
+              "score_sha256": "7a4345f2637d8f9d3c6603338e3c74f5c95632177d8c9299bece7c631f80ac19",
+              "checkpoint": "runs/padding-scratch-s0-v1-to-3600/final.ckpt",
+              "checkpoint_sha256": "45819baafd9a602def1a13e94abb835f4045dd75b810567db8bdfcf44530f2cb",
+              "encoder_sha256": "3f769650538b458cf7fa3ee999a5765f1559b67f6feba77d33445bd9914cec12",
+              "step_wall_seconds": 1054.2536091359798,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231882377
+            },
+            {
+              "job": "padding-scratch-s0-v1-to-4500",
+              "seed": 0,
+              "step": 4500,
+              "validation_z": 1.0558591596793439,
+              "score_sha256": "1163fb91db13f340f86d617092f2f9719d7b71048426fbaf4ea8433afb2fcfe7",
+              "checkpoint": "runs/padding-scratch-s0-v1-to-4500/final.ckpt",
+              "checkpoint_sha256": "c0932829ae730d62a2781756b3cc9e657b5d537b3c6fa0448f50f5542ed845df",
+              "encoder_sha256": "4fd506c3ae2829017e949283694c99eb1922c62fac1dcb0cbe84b8b49b57c1ff",
+              "step_wall_seconds": 1094.363645507954,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230575246
+            }
+          ],
+          "validation_z": 1.0558591596793439,
+          "by_exploration_split_z": {
+            "413": 1.044664145001292,
+            "2541": 0.9917762358510931,
+            "2547": 1.1311370981856466
+          },
+          "by_source_z": {
+            "eclip": 1.2991020091779155,
+            "mirna-target": 1.1377445271663982,
+            "mrl-sugimoto": 1.0552299127585025,
+            "rna-lifecycle-ietswaart": 1.5055432043976762,
+            "rna-loc-fazal": 0.9636744161086414,
+            "rnahl": 1.7390970486700708,
+            "te": 1.3741834868816867,
+            "traitgym-vep": -0.5942779341778225,
+            "utr-vep": 1.0224357661310264
+          }
+        },
+        {
+          "training_seed": 1,
+          "job": "padding-scratch-s1-v1-to-4500",
+          "step": 4500,
+          "training_main_seconds": 5294.808627026388,
+          "unused_training_main_seconds": 105.19137297361158,
+          "score_rows": 144,
+          "score_receipt": "runs/padding-scratch-s1-v1-to-4500/panel/scores-exploration.json",
+          "checkpoint": "runs/padding-scratch-s1-v1-to-4500/final.ckpt",
+          "checkpoint_sha256": "3ff3851e1d967d7f7d6e8d4af24271107be0fe9514adffbc21e5d87d4ea564ae",
+          "score_sha256": "31331bf19f172e63e97cf826a6a4d2e8d0e61611969f262c2e24e49df984e5a6",
+          "encoder_sha256": "076e8198127afa106a4606c057a783df08f0d3cf7336c4b3a16afdf4b44a285f",
+          "ancestry": [
+            {
+              "job": "padding-scratch-s1-v1",
+              "seed": 1,
+              "step": 900,
+              "validation_z": 0.4106392162212942,
+              "score_sha256": "d301d96dc362aab87981b3331570e1bb66204536f678a6ef3c30fda67a0a84e8",
+              "checkpoint": "runs/padding-scratch-s1-v1/step-00900.ckpt",
+              "checkpoint_sha256": "21c63da0dfb4bbfaab73fb04018b2c2a5b22ce327ab0335cdcc911d578688523",
+              "encoder_sha256": "b1d96b444a4bf24854b744fed2fd54f0600cc620087e64a5eef83233840e6af8",
+              "step_wall_seconds": 1045.8526776011568,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230512568
+            },
+            {
+              "job": "padding-scratch-s1-v1-to-1800",
+              "seed": 1,
+              "step": 1800,
+              "validation_z": 0.7986548471310718,
+              "score_sha256": "bc53e89ccc2ed3e61717e69a917d91721cce4459f5c389255e03695b3d1edb3e",
+              "checkpoint": "runs/padding-scratch-s1-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "c0281d2d2b5ce3d71c68f831f4e0953675069b47dbe98fb2e9a3918c0d9418ab",
+              "encoder_sha256": "f4168a979da32c5581098f45915841c1329fc4a6705937b3e7648680406e1029",
+              "step_wall_seconds": 1051.4529568699654,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231215264
+            },
+            {
+              "job": "padding-scratch-s1-v1-to-2700",
+              "seed": 1,
+              "step": 2700,
+              "validation_z": 0.8731612395662691,
+              "score_sha256": "782648c09c0662d1d19e0d4625e268591a2011a9f3481e645956d605ac977ed6",
+              "checkpoint": "runs/padding-scratch-s1-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "a059d2c35c2780bd70928235fe17f6e646a0be3fc0dbcd72b3a46e75d6006b9b",
+              "encoder_sha256": "c169e2f6ad2b2669da08ace2c627117f32919c0c79522c8337251d1614257efc",
+              "step_wall_seconds": 1043.9115594301838,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231621353
+            },
+            {
+              "job": "padding-scratch-s1-v1-to-3600",
+              "seed": 1,
+              "step": 3600,
+              "validation_z": 0.9387236775711072,
+              "score_sha256": "3478ec43fed21d6fa8b37ff319046d77e99f2249f7234ee4abcd26a8d127c2be",
+              "checkpoint": "runs/padding-scratch-s1-v1-to-3600/final.ckpt",
+              "checkpoint_sha256": "bd6e3e203755aa8d16fd76cd667eae2d2f009cb4c397207349df5c4778cb11cc",
+              "encoder_sha256": "5e42c63983bf992db9819ef75653137ce45aa5be348db20f183af11586a916be",
+              "step_wall_seconds": 1066.619910217123,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231115532
+            },
+            {
+              "job": "padding-scratch-s1-v1-to-4500",
+              "seed": 1,
+              "step": 4500,
+              "validation_z": 1.0831101731787074,
+              "score_sha256": "31331bf19f172e63e97cf826a6a4d2e8d0e61611969f262c2e24e49df984e5a6",
+              "checkpoint": "runs/padding-scratch-s1-v1-to-4500/final.ckpt",
+              "checkpoint_sha256": "3ff3851e1d967d7f7d6e8d4af24271107be0fe9514adffbc21e5d87d4ea564ae",
+              "encoder_sha256": "076e8198127afa106a4606c057a783df08f0d3cf7336c4b3a16afdf4b44a285f",
+              "step_wall_seconds": 1086.9715229079593,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231333332
+            }
+          ],
+          "validation_z": 1.0831101731787074,
+          "by_exploration_split_z": {
+            "413": 0.9115139035450538,
+            "2541": 1.007499895203474,
+            "2547": 1.3303167207875946
+          },
+          "by_source_z": {
+            "eclip": 1.3856125510967356,
+            "mirna-target": 1.2247091014691087,
+            "mrl-sugimoto": 1.2514689074072203,
+            "rna-lifecycle-ietswaart": 1.526851871642456,
+            "rna-loc-fazal": 1.2768838629094723,
+            "rnahl": 1.7437513723486446,
+            "te": 1.413745631753964,
+            "traitgym-vep": -0.33496607447293086,
+            "utr-vep": 0.2599343344536967
+          }
+        }
+      ],
+      "mean": {
+        "validation_z": 1.0694846664290256,
+        "by_exploration_split_z": {
+          "413": 0.9780890242731728,
+          "2541": 0.9996380655272835,
+          "2547": 1.2307269094866204
+        },
+        "by_source_z": {
+          "eclip": 1.3423572801373256,
+          "mirna-target": 1.1812268143177533,
+          "mrl-sugimoto": 1.1533494100828614,
+          "rna-lifecycle-ietswaart": 1.516197538020066,
+          "rna-loc-fazal": 1.1202791395090568,
+          "rnahl": 1.7414242105093578,
+          "te": 1.3939645593178254,
+          "traitgym-vep": -0.4646220043253767,
+          "utr-vep": 0.6411850502923615
+        }
+      },
+      "comparisons": {
+        "B0": {
+          "by_seed": {
+            "0": {
+              "validation_z": 0.2033530354277042,
+              "by_exploration_split_z": {
+                "413": 0.16596774326346495,
+                "2541": 0.35641648004513804,
+                "2547": 0.08767488297450955
+              },
+              "by_source_z": {
+                "eclip": 0.04448793778528906,
+                "mirna-target": -0.03817464457101855,
+                "mrl-sugimoto": -0.27136245567555745,
+                "rna-lifecycle-ietswaart": 0.1153094175651234,
+                "rna-loc-fazal": 0.08523954454552214,
+                "rnahl": 0.16528022675414644,
+                "te": 0.02663927022951092,
+                "traitgym-vep": 0.22254088327759425,
+                "utr-vep": 1.4802171389387275
+              }
+            },
+            "1": {
+              "validation_z": 0.24202232505471022,
+              "by_exploration_split_z": {
+                "413": 0.07424892278668067,
+                "2541": 0.16315438397005114,
+                "2547": 0.4886636684073989
+              },
+              "by_source_z": {
+                "eclip": 0.21944067830791725,
+                "mirna-target": 0.011091020698034762,
+                "mrl-sugimoto": -0.23908304236280356,
+                "rna-lifecycle-ietswaart": 0.19836789432902466,
+                "rna-loc-fazal": 0.5656142822710201,
+                "rnahl": 0.2258202753428886,
+                "te": 0.13250697454954982,
+                "traitgym-vep": 0.39556194000071904,
+                "utr-vep": 0.6688809023560416
+              }
+            }
+          },
+          "mean": {
+            "validation_z": 0.22268768024120722,
+            "by_exploration_split_z": {
+              "413": 0.12010833302507282,
+              "2541": 0.2597854320075946,
+              "2547": 0.28816927569095424
+            },
+            "by_source_z": {
+              "eclip": 0.13196430804660314,
+              "mirna-target": -0.013541811936491895,
+              "mrl-sugimoto": -0.2552227490191805,
+              "rna-lifecycle-ietswaart": 0.15683865594707402,
+              "rna-loc-fazal": 0.3254269134082711,
+              "rnahl": 0.19555025104851753,
+              "te": 0.07957312238953038,
+              "traitgym-vep": 0.3090514116391566,
+              "utr-vep": 1.0745490206473844
+            }
+          }
+        },
+        "A": {
+          "by_seed": {
+            "0": {
+              "validation_z": 0.1364783268675241,
+              "by_exploration_split_z": {
+                "413": 0.2680333029503397,
+                "2541": 0.12509633944823773,
+                "2547": 0.0163053382039948
+              },
+              "by_source_z": {
+                "eclip": 0.11741604837809305,
+                "mirna-target": 0.04453519056450165,
+                "mrl-sugimoto": -0.055655103656455505,
+                "rna-lifecycle-ietswaart": 0.05030053190648124,
+                "rna-loc-fazal": 0.21119246325321803,
+                "rnahl": 0.06297686225621783,
+                "te": 0.18209913258436158,
+                "traitgym-vep": 0.22474690975739,
+                "utr-vep": 0.3906929067639089
+              }
+            },
+            "1": {
+              "validation_z": 0.20186369332976176,
+              "by_exploration_split_z": {
+                "413": 0.009057227106928462,
+                "2541": 0.16802919251677773,
+                "2547": 0.4285046603655791
+              },
+              "by_source_z": {
+                "eclip": 0.09394382391200445,
+                "mirna-target": 0.10355714908593777,
+                "mrl-sugimoto": -6.021289275381925e-05,
+                "rna-lifecycle-ietswaart": 0.07280530869974422,
+                "rna-loc-fazal": 0.07495208846769308,
+                "rnahl": 0.07846210501142696,
+                "te": 0.1666868617151389,
+                "traitgym-vep": 0.5229804358112021,
+                "utr-vep": 0.7034456801574623
+              }
+            }
+          },
+          "mean": {
+            "validation_z": 0.16917101009864294,
+            "by_exploration_split_z": {
+              "413": 0.1385452650286341,
+              "2541": 0.14656276598250773,
+              "2547": 0.22240499928478696
+            },
+            "by_source_z": {
+              "eclip": 0.10567993614504875,
+              "mirna-target": 0.07404616982521971,
+              "mrl-sugimoto": -0.027857658274604662,
+              "rna-lifecycle-ietswaart": 0.061552920303112726,
+              "rna-loc-fazal": 0.14307227586045557,
+              "rnahl": 0.0707194836338224,
+              "te": 0.17439299714975026,
+              "traitgym-vep": 0.37386367278429605,
+              "utr-vep": 0.5470692934606856
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "F",
+      "n_training_seeds": 2,
+      "observations": [
+        {
+          "training_seed": 0,
+          "job": "joint-lse-stop-scratch-s0-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 4808.284617059398,
+          "unused_training_main_seconds": 591.7153829406016,
+          "score_rows": 144,
+          "score_receipt": "runs/joint-lse-stop-scratch-s0-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/joint-lse-stop-scratch-s0-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "fa089cdb518e5fa5fc39f87e7687d5fa659ab7aa149c6eb28fb78d8d9b8eb682",
+          "score_sha256": "b26c7f6a515268f2993a9dfc2cf7551b9bdb1512270c290500d6b7e44ada83c4",
+          "encoder_sha256": "8e55914092aaa98f58fc5a25fdf3f6c68cac04ecce0f04db384fea356bf8ba80",
+          "ancestry": [
+            {
+              "job": "joint-lse-stop-scratch-s0-v1",
+              "seed": 0,
+              "step": 900,
+              "validation_z": 0.656966682738248,
+              "score_sha256": "b5cb1247996c2dbb775d156738c94b53ef065e67e4a4e4b00ae0e251b46e29c7",
+              "checkpoint": "runs/joint-lse-stop-scratch-s0-v1/step-00900.ckpt",
+              "checkpoint_sha256": "c4bac1cd666679b8c105cc3a1fe07fc10d82911180325a759b411a8f7b7daecf",
+              "encoder_sha256": "e8c5345256917fe0673b7b8b14ce275524a472a00c3d117ca4f0ba497f50c40a",
+              "step_wall_seconds": 1615.6912173111923,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231141978
+            },
+            {
+              "job": "joint-lse-stop-scratch-s0-v1-to-1800",
+              "seed": 0,
+              "step": 1800,
+              "validation_z": 0.865897559516243,
+              "score_sha256": "ed605640b261d393bf29136dbbe8ede0f1d00a830de065e90ea8c12fc0080c31",
+              "checkpoint": "runs/joint-lse-stop-scratch-s0-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "ee25e483dce509a576dcdde0f5dc01eeddc639fb2cbe1f5133777b7afb421a79",
+              "encoder_sha256": "050b20ebbdca3b59d3ecfdc03d660d5975a1b60626f4fc01e9a8500ccfb926a9",
+              "step_wall_seconds": 1579.908407164039,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231625330
+            },
+            {
+              "job": "joint-lse-stop-scratch-s0-v1-to-2700",
+              "seed": 0,
+              "step": 2700,
+              "validation_z": 0.9243602133226733,
+              "score_sha256": "b26c7f6a515268f2993a9dfc2cf7551b9bdb1512270c290500d6b7e44ada83c4",
+              "checkpoint": "runs/joint-lse-stop-scratch-s0-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "fa089cdb518e5fa5fc39f87e7687d5fa659ab7aa149c6eb28fb78d8d9b8eb682",
+              "encoder_sha256": "8e55914092aaa98f58fc5a25fdf3f6c68cac04ecce0f04db384fea356bf8ba80",
+              "step_wall_seconds": 1612.684992584167,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230969762
+            }
+          ],
+          "validation_z": 0.9243602133226733,
+          "by_exploration_split_z": {
+            "413": 0.8284722004350447,
+            "2541": 0.8220865431992305,
+            "2547": 1.1225218963337447
+          },
+          "by_source_z": {
+            "eclip": 1.2221348121618039,
+            "mirna-target": 1.1844659118243255,
+            "mrl-sugimoto": 1.2051203078345065,
+            "rna-lifecycle-ietswaart": 1.3324245681369062,
+            "rna-loc-fazal": 0.8310534224598745,
+            "rnahl": 1.7408623228927216,
+            "te": 1.3308644038661017,
+            "traitgym-vep": -0.8077001298068299,
+            "utr-vep": 0.28001630053464904
+          }
+        },
+        {
+          "training_seed": 1,
+          "job": "joint-lse-stop-scratch-s1-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 4752.370904718991,
+          "unused_training_main_seconds": 647.6290952810086,
+          "score_rows": 144,
+          "score_receipt": "runs/joint-lse-stop-scratch-s1-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/joint-lse-stop-scratch-s1-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "83d7a13aeca55c86d43421a387841fd325609783375c5603780564d72704b412",
+          "score_sha256": "d854264ec4d6152c3d8ee11d1f494a56cdfbfe899ea414290e8a86877f5c5672",
+          "encoder_sha256": "bdc383b4645e95ae781df53643443e7ee640bd60c76094332b18ddbe1bfb26ed",
+          "ancestry": [
+            {
+              "job": "joint-lse-stop-scratch-s1-v1",
+              "seed": 1,
+              "step": 900,
+              "validation_z": 0.6479436135150111,
+              "score_sha256": "329f82e56069d1eda08e9fd691faccdc342c4b9ce6c4913c0819f29dca9c27ec",
+              "checkpoint": "runs/joint-lse-stop-scratch-s1-v1/step-00900.ckpt",
+              "checkpoint_sha256": "5415e872ea5f92da3cb71f4141c4ba5409964d1f80dbebbf216200881f0a504a",
+              "encoder_sha256": "5196efec07174ad00544bc0a7865359bbc0137d505bcbd91ec9d0bd01fe79b03",
+              "step_wall_seconds": 1572.1280287010595,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230512568
+            },
+            {
+              "job": "joint-lse-stop-scratch-s1-v1-to-1800",
+              "seed": 1,
+              "step": 1800,
+              "validation_z": 0.6942819635488297,
+              "score_sha256": "9071b826c86b112ef0e464e2079ad1d1d4ec0058064de87fb0bc272032c6f92a",
+              "checkpoint": "runs/joint-lse-stop-scratch-s1-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "e209dd09d04856ee59ff39110b39cf5b9aee9d68a11fce483b1dd074aef4ae2d",
+              "encoder_sha256": "51c57503b47615a816de338c6bb2772f061c4adf43c312a2c88bf933231d907c",
+              "step_wall_seconds": 1591.015036410885,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231215264
+            },
+            {
+              "job": "joint-lse-stop-scratch-s1-v1-to-2700",
+              "seed": 1,
+              "step": 2700,
+              "validation_z": 0.8255797509640658,
+              "score_sha256": "d854264ec4d6152c3d8ee11d1f494a56cdfbfe899ea414290e8a86877f5c5672",
+              "checkpoint": "runs/joint-lse-stop-scratch-s1-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "83d7a13aeca55c86d43421a387841fd325609783375c5603780564d72704b412",
+              "encoder_sha256": "bdc383b4645e95ae781df53643443e7ee640bd60c76094332b18ddbe1bfb26ed",
+              "step_wall_seconds": 1589.227839607047,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231621353
+            }
+          ],
+          "validation_z": 0.8255797509640658,
+          "by_exploration_split_z": {
+            "413": 0.7650268889512167,
+            "2541": 0.8250503734133611,
+            "2547": 0.8866619905276195
+          },
+          "by_source_z": {
+            "eclip": 1.071513602623497,
+            "mirna-target": 1.0666849266804268,
+            "mrl-sugimoto": 1.1514133115635026,
+            "rna-lifecycle-ietswaart": 1.3520218228782614,
+            "rna-loc-fazal": 0.7322351327904393,
+            "rnahl": 1.7157185573390163,
+            "te": 1.231400787379837,
+            "traitgym-vep": -0.8080341236558081,
+            "utr-vep": -0.08273625892258112
+          }
+        }
+      ],
+      "mean": {
+        "validation_z": 0.8749699821433695,
+        "by_exploration_split_z": {
+          "413": 0.7967495446931308,
+          "2541": 0.8235684583062958,
+          "2547": 1.004591943430682
+        },
+        "by_source_z": {
+          "eclip": 1.1468242073926505,
+          "mirna-target": 1.1255754192523761,
+          "mrl-sugimoto": 1.1782668096990045,
+          "rna-lifecycle-ietswaart": 1.3422231955075838,
+          "rna-loc-fazal": 0.7816442776251569,
+          "rnahl": 1.728290440115869,
+          "te": 1.2811325956229693,
+          "traitgym-vep": -0.807867126731319,
+          "utr-vep": 0.09864002080603396
+        }
+      },
+      "comparisons": {
+        "B0": {
+          "by_seed": {
+            "0": {
+              "validation_z": 0.0718540890710335,
+              "by_exploration_split_z": {
+                "413": -0.05022420130278244,
+                "2541": 0.18672678739327528,
+                "2547": 0.07905968112260764
+              },
+              "by_source_z": {
+                "eclip": -0.032479259230822545,
+                "mirna-target": 0.008546740086908746,
+                "mrl-sugimoto": -0.1214720605995534,
+                "rna-lifecycle-ietswaart": -0.05780921869564656,
+                "rna-loc-fazal": -0.04738144910324479,
+                "rnahl": 0.1670455009767973,
+                "te": -0.01667981278607426,
+                "traitgym-vep": 0.009118687648586773,
+                "utr-vep": 0.73779767334235
+              }
+            },
+            "1": {
+              "validation_z": -0.015508097159931506,
+              "by_exploration_split_z": {
+                "413": -0.07223809180715653,
+                "2541": -0.019295137820061797,
+                "2547": 0.04500893814742381
+              },
+              "by_source_z": {
+                "eclip": -0.09465827016532134,
+                "mirna-target": -0.146933154090647,
+                "mrl-sugimoto": -0.3391386382065212,
+                "rna-lifecycle-ietswaart": 0.023537845564830146,
+                "rna-loc-fazal": 0.020965552151987105,
+                "rnahl": 0.19778746033326045,
+                "te": -0.04983786982457724,
+                "traitgym-vep": -0.07750610918215828,
+                "utr-vep": 0.32621030897976383
+              }
+            }
+          },
+          "mean": {
+            "validation_z": 0.028172995955550995,
+            "by_exploration_split_z": {
+              "413": -0.06123114655496949,
+              "2541": 0.08371582478660675,
+              "2547": 0.06203430963501572
+            },
+            "by_source_z": {
+              "eclip": -0.06356876469807195,
+              "mirna-target": -0.06919320700186912,
+              "mrl-sugimoto": -0.2303053494030373,
+              "rna-lifecycle-ietswaart": -0.017135686565408204,
+              "rna-loc-fazal": -0.01320794847562884,
+              "rnahl": 0.18241648065502886,
+              "te": -0.03325884130532575,
+              "traitgym-vep": -0.034193710766785755,
+              "utr-vep": 0.5320039911610569
+            }
+          }
+        },
+        "A": {
+          "by_seed": {
+            "0": {
+              "validation_z": 0.004979380510853393,
+              "by_exploration_split_z": {
+                "413": 0.051841358384092366,
+                "2541": -0.044593353203625063,
+                "2547": 0.007690136352092875
+              },
+              "by_source_z": {
+                "eclip": 0.04044885136198143,
+                "mirna-target": 0.09125657522242896,
+                "mrl-sugimoto": 0.09423529141954856,
+                "rna-lifecycle-ietswaart": -0.1228181043542887,
+                "rna-loc-fazal": 0.07857146960445109,
+                "rnahl": 0.06474213647886869,
+                "te": 0.1387800495687764,
+                "traitgym-vep": 0.01132471412838254,
+                "utr-vep": -0.35172655883246845
+              }
+            },
+            "1": {
+              "validation_z": -0.05566672888487997,
+              "by_exploration_split_z": {
+                "413": -0.13742978748690873,
+                "2541": -0.014420329273335197,
+                "2547": -0.015150069894395962
+              },
+              "by_source_z": {
+                "eclip": -0.22015512456123412,
+                "mirna-target": -0.05446702570274401,
+                "mrl-sugimoto": -0.10011580873647145,
+                "rna-lifecycle-ietswaart": -0.10202474006445028,
+                "rna-loc-fazal": -0.46969664165133995,
+                "rnahl": 0.05042929000179882,
+                "te": -0.01565798265898814,
+                "traitgym-vep": 0.04991238662832479,
+                "utr-vep": 0.3607750867811846
+              }
+            }
+          },
+          "mean": {
+            "validation_z": -0.025343674187013287,
+            "by_exploration_split_z": {
+              "413": -0.04279421455140818,
+              "2541": -0.02950684123848013,
+              "2547": -0.0037299667711515436
+            },
+            "by_source_z": {
+              "eclip": -0.08985313659962635,
+              "mirna-target": 0.018394774759842473,
+              "mrl-sugimoto": -0.0029402586584614462,
+              "rna-lifecycle-ietswaart": -0.11242142220936949,
+              "rna-loc-fazal": -0.19556258602344442,
+              "rnahl": 0.05758571324033375,
+              "te": 0.06156103345489413,
+              "traitgym-vep": 0.030618550378353666,
+              "utr-vep": 0.004524263974358067
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "G",
+      "n_training_seeds": 2,
+      "observations": [
+        {
+          "training_seed": 0,
+          "job": "momentum-queue-scratch-s0-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 2915.625189140439,
+          "unused_training_main_seconds": 2484.374810859561,
+          "score_rows": 144,
+          "score_receipt": "runs/momentum-queue-scratch-s0-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/momentum-queue-scratch-s0-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "0b68f85f73093858538652450f987721303f152e99d04c96d22925ce429d2ba4",
+          "score_sha256": "11b1b4c088d6ce45613fa81c48057ab49702e3499491444915ce062eda7c77ca",
+          "encoder_sha256": "f48c8c052bb83114082df50e28b6ebcf382683b5ce1a9d459152e03e490ec285",
+          "ancestry": [
+            {
+              "job": "momentum-queue-scratch-s0-v1",
+              "seed": 0,
+              "step": 900,
+              "validation_z": 0.5776134272886497,
+              "score_sha256": "85aabdb78a2847e7336e949a1a95c3c41259a4b5e49c40323bef289a9f04c6c6",
+              "checkpoint": "runs/momentum-queue-scratch-s0-v1/step-00900.ckpt",
+              "checkpoint_sha256": "28e713856325e58154e525d3d6b4a8eeb61d50fc0b5eee2b44df3d0b43842471",
+              "encoder_sha256": "6aa31f22eb1e2cfe293f8caeeb1be8542f2677ee2aa85dda92463562eddccbaf",
+              "step_wall_seconds": 963.4147566522006,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231141978
+            },
+            {
+              "job": "momentum-queue-scratch-s0-v1-to-1800",
+              "seed": 0,
+              "step": 1800,
+              "validation_z": 0.751411470325404,
+              "score_sha256": "95333ffa821b74850b6ed70104a7c7486fd9fc77b6a7ae567e780b54a7e2cd97",
+              "checkpoint": "runs/momentum-queue-scratch-s0-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "df5f5fa95fd815182daaee5dd2458ee29d826667d2c3f6d00676cc50b9483ac2",
+              "encoder_sha256": "4e277eebdb719a412c10089ff874e9daeffdd44478fcbbf95e3f2ff4950ad8ff",
+              "step_wall_seconds": 976.9638590042014,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231625330
+            },
+            {
+              "job": "momentum-queue-scratch-s0-v1-to-2700",
+              "seed": 0,
+              "step": 2700,
+              "validation_z": 0.7884532174145354,
+              "score_sha256": "11b1b4c088d6ce45613fa81c48057ab49702e3499491444915ce062eda7c77ca",
+              "checkpoint": "runs/momentum-queue-scratch-s0-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "0b68f85f73093858538652450f987721303f152e99d04c96d22925ce429d2ba4",
+              "encoder_sha256": "f48c8c052bb83114082df50e28b6ebcf382683b5ce1a9d459152e03e490ec285",
+              "step_wall_seconds": 975.2465734840371,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230969762
+            }
+          ],
+          "validation_z": 0.7884532174145354,
+          "by_exploration_split_z": {
+            "413": 0.5953705257532879,
+            "2541": 0.8645597763736983,
+            "2547": 0.9054293501166205
+          },
+          "by_source_z": {
+            "eclip": 0.9541912036526279,
+            "mirna-target": 1.1146026616760851,
+            "mrl-sugimoto": 1.117408725347944,
+            "rna-lifecycle-ietswaart": 1.3589743120990805,
+            "rna-loc-fazal": 0.7536887440708485,
+            "rnahl": 1.5609034584575479,
+            "te": 1.109027039484382,
+            "traitgym-vep": -0.7203354895772781,
+            "utr-vep": -0.15238169848041735
+          }
+        },
+        {
+          "training_seed": 1,
+          "job": "momentum-queue-scratch-s1-v1-to-2700",
+          "step": 2700,
+          "training_main_seconds": 2917.2134510779288,
+          "unused_training_main_seconds": 2482.7865489220712,
+          "score_rows": 144,
+          "score_receipt": "runs/momentum-queue-scratch-s1-v1-to-2700/panel/scores-exploration.json",
+          "checkpoint": "runs/momentum-queue-scratch-s1-v1-to-2700/final.ckpt",
+          "checkpoint_sha256": "864cc183c096b4d485be33a17c91928aa7af4faa2f0023abfed7a20e5670dea8",
+          "score_sha256": "bcababd14f65022cd580f3c6d61500015d6699c6088133443965b87eae310fd7",
+          "encoder_sha256": "0bb7fcc25772767bb06e300861201c9ea9ca887e4711476319041f94adac776c",
+          "ancestry": [
+            {
+              "job": "momentum-queue-scratch-s1-v1",
+              "seed": 1,
+              "step": 900,
+              "validation_z": 0.6175331900840332,
+              "score_sha256": "c651d689ed11bc6df96fe072cd7354cbd4e6148c94335b83673e0ec6efb00944",
+              "checkpoint": "runs/momentum-queue-scratch-s1-v1/step-00900.ckpt",
+              "checkpoint_sha256": "8b2d6accc07ff685c9a9dadc58bffc92328012818aa629107ab3e80964dfebd3",
+              "encoder_sha256": "d5908f2917665095cf3b25ffb70976d3aa13b67874f33792be1dcb982352c5ba",
+              "step_wall_seconds": 968.8011869450565,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 230512568
+            },
+            {
+              "job": "momentum-queue-scratch-s1-v1-to-1800",
+              "seed": 1,
+              "step": 1800,
+              "validation_z": 0.6604729312010988,
+              "score_sha256": "00ac190a9953fd22a4cf51c2bc727054c75c9378a246cc32b6e9bc7cdcbab0de",
+              "checkpoint": "runs/momentum-queue-scratch-s1-v1-to-1800/final.ckpt",
+              "checkpoint_sha256": "b68e6e16bb184852558cc3d6aa03bc391a210fa84599f29195d098a14ba64beb",
+              "encoder_sha256": "7a3b45a592e400082419157ed37acad2d70274b63b9cd8d6d49a542f287d3db0",
+              "step_wall_seconds": 975.4006984238513,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231215264
+            },
+            {
+              "job": "momentum-queue-scratch-s1-v1-to-2700",
+              "seed": 1,
+              "step": 2700,
+              "validation_z": 0.8108032760865793,
+              "score_sha256": "bcababd14f65022cd580f3c6d61500015d6699c6088133443965b87eae310fd7",
+              "checkpoint": "runs/momentum-queue-scratch-s1-v1-to-2700/final.ckpt",
+              "checkpoint_sha256": "864cc183c096b4d485be33a17c91928aa7af4faa2f0023abfed7a20e5670dea8",
+              "encoder_sha256": "0bb7fcc25772767bb06e300861201c9ea9ca887e4711476319041f94adac776c",
+              "step_wall_seconds": 973.0115657090209,
+              "pairs_in_stage": 56700,
+              "nucleotides_in_stage": 231621353
+            }
+          ],
+          "validation_z": 0.8108032760865793,
+          "by_exploration_split_z": {
+            "413": 0.6709728089447544,
+            "2541": 0.781809621082878,
+            "2547": 0.9796273982321055
+          },
+          "by_source_z": {
+            "eclip": 0.9815446480044665,
+            "mirna-target": 0.9994161771659803,
+            "mrl-sugimoto": 0.9688262481422839,
+            "rna-lifecycle-ietswaart": 1.370494188962635,
+            "rna-loc-fazal": 0.7561015211639502,
+            "rnahl": 1.5405258710296972,
+            "te": 1.1053951187071667,
+            "traitgym-vep": -0.6682758791757385,
+            "utr-vep": 0.24320159077877312
+          }
+        }
+      ],
+      "mean": {
+        "validation_z": 0.7996282467505573,
+        "by_exploration_split_z": {
+          "413": 0.6331716673490211,
+          "2541": 0.8231846987282881,
+          "2547": 0.9425283741743631
+        },
+        "by_source_z": {
+          "eclip": 0.9678679258285472,
+          "mirna-target": 1.0570094194210327,
+          "mrl-sugimoto": 1.043117486745114,
+          "rna-lifecycle-ietswaart": 1.3647342505308577,
+          "rna-loc-fazal": 0.7548951326173994,
+          "rnahl": 1.5507146647436225,
+          "te": 1.1072110790957743,
+          "traitgym-vep": -0.6943056843765083,
+          "utr-vep": 0.045409946149177885
+        }
+      },
+      "comparisons": {
+        "B0": {
+          "by_seed": {
+            "0": {
+              "validation_z": -0.06405290683710409,
+              "by_exploration_split_z": {
+                "413": -0.2833258759845391,
+                "2541": 0.22920002056774325,
+                "2547": -0.13803286509451637
+              },
+              "by_source_z": {
+                "eclip": -0.30042286773999843,
+                "mirna-target": -0.06131651006133162,
+                "mrl-sugimoto": -0.20918364308611584,
+                "rna-lifecycle-ietswaart": -0.03125947473347246,
+                "rna-loc-fazal": -0.12474612749227058,
+                "rnahl": -0.012913363458376311,
+                "te": -0.238517177167794,
+                "traitgym-vep": 0.09648332787813874,
+                "utr-vep": 0.30539967432728365
+              }
+            },
+            "1": {
+              "validation_z": -0.030284572037417815,
+              "by_exploration_split_z": {
+                "413": -0.16629217181361877,
+                "2541": -0.06253589015054471,
+                "2547": 0.13797434585191004
+              },
+              "by_source_z": {
+                "eclip": -0.1846272247843518,
+                "mirna-target": -0.2142019036050936,
+                "mrl-sugimoto": -0.52172570162774,
+                "rna-lifecycle-ietswaart": 0.0420102116492036,
+                "rna-loc-fazal": 0.04483194052549803,
+                "rnahl": 0.022594774023941427,
+                "te": -0.17584353849724746,
+                "traitgym-vep": 0.06225213529791144,
+                "utr-vep": 0.6521481586811181
+              }
+            }
+          },
+          "mean": {
+            "validation_z": -0.04716873943726095,
+            "by_exploration_split_z": {
+              "413": -0.22480902389907895,
+              "2541": 0.08333206520859926,
+              "2547": -2.9259621303165395e-05
+            },
+            "by_source_z": {
+              "eclip": -0.24252504626217514,
+              "mirna-target": -0.1377592068332126,
+              "mrl-sugimoto": -0.3654546723569279,
+              "rna-lifecycle-ietswaart": 0.00537536845786557,
+              "rna-loc-fazal": -0.039957093483386275,
+              "rnahl": 0.004840705282782558,
+              "te": -0.20718035783252073,
+              "traitgym-vep": 0.07936773158802508,
+              "utr-vep": 0.47877391650420087
+            }
+          }
+        },
+        "A": {
+          "by_seed": {
+            "0": {
+              "validation_z": -0.1309276153972842,
+              "by_exploration_split_z": {
+                "413": -0.18126031629766437,
+                "2541": -0.0021201200291570913,
+                "2547": -0.20940240986503114
+              },
+              "by_source_z": {
+                "eclip": -0.22749475714719447,
+                "mirna-target": 0.0213933250741886,
+                "mrl-sugimoto": 0.0065237089329861124,
+                "rna-lifecycle-ietswaart": -0.09626836039211462,
+                "rna-loc-fazal": 0.001206791215425292,
+                "rnahl": -0.11521672795630493,
+                "te": -0.08305731481294336,
+                "traitgym-vep": 0.09868935435793451,
+                "utr-vep": -0.784124557847535
+              }
+            },
+            "1": {
+              "validation_z": -0.07044320376236628,
+              "by_exploration_split_z": {
+                "413": -0.231483867493371,
+                "2541": -0.05766108160381812,
+                "2547": 0.07781533781009028
+              },
+              "by_source_z": {
+                "eclip": -0.31012407918026463,
+                "mirna-target": -0.12173577521719059,
+                "mrl-sugimoto": -0.28270287215769024,
+                "rna-lifecycle-ietswaart": -0.08355237398007682,
+                "rna-loc-fazal": -0.44583025327782905,
+                "rnahl": -0.1247633963075202,
+                "te": -0.14166365133165837,
+                "traitgym-vep": 0.18967063110839452,
+                "utr-vep": 0.6867129364825387
+              }
+            }
+          },
+          "mean": {
+            "validation_z": -0.10068540957982525,
+            "by_exploration_split_z": {
+              "413": -0.2063720918955177,
+              "2541": -0.029890600816487607,
+              "2547": -0.06579353602747043
+            },
+            "by_source_z": {
+              "eclip": -0.26880941816372955,
+              "mirna-target": -0.05017122507150099,
+              "mrl-sugimoto": -0.13808958161235207,
+              "rna-lifecycle-ietswaart": -0.08991036718609571,
+              "rna-loc-fazal": -0.2223117310312019,
+              "rnahl": -0.11999006213191257,
+              "te": -0.11236048307230087,
+              "traitgym-vep": 0.1441799927331645,
+              "utr-vep": -0.04870581068249813
+            }
+          }
+        }
+      }
+    }
+  ]
+}
