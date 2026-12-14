@@ -369,6 +369,21 @@ E 的种子 1 在 3,600 步完成 144/144 项快速验证，得 **0.938724 z**�
 
 补测事件 `767c2e46` 已排入 E 两个种子的 4,500 步任务，父档分别为两个种子的 3,600 步评分权重。
 
+#### E@3,600 的探针敏感性
+
+快速验证完成后，固定 E@3,600 和 B0@2,700 的两个训练种子共四组权重，在原三个探索划分上复核分差。分类探针按正式口径在训练分区内用五折从八档 C 中选择，回归沿用原 RidgeCV。
+
+| E@3,600 对 B0@2,700 · 原探索划分 | E 双种子均分 z | B0 双种子均分 z | 平均差 z | 种子 0 差 z | 种子 1 差 z |
+|:---|---:|---:|---:|---:|---:|
+| 快速探针（固定 C=1） | 0.893965 | 0.846797 | +0.047168 | −0.003300 | +0.097636 |
+| 训练集内五折选 C | 0.923150 | 0.856087 | +0.067062 | −0.013724 | +0.147848 |
+
+五折下双种子平均分差增加 **+0.019895 z**，种子 0 仍低于参照，种子 1 仍高于参照。413、2541、2547 三个探索划分的双种子分差依次为 **+0.023539、+0.061501、+0.116147 z**，九个来源中 7 个为正。按九个来源等权计算，UTR 和 MRL 对均差分别贡献 **+0.040125、−0.035202 z**。此诊断检验已观测的固定两档分差对探针设置的敏感性。达标时间继续使用登记的固定 C 快速验证，主长程对照沿用冻结的 A 与 B0。
+
+新增 **264 项分类探针任务、312 项标签级 C 选择**，复用 E 的 **24 项 RidgeCV** 和 B0 的 **288 项既有观测**。每种探针共有 **576 项观测**，分类拟合均未触及迭代上限。本次 CPU 拟合阶段用时 **1,624.128 秒**。独立复核通过后释放了 **80 个私有输入硬链接**，原始输入、权重和结果的哈希已核对。
+
+[固定协议](experiments/pretraining/evaluation/probe-sensitivity-e3600/protocol.md) · [汇总](experiments/pretraining/evaluation/probe-sensitivity-e3600/results/summary.json) · [531 项比较 CSV](experiments/pretraining/evaluation/probe-sensitivity-e3600/results/comparisons.csv) · [完成清单](experiments/pretraining/evaluation/probe-sensitivity-e3600/results/completion.json) · [输入链接释放记录](experiments/pretraining/evaluation/probe-sensitivity-e3600/release-summary.json) · [发布清单](experiments/pretraining/evaluation/probe-sensitivity-e3600/publication-manifest.json) · [独立结果复核](experiments/pretraining/diagnostics/probe-sensitivity-E3600-result-independent-audit.json)
+
 F 已在训练前登记，补齐“原收集方式＋联合负项”的消融格，与 B0、A、B 一起分解负项归一化和跨卡梯度的影响。[四格消融协议](experiments/pretraining/F-protocol.md) · [DCL 公式与实现核对](experiments/pretraining/DCL-paper-code.md)
 
 F 的训练种子 0 实际到 1,000 步，整轮主程序耗时 **1,797.943471 秒**。公平比较采用已保存的 900 步权重，主程序累计 **26:55.7**，快速验证得 **0.656967 z**（144/144），较同种子 B0 高 **+0.01971847 z**。三个探索划分中两个提高，九个来源中六个提高，UTR 来源自身的标准化分差为 **−0.234674 z**。两卡编码器参数一致，完整骨干均有更新。[种子 0 实测记录](experiments/pretraining/joint-lse-stop-scratch-s0-v1-training.json) · [种子 0 独立核验](experiments/pretraining/F-s0-900-independent-audit.json)
