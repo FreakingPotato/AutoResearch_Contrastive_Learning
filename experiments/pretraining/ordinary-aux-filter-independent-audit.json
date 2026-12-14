@@ -1,0 +1,61 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-12-14T02:36:18.982527+00:00",
+  "scope": "Read-only ordinary continuation reporting helper review at the completed E second auxiliary seed for 3600 steps. No report regeneration, model fitting, training or policy edits.",
+  "private_helper_files_sha256": {
+    "continuation_stage.026a73e7.py": "026a73e73e5787f6312383e30bcd18eea299197c100102f531a667cdf0dcbc1f",
+    "continuation_stage.ordinary-aux-filter.py": "5b04d16dd9443315520af830c02f1c65b66667c149569074ad886f9f445a6323",
+    "continuation_stage.py": "fde48f986a3e237da91634b3a12f69523341880e42ab69844f1a47395e6db1df",
+    "continuation-stage-ordinary-aux-filter.diff": "d50e119fdd0f07f2aa43e703f9e78616f18c304108025292d9bd4b9e7cef154c"
+  },
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "inputs": {
+    "diagnostics/E-s1-3600-time-to-performance-independent-audit.json": "00f730f34a74350117c98ccc3f1dc93a18bae0f464fa014bc7c85f2d1aaaf16d",
+    "evaluation/report/public-time-to-performance.json": "1a15068235c5fc632a58416e1afce4337e5bcceb634b5f4cf6be772f7aa6d5ca",
+    "evaluation/report/time-to-performance.json": "6e505b04f12e737960d1dbe0a2cec7b9f04492635da030d385408a24e21a52a1",
+    "evaluation/report/baseline-scratch-s0-v1-to-3600-training.json": "3dfc9b0fe746c294570d6dd9edc8acdd8e5433277b65fad434281b91b99dd9f8",
+    "evaluation/report/gather-scratch-s0-v1-to-3600-training.json": "85f1459533c4c8df9b6b76f7be61bd6de69fdb3ab86576c978f2b75420703741",
+    "e_walltime.py": "6ff305a500f31e34af1e47a8eff8d01b032a49ebb00fc8947813e58c92aeea07",
+    "trials.json": "28f40fe9c4c0eb1a5df58428e753c2ab44c355ce28893cb31a92015a02c3bfb2"
+  },
+  "checks": {
+    "source_diff_exact": true,
+    "changed_logic": "Use the existing TtP snapshot before collecting means. Apply the registered auxiliary exclusion and paired-point eligibility rules from the E helper. The matched single-seed comparison block is identical.",
+    "E_helper_mean_and_eligibility_blocks_identical": true,
+    "real_anchors": 42,
+    "regular": 40,
+    "additional_E": 2,
+    "method_scope": "B0, A, B, D, E and F conventional helper, excluding G which has a separate helper.",
+    "ordinary_means_and_eligible_sets_unchanged": {
+      "900": [
+        "B0",
+        "A",
+        "B",
+        "D",
+        "E",
+        "F"
+      ],
+      "1800": [
+        "B0",
+        "A",
+        "B",
+        "E",
+        "F"
+      ],
+      "2700": [
+        "B0",
+        "A",
+        "B",
+        "E",
+        "F"
+      ]
+    },
+    "ordinary_seed0_3600_B0_A_prior_means_empty": true,
+    "ordinary_3600_before": [
+      "E"
+    ],
+    "ordinary_3600_after": [],
+    "removed_from_ordinary_only": "E at 3600 steps remains in the pre-registered supplemental comparison with mean validation z of 0.8939648387259909.",
+    "runtime_scope": "Executed only selected original and revised mean/eligibility statements in memory using the same observed checkpoints and frozen time-to-performance data. No synthetic seed 1 B0 or A score. Their subsequent runs are outside this receipt."
+  }
+}

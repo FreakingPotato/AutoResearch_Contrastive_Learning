@@ -1,0 +1,197 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-12-14T02:48:39.427691+00:00",
+  "paths_relative_to": "work/autoresearch/pretraining",
+  "scored_ancestry_reference": {
+    "diagnostics/E-s1-3600-time-to-performance-independent-audit.json": "00f730f34a74350117c98ccc3f1dc93a18bae0f464fa014bc7c85f2d1aaaf16d"
+  },
+  "scope": "Observed component-time accounting for the fixed E 3600 and B0 2700 checkpoints on the original fast validation panel. Two training seeds. This supplemental calculation leaves the registered training-only 5400-second rule and selection unchanged.",
+  "checks": "All four native ledgers checked against the independent checkpoint ancestry and all 14 completed panel start and exit timestamp pairs in supervisor.log with matched processes. Times are seconds. Panel timestamps use whole-second UTC resolution.",
+  "limitations": [
+    "Each sum includes the main elapsed time recorded at the scored training checkpoints and one observed validation job per scored segment. Extraction and probe times are inside each panel job and are not added again.",
+    "Excludes queue waits, discarded first-run training tails after step 900, service transitions, additional diagnostics and final evaluation. These sums do not measure total elapsed research time or a continuous end-to-end run.",
+    "Validation scheduling differs by one job per training seed. This accounting uses measured job times in this run. It does not estimate hypothetical schedules or time to an official test target. The E seed 0 validation score remains below its own B0 reference at step 3600."
+  ],
+  "observed_rows": {
+    "B0-s0": {
+      "ledger": "evaluation/report/baseline-scratch-s0-v1-to-2700-training.json",
+      "ledger_sha256": "90aae1086b09677bbc756c8467cc1ae6be0db28b8cc9a92dab3f311cf0115d7d",
+      "step": 2700,
+      "validation_z": 0.8525061242516397,
+      "checkpoint_main_seconds": 4890.019657444907,
+      "panel_job_seconds": 1461.0,
+      "scored_training_plus_panel_seconds": 6351.019657444907,
+      "excluded_tail_after_step900": {
+        "terminal_step": 1000,
+        "elapsed_seconds": 178.20876024500467
+      },
+      "segments": [
+        {
+          "step": 900,
+          "checkpoint_main_seconds": 1600.3108785678633,
+          "panel_start_utc": "2026-12-13T01:19:56+00:00",
+          "panel_end_utc": "2026-12-13T01:28:36+00:00",
+          "panel_job_seconds": 520.0
+        },
+        {
+          "step": 1800,
+          "checkpoint_main_seconds": 1669.2834609460551,
+          "panel_start_utc": "2026-12-13T05:37:57+00:00",
+          "panel_end_utc": "2026-12-13T05:46:08+00:00",
+          "panel_job_seconds": 491.0
+        },
+        {
+          "step": 2700,
+          "checkpoint_main_seconds": 1620.425317930989,
+          "panel_start_utc": "2026-12-13T09:16:48+00:00",
+          "panel_end_utc": "2026-12-13T09:24:18+00:00",
+          "panel_job_seconds": 450.0
+        }
+      ]
+    },
+    "B0-s1": {
+      "ledger": "evaluation/report/baseline-scratch-s1-v1-to-2700-training.json",
+      "ledger_sha256": "217d1d5ed73766d7880ff7fd9ac042f78d54cb3e2e2390c5d6b421913ee04ef5",
+      "step": 2700,
+      "validation_z": 0.8410878481239973,
+      "checkpoint_main_seconds": 4973.036679392913,
+      "panel_job_seconds": 1451.0,
+      "scored_training_plus_panel_seconds": 6424.036679392913,
+      "excluded_tail_after_step900": {
+        "terminal_step": 1000,
+        "elapsed_seconds": 179.60583271994255
+      },
+      "segments": [
+        {
+          "step": 900,
+          "checkpoint_main_seconds": 1604.9920604210347,
+          "panel_start_utc": "2026-12-13T03:41:06+00:00",
+          "panel_end_utc": "2026-12-13T03:48:46+00:00",
+          "panel_job_seconds": 460.0
+        },
+        {
+          "step": 1800,
+          "checkpoint_main_seconds": 1716.8931726468727,
+          "panel_start_utc": "2026-12-13T07:29:43+00:00",
+          "panel_end_utc": "2026-12-13T07:38:23+00:00",
+          "panel_job_seconds": 520.0
+        },
+        {
+          "step": 2700,
+          "checkpoint_main_seconds": 1651.151446325006,
+          "panel_start_utc": "2026-12-13T11:02:34+00:00",
+          "panel_end_utc": "2026-12-13T11:10:25+00:00",
+          "panel_job_seconds": 471.0
+        }
+      ]
+    },
+    "E-s0": {
+      "ledger": "evaluation/report/padding-scratch-s0-v1-to-3600-training.json",
+      "ledger_sha256": "070d251da40a369c9a70812c1e2301294eb9b9d11446dc5370e170a5dcdaeb44",
+      "step": 3600,
+      "validation_z": 0.8492059998808745,
+      "checkpoint_main_seconds": 4210.3061104808,
+      "panel_job_seconds": 1754.0,
+      "scored_training_plus_panel_seconds": 5964.3061104808,
+      "excluded_tail_after_step900": {
+        "terminal_step": 1000,
+        "elapsed_seconds": 117.11281331512146
+      },
+      "segments": [
+        {
+          "step": 900,
+          "checkpoint_main_seconds": 1052.404973218916,
+          "panel_start_utc": "2026-12-13T17:07:26+00:00",
+          "panel_end_utc": "2026-12-13T17:14:37+00:00",
+          "panel_job_seconds": 431.0
+        },
+        {
+          "step": 1800,
+          "checkpoint_main_seconds": 1050.24531265907,
+          "panel_start_utc": "2026-12-13T19:13:03+00:00",
+          "panel_end_utc": "2026-12-13T19:20:24+00:00",
+          "panel_job_seconds": 441.0
+        },
+        {
+          "step": 2700,
+          "checkpoint_main_seconds": 1053.4022154668346,
+          "panel_start_utc": "2026-12-13T22:04:27+00:00",
+          "panel_end_utc": "2026-12-13T22:11:48+00:00",
+          "panel_job_seconds": 441.0
+        },
+        {
+          "step": 3600,
+          "checkpoint_main_seconds": 1054.2536091359798,
+          "panel_start_utc": "2026-12-14T01:40:40+00:00",
+          "panel_end_utc": "2026-12-14T01:48:01+00:00",
+          "panel_job_seconds": 441.0
+        }
+      ]
+    },
+    "E-s1": {
+      "ledger": "evaluation/report/padding-scratch-s1-v1-to-3600-training.json",
+      "ledger_sha256": "18a245ffc7ac83258ed7589adc865523e393fad14dda69d98377d3b72b8d06b9",
+      "step": 3600,
+      "validation_z": 0.9387236775711072,
+      "checkpoint_main_seconds": 4207.837104118429,
+      "panel_job_seconds": 1764.0,
+      "scored_training_plus_panel_seconds": 5971.837104118429,
+      "excluded_tail_after_step900": {
+        "terminal_step": 1000,
+        "elapsed_seconds": 115.36595062306151
+      },
+      "segments": [
+        {
+          "step": 900,
+          "checkpoint_main_seconds": 1045.8526776011568,
+          "panel_start_utc": "2026-12-13T17:34:26+00:00",
+          "panel_end_utc": "2026-12-13T17:41:37+00:00",
+          "panel_job_seconds": 431.0
+        },
+        {
+          "step": 1800,
+          "checkpoint_main_seconds": 1051.4529568699654,
+          "panel_start_utc": "2026-12-13T19:38:25+00:00",
+          "panel_end_utc": "2026-12-13T19:45:46+00:00",
+          "panel_job_seconds": 441.0
+        },
+        {
+          "step": 2700,
+          "checkpoint_main_seconds": 1043.9115594301838,
+          "panel_start_utc": "2026-12-13T22:29:40+00:00",
+          "panel_end_utc": "2026-12-13T22:37:01+00:00",
+          "panel_job_seconds": 441.0
+        },
+        {
+          "step": 3600,
+          "checkpoint_main_seconds": 1066.619910217123,
+          "panel_start_utc": "2026-12-14T02:06:14+00:00",
+          "panel_end_utc": "2026-12-14T02:13:45+00:00",
+          "panel_job_seconds": 451.0
+        }
+      ]
+    }
+  },
+  "two_training_seed_means": {
+    "E": {
+      "validation_z": 0.8939648387259909,
+      "checkpoint_main_seconds": 4209.071607299615,
+      "panel_job_seconds": 1759.0,
+      "scored_training_plus_panel_seconds": 5968.071607299615
+    },
+    "B0": {
+      "validation_z": 0.8467969861878185,
+      "checkpoint_main_seconds": 4931.52816841891,
+      "panel_job_seconds": 1456.0,
+      "scored_training_plus_panel_seconds": 6387.52816841891
+    }
+  },
+  "training_only_difference": {
+    "seconds_less_for_E": 722.4565611192957,
+    "fraction_less_for_E": 0.14649750269010864
+  },
+  "training_plus_observed_panels_difference": {
+    "seconds_less_for_E": 419.45656111929566,
+    "fraction_less_for_E": 0.06566805657205
+  }
+}
