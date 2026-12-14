@@ -2,8 +2,8 @@
   "scope": "Training-seed 0 and 1 checkpoint lineages with complete exact-step exploration validation.",
   "clock_basis": "Accumulated only along the scored parent chain. Terminal clocks are read from the checkpoint.",
   "points_basis": "Recorded training diagnostics. No resampling or smoothing.",
-  "plan_sha256": "b4700bbaed92c1c91ef482f66de287d4c489d18a0c0d08d4e6447cbd4fa8cc08",
-  "queue_state_sha256": "373a1663e9f77ec17d26c9b6a4f2b5b6be99f2eb0e92327ed43c504aa791ed25",
+  "plan_sha256": "ec6dbeec488f0796fd4b4bbb2aa411b2ca1779891745737db58ad1f66cb47ad1",
+  "queue_state_sha256": "a024264d1e6b5338a4064255d8a28538ff1534f517cb7da3d3c8a2d48275d41e",
   "validation_panel_sha256": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
   "probe_source_sha256": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
   "warmup_end_step": 2000,
@@ -1944,587 +1944,6 @@
       "cumulative_training_loop_seconds": 5252.51962678018
     },
     {
-      "chain": "gather-scratch-s1-v1-to-9900",
-      "method": "A",
-      "training_seed": 1,
-      "loss_family": "dual",
-      "segments": [
-        {
-          "run": "gather-scratch-s1-v1",
-          "parent_run": null,
-          "start_step": 0,
-          "scored_step": 900,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1/step-00900.ckpt",
-            "sha256": "d700098682307ae135aa3f22e59d1b30387866504a144d4fda63b40613f172ee"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1/final.ckpt",
-            "sha256": "dcff36710748525d41d6880db3a42c91d9058bc32ca7d7bec5d004af478dc98f"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1/panel/scores-exploration.json",
-            "sha256": "52812c70c935b1b78e7c467aac8bdb7b93f9742aebdd689efb45db17f61af5bc"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1/run.json",
-            "sha256": "7b684e98963deedf8e9c936ccd9fb42df01c57e5fe24ece1010fd66892424ac1"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1/summary.json",
-            "sha256": "a29a11e4031820e5a2d1348f7b9464b9f76c5128e99072402254df0e0c628e20"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1/metrics.jsonl",
-            "sha256": "5aefce8e7dfa3bb0e8a5208d15dab4ad732b047f9f2f43a3b2cf89a05d1f0ee2"
-          },
-          "scored_checkpoint_progress": {
-            "step": 900,
-            "elapsed_seconds": 1631.790219862014,
-            "train_seconds": 1624.6004153282847,
-            "startup_seconds": 3.5526491259224713,
-            "checkpoint_seconds": 3.4594921092502773,
-            "data_seconds": 6.435742927482352,
-            "pairs": 56700,
-            "nt": 230512568,
-            "ortho": 20415
-          },
-          "discarded_tail": {
-            "from_step": 900,
-            "to_step": 990,
-            "optimizer_steps": 90,
-            "elapsed_seconds": 163.24826020607725,
-            "train_seconds": 160.5647604514379,
-            "pairs": 5670,
-            "nt": 23017939,
-            "ortho": 2055
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-1800",
-          "parent_run": "gather-scratch-s1-v1",
-          "start_step": 900,
-          "scored_step": 1800,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-1800/final.ckpt",
-            "sha256": "d526544ab4eccdc054f699580a26116eda8d7d252acdc32b371c9458bfe8cb7a"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-1800/final.ckpt",
-            "sha256": "d526544ab4eccdc054f699580a26116eda8d7d252acdc32b371c9458bfe8cb7a"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-1800/panel/scores-exploration.json",
-            "sha256": "3b758c5044fe440cad2d02ecff9267e8d69caefa5e86bfcb972750e0ce55ab28"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-1800/run.json",
-            "sha256": "420cf15932d4a1c459d3ddee6080535ba338e73ca36a65ec6f92bcf8592e2159"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-1800/summary.json",
-            "sha256": "d8aa950879efdc0681704a5df7bafb7c0153e35fbf92b5b23373f7b7f45a5aad"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-1800/metrics.jsonl",
-            "sha256": "11ef3021795362a8b3da96efd88e3365253d7f5ed93c7017ef4b3d01870a9aac"
-          },
-          "scored_checkpoint_progress": {
-            "step": 1800,
-            "elapsed_seconds": 1649.1707459280733,
-            "train_seconds": 1639.8204079803545,
-            "startup_seconds": 3.8053000890649855,
-            "checkpoint_seconds": 3.4871042612940073,
-            "data_seconds": 6.627996395574883,
-            "pairs": 113400,
-            "nt": 461727832,
-            "ortho": 40842
-          },
-          "discarded_tail": {
-            "from_step": 1800,
-            "to_step": 1800,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-2700",
-          "parent_run": "gather-scratch-s1-v1-to-1800",
-          "start_step": 1800,
-          "scored_step": 2700,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-2700/final.ckpt",
-            "sha256": "b48c2193ca04e17f70562a2f1f03150ce02729f0e4d87216796e0e09373d762d"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-2700/final.ckpt",
-            "sha256": "b48c2193ca04e17f70562a2f1f03150ce02729f0e4d87216796e0e09373d762d"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-2700/panel/scores-exploration.json",
-            "sha256": "7912052437dfc8a147bdb7c201ef6eafd821f45b1c6b61a376ec3dd3bb3dbd14"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-2700/run.json",
-            "sha256": "c449ede6418dc07c553e92cc4a92d8b06f801013346d4c04252c05f565034f88"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-2700/summary.json",
-            "sha256": "f299b5c25d470f9f661955df12d783cd4e4fe81ee29c8ff6f92a4e574986548e"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-2700/metrics.jsonl",
-            "sha256": "c31b31c12841198e9dcbb1caf7d860add180bfc78105b84f6f189180129282e7"
-          },
-          "scored_checkpoint_progress": {
-            "step": 2700,
-            "elapsed_seconds": 1627.2732640272006,
-            "train_seconds": 1617.3023449606262,
-            "startup_seconds": 3.737238661153242,
-            "checkpoint_seconds": 4.221963404212147,
-            "data_seconds": 6.350218943087384,
-            "pairs": 170100,
-            "nt": 693349185,
-            "ortho": 61032
-          },
-          "discarded_tail": {
-            "from_step": 2700,
-            "to_step": 2700,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-3600",
-          "parent_run": "gather-scratch-s1-v1-to-2700",
-          "start_step": 2700,
-          "scored_step": 3600,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-3600/final.ckpt",
-            "sha256": "ec531b0810b9e4d7b294dd94062057cdac3e4717ea2a98f6417dcfdd629cc9f6"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-3600/final.ckpt",
-            "sha256": "ec531b0810b9e4d7b294dd94062057cdac3e4717ea2a98f6417dcfdd629cc9f6"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-3600/panel/scores-exploration.json",
-            "sha256": "1f29699c3d15385a8cff906dc10a726fc7c2c62c057bd80a8c25d0940170dabb"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-3600/run.json",
-            "sha256": "b792090cd08944ed56e0b18dbd2e4cc9e093bae0fd6ea01918c0f8edccc0b85c"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-3600/summary.json",
-            "sha256": "9e609e68d570d1eee84a0ce027aff6d7bd019fc6ebda51113ecf76fda007a92b"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-3600/metrics.jsonl",
-            "sha256": "3232517b53b85832ec7b3e8ae6267bc864e48397279945f9a44d5d08da67ba7e"
-          },
-          "scored_checkpoint_progress": {
-            "step": 3600,
-            "elapsed_seconds": 1612.4020646889694,
-            "train_seconds": 1602.3157886720728,
-            "startup_seconds": 4.281242643017322,
-            "checkpoint_seconds": 3.930749089224264,
-            "data_seconds": 6.236649978905916,
-            "pairs": 226800,
-            "nt": 924464717,
-            "ortho": 81318
-          },
-          "discarded_tail": {
-            "from_step": 3600,
-            "to_step": 3600,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-4500",
-          "parent_run": "gather-scratch-s1-v1-to-3600",
-          "start_step": 3600,
-          "scored_step": 4500,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-4500/final.ckpt",
-            "sha256": "79c93631f172ced57af227523f5b5e7b55a2a2f6935506831d520bd0ca70ac1d"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-4500/final.ckpt",
-            "sha256": "79c93631f172ced57af227523f5b5e7b55a2a2f6935506831d520bd0ca70ac1d"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-4500/panel/scores-exploration.json",
-            "sha256": "89080e2e0a08d74bbca9f6237b7ad033b1718742df70ec051e458dcc204c04e0"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-4500/run.json",
-            "sha256": "1fe8cddf04418b28ffe009c0ea18d7865a0a3c6febc7e6cdb2ad6f3ed947e095"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-4500/summary.json",
-            "sha256": "a161c5f497cee4943cf6cb91a7f5d8cc6f761da21558fa20d1d33a8c4a507814"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-4500/metrics.jsonl",
-            "sha256": "099f465c7103d0afdf23f71cd981a6fcad50f28eefa057337d3b92b626d55d2c"
-          },
-          "scored_checkpoint_progress": {
-            "step": 4500,
-            "elapsed_seconds": 1722.4606261020526,
-            "train_seconds": 1713.8214947949164,
-            "startup_seconds": 3.5568159560207278,
-            "checkpoint_seconds": 3.5937295495532453,
-            "data_seconds": 5.53018732694909,
-            "pairs": 283500,
-            "nt": 1155798049,
-            "ortho": 101511
-          },
-          "discarded_tail": {
-            "from_step": 4500,
-            "to_step": 4500,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-5400",
-          "parent_run": "gather-scratch-s1-v1-to-4500",
-          "start_step": 4500,
-          "scored_step": 5400,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-5400/final.ckpt",
-            "sha256": "ca08acde05fb6598ad219e2e85bd97924e9123fda9d7774bd2b37707e882e7bc"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-5400/final.ckpt",
-            "sha256": "ca08acde05fb6598ad219e2e85bd97924e9123fda9d7774bd2b37707e882e7bc"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-5400/panel/scores-exploration.json",
-            "sha256": "7c50a609dacbbeaef6a5e3cf63a6a9414c02217e7bf14038215b8484512a7185"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-5400/run.json",
-            "sha256": "7d954d2a2284a2cbee062f6e2f8fb161786a9979ac221d6acf0d6d206041c66b"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-5400/summary.json",
-            "sha256": "c111f119d23165cd67061070abbfa41708302715800294264116c110a709626f"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-5400/metrics.jsonl",
-            "sha256": "a79e03966c25ce6cac265f54d25bb8b16afcb12fc4e1e20a5af68b59a53df92a"
-          },
-          "scored_checkpoint_progress": {
-            "step": 5400,
-            "elapsed_seconds": 1596.5211207719985,
-            "train_seconds": 1587.5614437039476,
-            "startup_seconds": 3.7321608650963753,
-            "checkpoint_seconds": 3.6031258397269994,
-            "data_seconds": 5.605186783242971,
-            "pairs": 340200,
-            "nt": 1387191258,
-            "ortho": 121887
-          },
-          "discarded_tail": {
-            "from_step": 5400,
-            "to_step": 5400,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-6300",
-          "parent_run": "gather-scratch-s1-v1-to-5400",
-          "start_step": 5400,
-          "scored_step": 6300,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-6300/final.ckpt",
-            "sha256": "4c168e22ea220bae924110eb0861f9f4e11407461a0d2ca413df6009fd799055"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-6300/final.ckpt",
-            "sha256": "4c168e22ea220bae924110eb0861f9f4e11407461a0d2ca413df6009fd799055"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-6300/panel/scores-exploration.json",
-            "sha256": "627a1ee3dbe012f97fa187bb24e909651bf666aa385afbb14739375c42b94525"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-6300/run.json",
-            "sha256": "383cce9c72f02761435f72900670573ae6ac33f15ed89fb317ce7c0809a0aeeb"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-6300/summary.json",
-            "sha256": "54c9e9f6045501cca05b5b01c7170dd7e27c5c445f99a399af5711b490230267"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-6300/metrics.jsonl",
-            "sha256": "ab4a5c4657b58e1a3922bd43d20ee13582483801fbccf3c416d7e2be59c86b00"
-          },
-          "scored_checkpoint_progress": {
-            "step": 6300,
-            "elapsed_seconds": 1582.029837162001,
-            "train_seconds": 1573.6624886153731,
-            "startup_seconds": 3.745169823989272,
-            "checkpoint_seconds": 3.191533124772832,
-            "data_seconds": 5.466543295653537,
-            "pairs": 396900,
-            "nt": 1619105048,
-            "ortho": 142198
-          },
-          "discarded_tail": {
-            "from_step": 6300,
-            "to_step": 6300,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-7200",
-          "parent_run": "gather-scratch-s1-v1-to-6300",
-          "start_step": 6300,
-          "scored_step": 7200,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-7200/final.ckpt",
-            "sha256": "f8100a0ec8e1b776bd6016198cd51839da8511d7e3f740223689e2871bbeffee"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-7200/final.ckpt",
-            "sha256": "f8100a0ec8e1b776bd6016198cd51839da8511d7e3f740223689e2871bbeffee"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-7200/panel/scores-exploration.json",
-            "sha256": "f053464c23330a969a0cbe93725ed1be30e4d8f90099e279becdb0f033190178"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-7200/run.json",
-            "sha256": "f8cd0ca960fa3215e5664e6fd5507aefda6e8e021f2ac1c9aaaeeb90a3c9192d"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-7200/summary.json",
-            "sha256": "1205f0da6c63bb17c161d87d1316e485856544129f59cb0e9f93431ab1062acd"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-7200/metrics.jsonl",
-            "sha256": "056dc7071834a928abf64585aec4c4c85ac54bcbd30bad2a101ef92edc198721"
-          },
-          "scored_checkpoint_progress": {
-            "step": 7200,
-            "elapsed_seconds": 1588.7581628789194,
-            "train_seconds": 1579.8875200182665,
-            "startup_seconds": 3.599894146900624,
-            "checkpoint_seconds": 3.840808513574302,
-            "data_seconds": 5.566073901252821,
-            "pairs": 453600,
-            "nt": 1850297242,
-            "ortho": 162546
-          },
-          "discarded_tail": {
-            "from_step": 7200,
-            "to_step": 7200,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-8100",
-          "parent_run": "gather-scratch-s1-v1-to-7200",
-          "start_step": 7200,
-          "scored_step": 8100,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-8100/final.ckpt",
-            "sha256": "21fe5877564ce79f34737ba553b2a8e60e25b20592abc17eaa9865f5935d04e2"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-8100/final.ckpt",
-            "sha256": "21fe5877564ce79f34737ba553b2a8e60e25b20592abc17eaa9865f5935d04e2"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-8100/panel/scores-exploration.json",
-            "sha256": "1af82fd7f02aff75c21d50915e77364aab46c2fd88ac714e053af8cc253b9527"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-8100/run.json",
-            "sha256": "692a9c28539a8a7d436458459598efb309490a380498a451758436f0d8a48188"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-8100/summary.json",
-            "sha256": "32cbf6247bcddd33688b6755031755a2896b50c55c88742a2bbbc67651e04498"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-8100/metrics.jsonl",
-            "sha256": "97a43e9abc9818778f4e10de60457d99e1cec9740de683359deb9ac3e43b04ca"
-          },
-          "scored_checkpoint_progress": {
-            "step": 8100,
-            "elapsed_seconds": 1588.6103045339696,
-            "train_seconds": 1579.6089209550992,
-            "startup_seconds": 3.7747478939127177,
-            "checkpoint_seconds": 3.6335931124631315,
-            "data_seconds": 5.336618156637996,
-            "pairs": 510300,
-            "nt": 2081142077,
-            "ortho": 182960
-          },
-          "discarded_tail": {
-            "from_step": 8100,
-            "to_step": 8100,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-9000",
-          "parent_run": "gather-scratch-s1-v1-to-8100",
-          "start_step": 8100,
-          "scored_step": 9000,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-9000/final.ckpt",
-            "sha256": "4e8a6fdc84be6d987e0952f8c45f3de7b812ab037dd03d59aaf819d13e4c645b"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-9000/final.ckpt",
-            "sha256": "4e8a6fdc84be6d987e0952f8c45f3de7b812ab037dd03d59aaf819d13e4c645b"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-9000/panel/scores-exploration.json",
-            "sha256": "fd8b1728c92bf9bfab01463e94726fa90ea7150850b657b05410392d3991e11b"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-9000/run.json",
-            "sha256": "a4d68c7ab1f44a8efee4421dc3aa0fb099cf9eba88a08ee0425e337ef281ac96"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-9000/summary.json",
-            "sha256": "797c9abe49be4ebac0fb9ea86ee8ee34e39660647d68411b08c18384102f8f17"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-9000/metrics.jsonl",
-            "sha256": "6fedab643dfefd769592557b4bdd172aff175daec7630bf558426475609e00ab"
-          },
-          "scored_checkpoint_progress": {
-            "step": 9000,
-            "elapsed_seconds": 1595.775553400861,
-            "train_seconds": 1586.495125197107,
-            "startup_seconds": 3.7914848139043897,
-            "checkpoint_seconds": 4.092394957086071,
-            "data_seconds": 5.514372112462297,
-            "pairs": 567000,
-            "nt": 2312608516,
-            "ortho": 203172
-          },
-          "discarded_tail": {
-            "from_step": 9000,
-            "to_step": 9000,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        },
-        {
-          "run": "gather-scratch-s1-v1-to-9900",
-          "parent_run": "gather-scratch-s1-v1-to-9000",
-          "start_step": 9000,
-          "scored_step": 9900,
-          "scored_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-9900/final.ckpt",
-            "sha256": "599b2ae1d524ffbfb195e26f2f576a624c50488d5e8cc58c97d020ead99c6abb"
-          },
-          "final_checkpoint": {
-            "file": "runs/gather-scratch-s1-v1-to-9900/final.ckpt",
-            "sha256": "599b2ae1d524ffbfb195e26f2f576a624c50488d5e8cc58c97d020ead99c6abb"
-          },
-          "validation_receipt": {
-            "file": "runs/gather-scratch-s1-v1-to-9900/panel/scores-exploration.json",
-            "sha256": "34e5248d001d6c9782dd464d2ef390c776c02f66823b7d9b50445304afd8c136"
-          },
-          "run_manifest": {
-            "file": "runs/gather-scratch-s1-v1-to-9900/run.json",
-            "sha256": "b56233f24ad3441c7b515dbd3ed4a176d53a92eb138ca7f71ec6f11f07d3486d"
-          },
-          "training_summary": {
-            "file": "runs/gather-scratch-s1-v1-to-9900/summary.json",
-            "sha256": "d812f9dfff319f9041df7fe929fc23bdba0d7b66dac75ee187d195bcb2ed8f83"
-          },
-          "training_metrics": {
-            "file": "runs/gather-scratch-s1-v1-to-9900/metrics.jsonl",
-            "sha256": "39aeae9c85fa9fb67bd3225b6eeead9c418e149ebd09bda4ba1d121c02e94250"
-          },
-          "scored_checkpoint_progress": {
-            "step": 9900,
-            "elapsed_seconds": 1595.7704462059774,
-            "train_seconds": 1586.9042238323018,
-            "startup_seconds": 3.716995551949367,
-            "checkpoint_seconds": 3.6764603739138693,
-            "data_seconds": 5.442622547969222,
-            "pairs": 623700,
-            "nt": 2543771405,
-            "ortho": 223558
-          },
-          "discarded_tail": {
-            "from_step": 9900,
-            "to_step": 9900,
-            "optimizer_steps": 0,
-            "elapsed_seconds": 0.0,
-            "train_seconds": 0.0,
-            "pairs": 0,
-            "nt": 0,
-            "ortho": 0
-          }
-        }
-      ],
-      "points_csv": {
-        "shard": "A-s1",
-        "first_data_row": 0,
-        "rows": 498,
-        "file": "public-current-training-curves/A-s1-f16d81e75ebe.csv",
-        "sha256": "f16d81e75ebe16505c8dfd53f354215d0eab705344b804673237c82bd8f168f4",
-        "shard_rows": 498,
-        "bytes": 149644
-      },
-      "end_step": 9900,
-      "cumulative_checkpoint_main_elapsed_seconds": 17790.562345562037,
-      "cumulative_training_loop_seconds": 17691.98017405835
-    },
-    {
       "chain": "baseline-scratch-s0-v1-to-10800",
       "method": "B0",
       "training_seed": 0,
@@ -4419,6 +3838,638 @@
       "end_step": 10800,
       "cumulative_checkpoint_main_elapsed_seconds": 19466.873158313334,
       "cumulative_training_loop_seconds": 19353.88131824485
+    },
+    {
+      "chain": "gather-scratch-s1-v1-to-10800",
+      "method": "A",
+      "training_seed": 1,
+      "loss_family": "dual",
+      "segments": [
+        {
+          "run": "gather-scratch-s1-v1",
+          "parent_run": null,
+          "start_step": 0,
+          "scored_step": 900,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1/step-00900.ckpt",
+            "sha256": "d700098682307ae135aa3f22e59d1b30387866504a144d4fda63b40613f172ee"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1/final.ckpt",
+            "sha256": "dcff36710748525d41d6880db3a42c91d9058bc32ca7d7bec5d004af478dc98f"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1/panel/scores-exploration.json",
+            "sha256": "52812c70c935b1b78e7c467aac8bdb7b93f9742aebdd689efb45db17f61af5bc"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1/run.json",
+            "sha256": "7b684e98963deedf8e9c936ccd9fb42df01c57e5fe24ece1010fd66892424ac1"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1/summary.json",
+            "sha256": "a29a11e4031820e5a2d1348f7b9464b9f76c5128e99072402254df0e0c628e20"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1/metrics.jsonl",
+            "sha256": "5aefce8e7dfa3bb0e8a5208d15dab4ad732b047f9f2f43a3b2cf89a05d1f0ee2"
+          },
+          "scored_checkpoint_progress": {
+            "step": 900,
+            "elapsed_seconds": 1631.790219862014,
+            "train_seconds": 1624.6004153282847,
+            "startup_seconds": 3.5526491259224713,
+            "checkpoint_seconds": 3.4594921092502773,
+            "data_seconds": 6.435742927482352,
+            "pairs": 56700,
+            "nt": 230512568,
+            "ortho": 20415
+          },
+          "discarded_tail": {
+            "from_step": 900,
+            "to_step": 990,
+            "optimizer_steps": 90,
+            "elapsed_seconds": 163.24826020607725,
+            "train_seconds": 160.5647604514379,
+            "pairs": 5670,
+            "nt": 23017939,
+            "ortho": 2055
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-1800",
+          "parent_run": "gather-scratch-s1-v1",
+          "start_step": 900,
+          "scored_step": 1800,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-1800/final.ckpt",
+            "sha256": "d526544ab4eccdc054f699580a26116eda8d7d252acdc32b371c9458bfe8cb7a"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-1800/final.ckpt",
+            "sha256": "d526544ab4eccdc054f699580a26116eda8d7d252acdc32b371c9458bfe8cb7a"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-1800/panel/scores-exploration.json",
+            "sha256": "3b758c5044fe440cad2d02ecff9267e8d69caefa5e86bfcb972750e0ce55ab28"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-1800/run.json",
+            "sha256": "420cf15932d4a1c459d3ddee6080535ba338e73ca36a65ec6f92bcf8592e2159"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-1800/summary.json",
+            "sha256": "d8aa950879efdc0681704a5df7bafb7c0153e35fbf92b5b23373f7b7f45a5aad"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-1800/metrics.jsonl",
+            "sha256": "11ef3021795362a8b3da96efd88e3365253d7f5ed93c7017ef4b3d01870a9aac"
+          },
+          "scored_checkpoint_progress": {
+            "step": 1800,
+            "elapsed_seconds": 1649.1707459280733,
+            "train_seconds": 1639.8204079803545,
+            "startup_seconds": 3.8053000890649855,
+            "checkpoint_seconds": 3.4871042612940073,
+            "data_seconds": 6.627996395574883,
+            "pairs": 113400,
+            "nt": 461727832,
+            "ortho": 40842
+          },
+          "discarded_tail": {
+            "from_step": 1800,
+            "to_step": 1800,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-2700",
+          "parent_run": "gather-scratch-s1-v1-to-1800",
+          "start_step": 1800,
+          "scored_step": 2700,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-2700/final.ckpt",
+            "sha256": "b48c2193ca04e17f70562a2f1f03150ce02729f0e4d87216796e0e09373d762d"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-2700/final.ckpt",
+            "sha256": "b48c2193ca04e17f70562a2f1f03150ce02729f0e4d87216796e0e09373d762d"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-2700/panel/scores-exploration.json",
+            "sha256": "7912052437dfc8a147bdb7c201ef6eafd821f45b1c6b61a376ec3dd3bb3dbd14"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-2700/run.json",
+            "sha256": "c449ede6418dc07c553e92cc4a92d8b06f801013346d4c04252c05f565034f88"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-2700/summary.json",
+            "sha256": "f299b5c25d470f9f661955df12d783cd4e4fe81ee29c8ff6f92a4e574986548e"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-2700/metrics.jsonl",
+            "sha256": "c31b31c12841198e9dcbb1caf7d860add180bfc78105b84f6f189180129282e7"
+          },
+          "scored_checkpoint_progress": {
+            "step": 2700,
+            "elapsed_seconds": 1627.2732640272006,
+            "train_seconds": 1617.3023449606262,
+            "startup_seconds": 3.737238661153242,
+            "checkpoint_seconds": 4.221963404212147,
+            "data_seconds": 6.350218943087384,
+            "pairs": 170100,
+            "nt": 693349185,
+            "ortho": 61032
+          },
+          "discarded_tail": {
+            "from_step": 2700,
+            "to_step": 2700,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-3600",
+          "parent_run": "gather-scratch-s1-v1-to-2700",
+          "start_step": 2700,
+          "scored_step": 3600,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-3600/final.ckpt",
+            "sha256": "ec531b0810b9e4d7b294dd94062057cdac3e4717ea2a98f6417dcfdd629cc9f6"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-3600/final.ckpt",
+            "sha256": "ec531b0810b9e4d7b294dd94062057cdac3e4717ea2a98f6417dcfdd629cc9f6"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-3600/panel/scores-exploration.json",
+            "sha256": "1f29699c3d15385a8cff906dc10a726fc7c2c62c057bd80a8c25d0940170dabb"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-3600/run.json",
+            "sha256": "b792090cd08944ed56e0b18dbd2e4cc9e093bae0fd6ea01918c0f8edccc0b85c"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-3600/summary.json",
+            "sha256": "9e609e68d570d1eee84a0ce027aff6d7bd019fc6ebda51113ecf76fda007a92b"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-3600/metrics.jsonl",
+            "sha256": "3232517b53b85832ec7b3e8ae6267bc864e48397279945f9a44d5d08da67ba7e"
+          },
+          "scored_checkpoint_progress": {
+            "step": 3600,
+            "elapsed_seconds": 1612.4020646889694,
+            "train_seconds": 1602.3157886720728,
+            "startup_seconds": 4.281242643017322,
+            "checkpoint_seconds": 3.930749089224264,
+            "data_seconds": 6.236649978905916,
+            "pairs": 226800,
+            "nt": 924464717,
+            "ortho": 81318
+          },
+          "discarded_tail": {
+            "from_step": 3600,
+            "to_step": 3600,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-4500",
+          "parent_run": "gather-scratch-s1-v1-to-3600",
+          "start_step": 3600,
+          "scored_step": 4500,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-4500/final.ckpt",
+            "sha256": "79c93631f172ced57af227523f5b5e7b55a2a2f6935506831d520bd0ca70ac1d"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-4500/final.ckpt",
+            "sha256": "79c93631f172ced57af227523f5b5e7b55a2a2f6935506831d520bd0ca70ac1d"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-4500/panel/scores-exploration.json",
+            "sha256": "89080e2e0a08d74bbca9f6237b7ad033b1718742df70ec051e458dcc204c04e0"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-4500/run.json",
+            "sha256": "1fe8cddf04418b28ffe009c0ea18d7865a0a3c6febc7e6cdb2ad6f3ed947e095"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-4500/summary.json",
+            "sha256": "a161c5f497cee4943cf6cb91a7f5d8cc6f761da21558fa20d1d33a8c4a507814"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-4500/metrics.jsonl",
+            "sha256": "099f465c7103d0afdf23f71cd981a6fcad50f28eefa057337d3b92b626d55d2c"
+          },
+          "scored_checkpoint_progress": {
+            "step": 4500,
+            "elapsed_seconds": 1722.4606261020526,
+            "train_seconds": 1713.8214947949164,
+            "startup_seconds": 3.5568159560207278,
+            "checkpoint_seconds": 3.5937295495532453,
+            "data_seconds": 5.53018732694909,
+            "pairs": 283500,
+            "nt": 1155798049,
+            "ortho": 101511
+          },
+          "discarded_tail": {
+            "from_step": 4500,
+            "to_step": 4500,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-5400",
+          "parent_run": "gather-scratch-s1-v1-to-4500",
+          "start_step": 4500,
+          "scored_step": 5400,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-5400/final.ckpt",
+            "sha256": "ca08acde05fb6598ad219e2e85bd97924e9123fda9d7774bd2b37707e882e7bc"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-5400/final.ckpt",
+            "sha256": "ca08acde05fb6598ad219e2e85bd97924e9123fda9d7774bd2b37707e882e7bc"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-5400/panel/scores-exploration.json",
+            "sha256": "7c50a609dacbbeaef6a5e3cf63a6a9414c02217e7bf14038215b8484512a7185"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-5400/run.json",
+            "sha256": "7d954d2a2284a2cbee062f6e2f8fb161786a9979ac221d6acf0d6d206041c66b"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-5400/summary.json",
+            "sha256": "c111f119d23165cd67061070abbfa41708302715800294264116c110a709626f"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-5400/metrics.jsonl",
+            "sha256": "a79e03966c25ce6cac265f54d25bb8b16afcb12fc4e1e20a5af68b59a53df92a"
+          },
+          "scored_checkpoint_progress": {
+            "step": 5400,
+            "elapsed_seconds": 1596.5211207719985,
+            "train_seconds": 1587.5614437039476,
+            "startup_seconds": 3.7321608650963753,
+            "checkpoint_seconds": 3.6031258397269994,
+            "data_seconds": 5.605186783242971,
+            "pairs": 340200,
+            "nt": 1387191258,
+            "ortho": 121887
+          },
+          "discarded_tail": {
+            "from_step": 5400,
+            "to_step": 5400,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-6300",
+          "parent_run": "gather-scratch-s1-v1-to-5400",
+          "start_step": 5400,
+          "scored_step": 6300,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-6300/final.ckpt",
+            "sha256": "4c168e22ea220bae924110eb0861f9f4e11407461a0d2ca413df6009fd799055"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-6300/final.ckpt",
+            "sha256": "4c168e22ea220bae924110eb0861f9f4e11407461a0d2ca413df6009fd799055"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-6300/panel/scores-exploration.json",
+            "sha256": "627a1ee3dbe012f97fa187bb24e909651bf666aa385afbb14739375c42b94525"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-6300/run.json",
+            "sha256": "383cce9c72f02761435f72900670573ae6ac33f15ed89fb317ce7c0809a0aeeb"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-6300/summary.json",
+            "sha256": "54c9e9f6045501cca05b5b01c7170dd7e27c5c445f99a399af5711b490230267"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-6300/metrics.jsonl",
+            "sha256": "ab4a5c4657b58e1a3922bd43d20ee13582483801fbccf3c416d7e2be59c86b00"
+          },
+          "scored_checkpoint_progress": {
+            "step": 6300,
+            "elapsed_seconds": 1582.029837162001,
+            "train_seconds": 1573.6624886153731,
+            "startup_seconds": 3.745169823989272,
+            "checkpoint_seconds": 3.191533124772832,
+            "data_seconds": 5.466543295653537,
+            "pairs": 396900,
+            "nt": 1619105048,
+            "ortho": 142198
+          },
+          "discarded_tail": {
+            "from_step": 6300,
+            "to_step": 6300,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-7200",
+          "parent_run": "gather-scratch-s1-v1-to-6300",
+          "start_step": 6300,
+          "scored_step": 7200,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-7200/final.ckpt",
+            "sha256": "f8100a0ec8e1b776bd6016198cd51839da8511d7e3f740223689e2871bbeffee"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-7200/final.ckpt",
+            "sha256": "f8100a0ec8e1b776bd6016198cd51839da8511d7e3f740223689e2871bbeffee"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-7200/panel/scores-exploration.json",
+            "sha256": "f053464c23330a969a0cbe93725ed1be30e4d8f90099e279becdb0f033190178"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-7200/run.json",
+            "sha256": "f8cd0ca960fa3215e5664e6fd5507aefda6e8e021f2ac1c9aaaeeb90a3c9192d"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-7200/summary.json",
+            "sha256": "1205f0da6c63bb17c161d87d1316e485856544129f59cb0e9f93431ab1062acd"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-7200/metrics.jsonl",
+            "sha256": "056dc7071834a928abf64585aec4c4c85ac54bcbd30bad2a101ef92edc198721"
+          },
+          "scored_checkpoint_progress": {
+            "step": 7200,
+            "elapsed_seconds": 1588.7581628789194,
+            "train_seconds": 1579.8875200182665,
+            "startup_seconds": 3.599894146900624,
+            "checkpoint_seconds": 3.840808513574302,
+            "data_seconds": 5.566073901252821,
+            "pairs": 453600,
+            "nt": 1850297242,
+            "ortho": 162546
+          },
+          "discarded_tail": {
+            "from_step": 7200,
+            "to_step": 7200,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-8100",
+          "parent_run": "gather-scratch-s1-v1-to-7200",
+          "start_step": 7200,
+          "scored_step": 8100,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-8100/final.ckpt",
+            "sha256": "21fe5877564ce79f34737ba553b2a8e60e25b20592abc17eaa9865f5935d04e2"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-8100/final.ckpt",
+            "sha256": "21fe5877564ce79f34737ba553b2a8e60e25b20592abc17eaa9865f5935d04e2"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-8100/panel/scores-exploration.json",
+            "sha256": "1af82fd7f02aff75c21d50915e77364aab46c2fd88ac714e053af8cc253b9527"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-8100/run.json",
+            "sha256": "692a9c28539a8a7d436458459598efb309490a380498a451758436f0d8a48188"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-8100/summary.json",
+            "sha256": "32cbf6247bcddd33688b6755031755a2896b50c55c88742a2bbbc67651e04498"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-8100/metrics.jsonl",
+            "sha256": "97a43e9abc9818778f4e10de60457d99e1cec9740de683359deb9ac3e43b04ca"
+          },
+          "scored_checkpoint_progress": {
+            "step": 8100,
+            "elapsed_seconds": 1588.6103045339696,
+            "train_seconds": 1579.6089209550992,
+            "startup_seconds": 3.7747478939127177,
+            "checkpoint_seconds": 3.6335931124631315,
+            "data_seconds": 5.336618156637996,
+            "pairs": 510300,
+            "nt": 2081142077,
+            "ortho": 182960
+          },
+          "discarded_tail": {
+            "from_step": 8100,
+            "to_step": 8100,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-9000",
+          "parent_run": "gather-scratch-s1-v1-to-8100",
+          "start_step": 8100,
+          "scored_step": 9000,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-9000/final.ckpt",
+            "sha256": "4e8a6fdc84be6d987e0952f8c45f3de7b812ab037dd03d59aaf819d13e4c645b"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-9000/final.ckpt",
+            "sha256": "4e8a6fdc84be6d987e0952f8c45f3de7b812ab037dd03d59aaf819d13e4c645b"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-9000/panel/scores-exploration.json",
+            "sha256": "fd8b1728c92bf9bfab01463e94726fa90ea7150850b657b05410392d3991e11b"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-9000/run.json",
+            "sha256": "a4d68c7ab1f44a8efee4421dc3aa0fb099cf9eba88a08ee0425e337ef281ac96"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-9000/summary.json",
+            "sha256": "797c9abe49be4ebac0fb9ea86ee8ee34e39660647d68411b08c18384102f8f17"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-9000/metrics.jsonl",
+            "sha256": "6fedab643dfefd769592557b4bdd172aff175daec7630bf558426475609e00ab"
+          },
+          "scored_checkpoint_progress": {
+            "step": 9000,
+            "elapsed_seconds": 1595.775553400861,
+            "train_seconds": 1586.495125197107,
+            "startup_seconds": 3.7914848139043897,
+            "checkpoint_seconds": 4.092394957086071,
+            "data_seconds": 5.514372112462297,
+            "pairs": 567000,
+            "nt": 2312608516,
+            "ortho": 203172
+          },
+          "discarded_tail": {
+            "from_step": 9000,
+            "to_step": 9000,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-9900",
+          "parent_run": "gather-scratch-s1-v1-to-9000",
+          "start_step": 9000,
+          "scored_step": 9900,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-9900/final.ckpt",
+            "sha256": "599b2ae1d524ffbfb195e26f2f576a624c50488d5e8cc58c97d020ead99c6abb"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-9900/final.ckpt",
+            "sha256": "599b2ae1d524ffbfb195e26f2f576a624c50488d5e8cc58c97d020ead99c6abb"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-9900/panel/scores-exploration.json",
+            "sha256": "34e5248d001d6c9782dd464d2ef390c776c02f66823b7d9b50445304afd8c136"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-9900/run.json",
+            "sha256": "b56233f24ad3441c7b515dbd3ed4a176d53a92eb138ca7f71ec6f11f07d3486d"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-9900/summary.json",
+            "sha256": "d812f9dfff319f9041df7fe929fc23bdba0d7b66dac75ee187d195bcb2ed8f83"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-9900/metrics.jsonl",
+            "sha256": "39aeae9c85fa9fb67bd3225b6eeead9c418e149ebd09bda4ba1d121c02e94250"
+          },
+          "scored_checkpoint_progress": {
+            "step": 9900,
+            "elapsed_seconds": 1595.7704462059774,
+            "train_seconds": 1586.9042238323018,
+            "startup_seconds": 3.716995551949367,
+            "checkpoint_seconds": 3.6764603739138693,
+            "data_seconds": 5.442622547969222,
+            "pairs": 623700,
+            "nt": 2543771405,
+            "ortho": 223558
+          },
+          "discarded_tail": {
+            "from_step": 9900,
+            "to_step": 9900,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        },
+        {
+          "run": "gather-scratch-s1-v1-to-10800",
+          "parent_run": "gather-scratch-s1-v1-to-9900",
+          "start_step": 9900,
+          "scored_step": 10800,
+          "scored_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-10800/final.ckpt",
+            "sha256": "b45396296fc8958493619ce4bd71dee00185e3590e19b34d6dcbf6f6d0ef67ab"
+          },
+          "final_checkpoint": {
+            "file": "runs/gather-scratch-s1-v1-to-10800/final.ckpt",
+            "sha256": "b45396296fc8958493619ce4bd71dee00185e3590e19b34d6dcbf6f6d0ef67ab"
+          },
+          "validation_receipt": {
+            "file": "runs/gather-scratch-s1-v1-to-10800/panel/scores-exploration.json",
+            "sha256": "e3e10cd926c2577814f89375cde10f58d6a9847a075295213273eef6b0ebbc1d"
+          },
+          "run_manifest": {
+            "file": "runs/gather-scratch-s1-v1-to-10800/run.json",
+            "sha256": "98ee6f734de50b65bb84fbd2e283b17081cbaaa40a1db371974bc7eb33751aea"
+          },
+          "training_summary": {
+            "file": "runs/gather-scratch-s1-v1-to-10800/summary.json",
+            "sha256": "bbfe0cbf97f0947b4d434bb5e1aec3bff5a00d2d8b72bcb5ffd0a39d3747919d"
+          },
+          "training_metrics": {
+            "file": "runs/gather-scratch-s1-v1-to-10800/metrics.jsonl",
+            "sha256": "f625b79bb876113322ef6760e236001dbad88a52e893d46cb74432bec89257c5"
+          },
+          "scored_checkpoint_progress": {
+            "step": 10800,
+            "elapsed_seconds": 1577.3638375161681,
+            "train_seconds": 1568.8741121101193,
+            "startup_seconds": 3.673373476136476,
+            "checkpoint_seconds": 3.591462475247681,
+            "data_seconds": 5.502234088256955,
+            "pairs": 680400,
+            "nt": 2775047871,
+            "ortho": 244026
+          },
+          "discarded_tail": {
+            "from_step": 10800,
+            "to_step": 10800,
+            "optimizer_steps": 0,
+            "elapsed_seconds": 0.0,
+            "train_seconds": 0.0,
+            "pairs": 0,
+            "nt": 0,
+            "ortho": 0
+          }
+        }
+      ],
+      "points_csv": {
+        "shard": "A-s1",
+        "first_data_row": 0,
+        "rows": 543,
+        "file": "public-current-training-curves/A-s1-df76e17a15f9.csv",
+        "sha256": "df76e17a15f9b177edda7e74a1598f0247b4bd6e28326ec75095fd9db0f4a064",
+        "shard_rows": 543,
+        "bytes": 163901
+      },
+      "end_step": 10800,
+      "cumulative_checkpoint_main_elapsed_seconds": 19367.926183078205,
+      "cumulative_training_loop_seconds": 19260.85428616847
     }
   ],
   "point_csv_columns": [
@@ -4443,7 +4494,7 @@
     "ortholog_pairs",
     "scored_checkpoint"
   ],
-  "point_count": 8633,
+  "point_count": 8678,
   "point_csv_shards": {
     "B-s0": {
       "file": "public-current-training-curves/B-s0-ed1c3d92d85c.csv",
@@ -4505,12 +4556,6 @@
       "rows": 228,
       "bytes": 65420
     },
-    "A-s1": {
-      "file": "public-current-training-curves/A-s1-f16d81e75ebe.csv",
-      "sha256": "f16d81e75ebe16505c8dfd53f354215d0eab705344b804673237c82bd8f168f4",
-      "rows": 498,
-      "bytes": 149644
-    },
     "B0-s0": {
       "file": "public-current-training-curves/B0-s0-2e3d6d45abb2.csv",
       "sha256": "2e3d6d45abb2fbaa86283e0dbb1f8807995a4937840f906454afc5d46902e743",
@@ -4528,9 +4573,15 @@
       "sha256": "aa32d3642186a1d68c40814ccdec9ad8e63fc4360aed2627f2dc53df73d1a24d",
       "rows": 543,
       "bytes": 159825
+    },
+    "A-s1": {
+      "file": "public-current-training-curves/A-s1-df76e17a15f9.csv",
+      "sha256": "df76e17a15f9b177edda7e74a1598f0247b4bd6e28326ec75095fd9db0f4a064",
+      "rows": 543,
+      "bytes": 163901
     }
   },
   "point_csv_order": "Read the curves in array order and their zero-based point row slices without the CSV header.",
-  "native_snapshot_sha256": "ed81c417b2c79cc03c8bdfbd54c5245719771b617080f9e7ca9839864c25d4e5",
-  "native_csv_sha256": "c800d1b667101c0ee4bedb2cf8e27a1c40f656065201886b34134f5383c21474"
+  "native_snapshot_sha256": "5ccd4375c5747cffb22251fc7337ddfbbd34a9c6f6728649d933db824eccf283",
+  "native_csv_sha256": "6f4e7e05c230d490fa5548fb1c27faf316306aba14acc0596caf11f934106427"
 }
