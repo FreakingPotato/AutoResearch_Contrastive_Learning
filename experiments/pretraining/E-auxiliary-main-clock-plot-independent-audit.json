@@ -1,0 +1,96 @@
+{
+  "status": "verified",
+  "utc": "2026-12-14T02:29:06.942477+00:00",
+  "scope": "E supplemental figure for the frozen E 3600 paired fast-validation snapshot. Observed training main clocks exclude feature extraction and validation. No interpolation, new fitting, official ranking, or primary selection.",
+  "figure_package_sha256": {
+    "plot_e_auxiliary_main_clock.py": "3ca80ee0a45699ab97f0057c9cfeb8decb40c8d1c856c37ee7b4ff886f624b25",
+    "performance-e-auxiliary-main-clock-manifest.json": "05d3b388b6810d2ef08522caf6835c54f040e98e1865b9de38a26a5e0fc3a4bd",
+    "performance-e-auxiliary-main-clock.png": "420dc62f0cf22f4eacb683032afabe45376ed0e517c569d9bee01d5309511d6c",
+    "performance-e-auxiliary-main-clock.svg": "9995d4121e41fb626cf44455d0a9db1ae8adf143533a2f5d8d0b99a362daa9f5"
+  },
+  "source_snapshot": {
+    "E_auxiliary_protocol_sha256": "0e91f64a3009ea4067bb88a05cef2026f188b3be5a1163b5177a275ce7374caf",
+    "panel_sha256": "1b1a088cde76e08dec27f5b7d0dc72043c53926adfce166a9c5bed22c0296152",
+    "path_relative_to_pretraining": "evaluation/report/public-time-to-performance.json",
+    "plan_sha256": "28f40fe9c4c0eb1a5df58428e753c2ab44c355ce28893cb31a92015a02c3bfb2",
+    "probe_source_sha256": "ef2580c0cb08ee942b2f81e6e09228ccb9961afb3676f9910cde613e5a1482d8",
+    "published_commit": "7bd0cca55213359a525a2560ac455f07b28349bf",
+    "series_json_paths": {
+      "B0": "methods.B0.observed_series",
+      "E": "e_walltime_diagnostic.comparisons.observed_series"
+    },
+    "sha256": "1a15068235c5fc632a58416e1afce4337e5bcceb634b5f4cf6be772f7aa6d5ca",
+    "state_sha256": "399c62c24f3216a7c94d6f9ac634ed20c9c9e951fa0c8ba00c4b8118c3e7cb55"
+  },
+  "independently_verified_time_audit": {
+    "relative_to_pretraining": "diagnostics/E-s1-3600-time-to-performance-independent-audit.json",
+    "sha256": "00f730f34a74350117c98ccc3f1dc93a18bae0f464fa014bc7c85f2d1aaaf16d"
+  },
+  "checks": {
+    "raw_score_receipts_bound_to_previous_audit": 15,
+    "units_per_score": 144,
+    "eligible_individual_points": 14,
+    "eligible_two_seed_means": 7,
+    "excluded_by_5400_second_cap": [
+      "baseline-scratch-s0-v1-to-3600"
+    ],
+    "budget_seconds_per_seed": 5400,
+    "individual_first_hit_steps": {
+      "E": [
+        1800,
+        2700
+      ],
+      "B0": [
+        2700,
+        2700
+      ]
+    },
+    "E_seed0_later_below": [
+      2700,
+      3600
+    ],
+    "paired_first_hit_steps": {
+      "E": 3600,
+      "B0": 2700
+    },
+    "threshold": 0.8467969861878185,
+    "SVG_independent_xy_checks": 42,
+    "maximum_absolute_SVG_position_error_points": 8.256927372940481e-07,
+    "coordinate_test": "Converted actual checkpoint main-clock sums to minutes, averaged only the two eligible observations per common step for mean markers, and directly checked all 21 SVG marker centers against the respective axes. Checked output bytes and inspected the PNG visually."
+  },
+  "eligible_paired_steps": {
+    "E@900": {
+      "mean_seconds": 1049.1288254100364,
+      "validation_z": 0.4806652339484886
+    },
+    "E@1800": {
+      "mean_seconds": 2099.977960174554,
+      "validation_z": 0.8310170740582271
+    },
+    "E@2700": {
+      "mean_seconds": 3148.6348476230633,
+      "validation_z": 0.7874022135111828
+    },
+    "E@3600": {
+      "mean_seconds": 4209.071607299615,
+      "validation_z": 0.8939648387259909
+    },
+    "B0@900": {
+      "mean_seconds": 1602.651469494449,
+      "validation_z": 0.5222321113455872
+    },
+    "B0@1800": {
+      "mean_seconds": 3295.739786290913,
+      "validation_z": 0.676391497948283
+    },
+    "B0@2700": {
+      "mean_seconds": 4931.52816841891,
+      "validation_z": 0.8467969861878185
+    }
+  },
+  "first_sampled_mean_hit_comparison": {
+    "B0_minus_E_seconds": 722.4565611192957,
+    "fraction_less": 0.14649750269010864
+  },
+  "limits": "The two training seeds reach their own targets at different steps. E seed 0 is below its own reference at both 2700 and 3600. Main-clock eligibility is evaluated before averaging. The result describes the fixed C fast validation panel at the stated snapshot only."
+}

@@ -360,6 +360,10 @@ E 的种子 1 在 3,600 步完成 144/144 项快速验证，得 **0.938724 z**�
 
 两个训练种子的跨档分差中较小值为 **−0.003300 z**。413、2541、2547 三个探索划分的均差依次为 **+0.010853、+0.044628、+0.086023 z**，九个来源中 7 个均差为正。按来源等权计算，UTR 和 MRL 分别贡献 **+0.024100、−0.035202 z**。两个 E 种子的首次实测达标仍分别在 **1,800** 和 **2,700 步**。种子 0 在 2,700、3,600 步回到门槛下方。种子 1 在 3,600 步仍达到本种子门槛。双种子辅助均分首次在 3,600 步达到 B0@2,700 的双种子均分门槛。E 在该档的平均累计训练主时钟比参照少 **722.457 秒（14.6498%）**。这组均值仅用于辅助快速验证。普通配对图仍为十九点，主排名沿用 2,700 步冻结结果。[辅助时间与常规轨迹逐项记录](experiments/pretraining/time-to-performance.json)
 
+![E 辅助快速验证的实际累计训练主时钟](experiments/pretraining/performance-e-auxiliary-main-clock.svg)
+
+图中以评分父链累计训练主时钟为横轴，展示 5,400 秒上限内固定 C=1 快速验证的逐种子实测点及共同档均值。[图件与数据凭证](experiments/pretraining/performance-e-auxiliary-main-clock-manifest.json) · [独立核验](experiments/pretraining/E-auxiliary-main-clock-plot-independent-audit.json)
+
 补测事件 `767c2e46` 已排入 E 两个种子的 4,500 步任务，父档分别为两个种子的 3,600 步评分权重。
 
 F 已在训练前登记，补齐“原收集方式＋联合负项”的消融格，与 B0、A、B 一起分解负项归一化和跨卡梯度的影响。[四格消融协议](experiments/pretraining/F-protocol.md) · [DCL 公式与实现核对](experiments/pretraining/DCL-paper-code.md)
