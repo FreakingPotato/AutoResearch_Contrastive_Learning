@@ -87,6 +87,12 @@
 
 [配对数据与来源](experiments/pretraining/paired-training-performance.json) · [逐点 CSV](experiments/pretraining/paired-training-performance.csv) · [独立核验](experiments/pretraining/paired-training-performance-independent-audit.json) · [发布校验清单](experiments/pretraining/paired-training-performance-manifest.json)
 
+![累计实际训练主时间与探索性快速验证分数](experiments/pretraining/fast-panel-vs-actual-main-training-clock.svg)
+
+图中有 23 个已观测的双训练种子均值，包括 21 个常规点和 2 个已登记的 E 辅助点。横轴为沿评分检查点及其真实父链累计的实际训练主时间，未计入特征提取、探针拟合或排队。纵轴为探索性快速验证 z 分数，非官方总分。合并展示为事后描述，A 仍是 2,700 步的冻结选择。
+
+[SVG](experiments/pretraining/fast-panel-vs-actual-main-training-clock.svg) · [PNG](experiments/pretraining/fast-panel-vs-actual-main-training-clock.png) · [逐点数据与来源](experiments/pretraining/fast-panel-vs-actual-main-training-clock-manifest.json) · [绘图脚本](experiments/pretraining/plot_actual_main_clock_fast_panel.py) · [独立核验](experiments/pretraining/diagnostics/fast-panel-vs-actual-main-training-clock-independent-audit.json)
+
 <details>
 <summary>展开各训练种子及三个验证划分的原始曲线</summary>
 
